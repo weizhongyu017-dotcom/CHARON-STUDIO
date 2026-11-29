@@ -37,7 +37,7 @@ import {
   SPECIAL_AWARDS,
 } from "./data/awards.js?v=144";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=144";
+import { getAwardNominees } from "./data/award-nominees.js?v=145";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
@@ -947,91 +947,23 @@ function awardNomineeCard(item, side, depth, rank) {
   `;
 }
 
-function awardReceiptView(pack) {
-  document.title = `${pack.en} — ${AWARD_EDITION.title} — CHARON STUDIO`;
-  document.body.dataset.page = "award-receipt";
-  field.setMode(0.12);
-
-  const meta = pack.receipt || {};
-  const list = pack.nominees;
-  const rows = list
-    .map(
-      (item, i) => `
-      <li class="rcpt-row">
-        <span class="rcpt-qty">${pad(i + 1)}</span>
-        <span class="rcpt-item">
-          <span class="rcpt-work">${escapeHtml(item.work)}</span>
-          <span class="rcpt-artist">${escapeHtml(item.artist)}</span>
-        </span>
-        <span class="rcpt-amt">${escapeHtml(item.duration || "")}</span>
-      </li>`
-    )
-    .join("");
-
-  return `
-    ${header("award")}
-    <main class="rcpt-page">
-      <p class="rcpt-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
-      <div class="rcpt-stage">
-        <div class="rcpt-tape" aria-hidden="true"></div>
-        <article class="rcpt-sheet" aria-label="${escapeAttr(pack.en)} nominees">
-          <header class="rcpt-head">
-            <div class="rcpt-head-main">
-              <p class="rcpt-eyebrow">${escapeHtml(meta.kind || "PLAYLIST")}</p>
-              <h1 class="rcpt-title">THE BEST VOCAL SONG<br /><span>(NOMINEES)</span></h1>
-              <p class="rcpt-date">${escapeHtml(meta.dateLine || "")}</p>
-              <p class="rcpt-store">${escapeHtml(meta.store || "")}</p>
-            </div>
-            <div class="rcpt-qr" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-              <span></span>
-            </div>
-          </header>
-
-          <div class="rcpt-rule" aria-hidden="true"></div>
-          <div class="rcpt-cols">
-            <span>QTY</span><span>ITEM</span><span>AMT</span>
-          </div>
-          <div class="rcpt-rule is-light" aria-hidden="true"></div>
-
-          <ol class="rcpt-list">${rows}</ol>
-
-          <div class="rcpt-rule" aria-hidden="true"></div>
-          <div class="rcpt-sum">
-            <div><span>COUNT</span><strong>${list.length}</strong></div>
-            <div><span>TOTAL</span><strong>${escapeHtml(meta.totalLabel || "")}</strong></div>
-          </div>
-
-          <div class="rcpt-meta">
-            <p><span>PLAYLIST ID</span> ${escapeHtml(meta.playlistId || "")}</p>
-            <p><span>EDITED TIME</span> ${escapeHtml(meta.editedTime || "")}</p>
-            <p><span>EDITED BY</span> ${escapeHtml(meta.editedBy || "")}</p>
-          </div>
-
-          <div class="rcpt-barcode" aria-hidden="true"></div>
-          <p class="rcpt-thanks">${escapeHtml(meta.thanks || "THANK YOU FOR LISTENING")}</p>
-          <p class="rcpt-brand">QQ音乐 · CHARON STUDIO</p>
-        </article>
-      </div>
-      <p class="rcpt-foot">
-        <a href="#/award">← 返回奖项设置</a>
-        <span>${escapeHtml(pack.zh)} · ${escapeHtml(pack.status)}</span>
-      </p>
-    </main>
-  `;
+function splitAwardEnTitle(en) {
+  const text = String(en || "").trim();
+  const m = text.match(/^Best\s+(.+)$/i);
+  if (m) return { top: "Best", rest: m[1] };
+  return { top: text, rest: "" };
 }
 
 function awardNomineeView(id) {
   const pack = getAwardNominees(id);
   if (!pack) return null;
-  if (pack.layout === "receipt") return awardReceiptView(pack);
 
   document.title = `${pack.en} — ${AWARD_EDITION.title} — CHARON STUDIO`;
   document.body.dataset.page = "award-nominee";
   field.setMode(0.15);
 
   const list = pack.nominees;
+  const title = splitAwardEnTitle(pack.en);
   // Always 5 left / 5 right for this category when there are 10 nominees.
   const mid = list.length === 10 ? 5 : Math.floor(list.length / 2);
   const left = list.slice(0, mid);
@@ -1068,8 +1000,8 @@ function awardNomineeView(id) {
           ${leftCards}
           <button type="button" class="bmc-center is-intro-hidden" data-bmc-toggle aria-expanded="false" aria-controls="bmc-list">
             <span class="bmc-center-en">
-              <span class="bmc-center-en-top">Best</span>
-              <span class="bmc-center-en-rest">Music Cover</span>
+              <span class="bmc-center-en-top">${escapeHtml(title.top)}</span>
+              ${title.rest ? `<span class="bmc-center-en-rest">${escapeHtml(title.rest)}</span>` : ""}
             </span>
             <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
             <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
@@ -2623,26 +2555,20 @@ async function render() {
       return;
     }
     app.innerHTML = html;
-    if (document.body.dataset.page === "award-nominee") {
-      bindAwardNomineeToggle();
-      const runFit = () => {
-        if (document.body.dataset.bmcIntro === "1") return;
-        fitBmcRail();
-      };
+    bindAwardNomineeToggle();
+    const runFit = () => {
+      if (document.body.dataset.bmcIntro === "1") return;
+      fitBmcRail();
+    };
+    requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          playBmcIntro();
-        });
+        playBmcIntro();
       });
-      document.querySelectorAll(".bmc-card-frame img").forEach((img) => {
-        if (img.complete) return;
-        img.addEventListener("load", runFit, { once: true });
-      });
-    } else if (document.body.dataset.page === "award-receipt") {
-      requestAnimationFrame(() => {
-        document.querySelector(".rcpt-sheet")?.classList.add("is-in");
-      });
-    }
+    });
+    document.querySelectorAll(".bmc-card-frame img").forEach((img) => {
+      if (img.complete) return;
+      img.addEventListener("load", runFit, { once: true });
+    });
     const colors = await ensureHomePalette();
     if (parseRoute().name === "award-nominee") field.setPalette(colors);
   } else if (route.name === "home") {

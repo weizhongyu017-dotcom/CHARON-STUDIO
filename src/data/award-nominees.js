@@ -99,101 +99,88 @@ export const AWARD_NOMINEES = {
     index: 20,
     zh: "最佳歌唱单曲",
     en: "Best Vocal Single",
-    enAlt: "The Best Vocal Song",
     status: "NOMINATED",
     year: 2026,
-    layout: "receipt",
-    preserveOrder: true,
-    receipt: {
-      kind: "PLAYLIST",
-      dateLine: "SATURDAY, NOVEMBER 28, 2026",
-      store: "QQ MUSIC PLAYLIST STORE",
-      playlistId: "*** *** 3056",
-      editedTime: "LAST MONTH",
-      editedBy: "Charon",
-      thanks: "THANK YOU FOR LISTENNING",
-      totalLabel: "39:28",
-    },
     nominees: [
       {
-        artist: "Harry Styles",
-        work: "Coming Up Roses",
-        duration: "4:08",
+        artist: "Adele",
+        work: "To Be Loved",
         kind: "single",
         kindZh: "单曲",
-        sortKey: "Harry Styles",
+        sortKey: "Adele",
+        cover: "./src/media/best-vocal-single/adele-to-be-loved.jpg",
       },
       {
         artist: "Charlie Puth / 宇多田光",
         work: "Home (feat. Hikaru Utada)",
-        duration: "3:44",
         kind: "single",
         kindZh: "单曲",
         sortKey: "Charlie Puth",
-      },
-      {
-        artist: "窦靖童",
-        work: "电台情歌 (Live)",
-        duration: "4:04",
-        kind: "live",
-        kindZh: "现场",
-        sortKey: "Dou Jingtong",
+        cover: "./src/media/best-vocal-single/charlie-puth-home.jpg",
       },
       {
         artist: "丁世光",
         work: "凌月",
-        duration: "3:37",
         kind: "single",
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
+        cover: "./src/media/best-vocal-single/ding-shiguang-lingyue.jpg",
+      },
+      {
+        artist: "窦靖童",
+        work: "电台情歌 (Live)",
+        kind: "live",
+        kindZh: "现场",
+        sortKey: "Dou Jingtong",
+        cover: "./src/media/best-vocal-single/dou-jingtong-diantai-qingge.jpg",
+      },
+      {
+        artist: "Harry Styles",
+        work: "Coming Up Roses",
+        kind: "single",
+        kindZh: "单曲",
+        sortKey: "Harry Styles",
+        cover: "./src/media/best-vocal-single/harry-styles-coming-up-roses.jpg",
       },
       {
         artist: "Miley Cyrus",
         work: "Orbit",
-        duration: "3:55",
         kind: "single",
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
-      },
-      {
-        artist: "单依纯",
-        work: "多少的光阴",
-        duration: "4:09",
-        kind: "single",
-        kindZh: "单曲",
-        sortKey: "Shan Yichun",
-      },
-      {
-        artist: "Adele",
-        work: "To Be Loved",
-        duration: "6:43",
-        kind: "single",
-        kindZh: "单曲",
-        sortKey: "Adele",
-      },
-      {
-        artist: "秦昊Jeff",
-        work: "西窗的雨",
-        duration: "0:38",
-        kind: "single",
-        kindZh: "单曲",
-        sortKey: "Qin Hao",
-      },
-      {
-        artist: "RAYE / Hans Zimmer",
-        work: "Click Clack Symphony (feat. Hans Zimmer)",
-        duration: "5:01",
-        kind: "single",
-        kindZh: "单曲",
-        sortKey: "RAYE",
+        cover: "./src/media/best-vocal-single/miley-cyrus-orbit.jpg",
       },
       {
         artist: "Olivia Rodrigo",
         work: "stupid song",
-        duration: "3:29",
         kind: "single",
         kindZh: "单曲",
         sortKey: "Olivia Rodrigo",
+        cover: "./src/media/best-vocal-single/olivia-rodrigo-stupid-song.jpg",
+      },
+      {
+        artist: "秦昊Jeff",
+        work: "西窗的雨",
+        kind: "single",
+        kindZh: "单曲",
+        sortKey: "Qin Hao",
+        cover: "./src/media/best-vocal-single/qin-hao-xichuang-de-yu.jpg",
+      },
+      {
+        artist: "RAYE / Hans Zimmer",
+        work: "Click Clack Symphony (feat. Hans Zimmer)",
+        kind: "single",
+        kindZh: "单曲",
+        sortKey: "RAYE",
+        cover: "./src/media/best-vocal-single/raye-click-clack-symphony.jpg",
+      },
+      {
+        artist: "单依纯",
+        work: "多少的光阴",
+        kind: "single",
+        kindZh: "单曲",
+        sortKey: "Shan Yichun",
+        cover: "./src/media/best-vocal-single/shan-yichun-duoshao-de-guangyin.jpg",
       },
     ],
   },
@@ -202,12 +189,8 @@ export const AWARD_NOMINEES = {
 export function getAwardNominees(id) {
   const pack = AWARD_NOMINEES[id];
   if (!pack) return null;
-  const nominees = pack.preserveOrder
-    ? [...pack.nominees]
-    : [...pack.nominees].sort((a, b) =>
-        String(a.sortKey).localeCompare(String(b.sortKey), "en", {
-          sensitivity: "base",
-        })
-      );
+  const nominees = [...pack.nominees].sort((a, b) =>
+    String(a.sortKey).localeCompare(String(b.sortKey), "en", { sensitivity: "base" })
+  );
   return { ...pack, nominees };
 }
