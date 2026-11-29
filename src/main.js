@@ -1156,7 +1156,6 @@ async function playBmcIntro() {
       el.classList.remove("is-intro");
       el.style.opacity = "";
       el.style.transform = "";
-      el.style.zIndex = "";
     });
     if (center) {
       center.classList.remove("is-intro-hidden");
@@ -1193,19 +1192,20 @@ async function playBmcIntro() {
   const stagger = 110;
   const ease = "cubic-bezier(0.2, 0.7, 0.14, 1)";
   const base = "translate(-50%, -50%)";
+  // Title starts while later covers are still settling — earlier than full rail settle.
+  const titleAt = Math.round(flightMs * 0.52 + stagger * 2);
 
   rail.classList.add("is-intro");
 
-  // Title stays hidden until covers finish, then fades in last.
   if (center) {
     center.classList.add("is-intro-hidden");
     center.style.opacity = "0";
   }
 
-  finals.forEach(({ el }, i) => {
+  finals.forEach(({ el }) => {
     el.classList.add("is-intro");
     el.style.opacity = "0";
-    el.style.zIndex = String(40 + i);
+    // Keep CSS depth z-index (outer in front) — never rewrite stacking mid-intro.
   });
 
   const flightJobs = finals.map(({ el, x, y }, i) => {
@@ -1256,36 +1256,37 @@ async function playBmcIntro() {
     );
   });
 
-  await Promise.all(flightJobs);
-  if (token !== bmcIntroToken) return;
-
-  // One-shot handoff: drop WAAPI inlines to matching CSS — no float restart, no visibility flip.
-  finals.forEach(({ el }) => {
-    el.style.opacity = "";
-    el.style.transform = "";
-    el.style.zIndex = "";
-    el.classList.remove("is-intro");
-  });
-  rail.classList.remove("is-intro");
-
-  // Title fades in with opacity only (avoids transform settle hitch).
-  if (center && token === bmcIntroToken) {
+  const titleJob = (async () => {
+    if (!center) return true;
+    if (!(await waitMs(titleAt, token))) return false;
     center.classList.remove("is-intro-hidden");
     center.style.opacity = "0";
     await new Promise((r) => requestAnimationFrame(r));
-    if (token !== bmcIntroToken) return;
+    if (token !== bmcIntroToken) return false;
     await animateEl(
       center,
       [{ opacity: 0 }, { opacity: 1 }],
       {
-        duration: 2200,
+        duration: 1800,
         easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
         fill: "forwards",
       }
     );
-    if (token !== bmcIntroToken) return;
+    if (token !== bmcIntroToken) return false;
     center.style.opacity = "";
-  }
+    return true;
+  })();
+
+  await Promise.all([...flightJobs, titleJob]);
+  if (token !== bmcIntroToken) return;
+
+  // Handoff without touching z-index — stacking stays depth-based (前挡后).
+  finals.forEach(({ el }) => {
+    el.style.opacity = "";
+    el.style.transform = "";
+    el.classList.remove("is-intro");
+  });
+  rail.classList.remove("is-intro");
 
   page?.classList.remove("is-introing");
   delete document.body.dataset.bmcIntro;

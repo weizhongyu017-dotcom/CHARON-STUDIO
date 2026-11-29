@@ -2571,6 +2571,7 @@ body[data-page="award-nominee"] {
   width: var(--bmc-card);
   margin: 0;
   transform: translate(-50%, -50%);
+  /* Outer (higher depth) always paints above inner — 前挡后, never flip. */
   z-index: calc(10 + var(--bmc-depth));
   pointer-events: none;
 }
