@@ -2575,7 +2575,7 @@ body[data-page="award-nominee"] {
   pointer-events: none;
 }
 
-/* Cover + artist share one perspective pose. */
+/* Cover + artist share one perspective pose (no float). */
 .bmc-card-pose {
   display: flex;
   flex-direction: column;
@@ -2585,11 +2585,7 @@ body[data-page="award-nominee"] {
   transform:
     perspective(var(--bmc-persp))
     rotateY(var(--bmc-yaw, 0deg))
-    scale(var(--bmc-zoom, 1))
-    translateY(0);
-  animation: bmc-float-y 5.4s ease-in-out infinite;
-  animation-delay: calc(var(--bmc-rank) * -0.4s);
-  will-change: transform;
+    scale(var(--bmc-zoom, 1));
 }
 
 .bmc-card-frame {
@@ -2632,14 +2628,9 @@ body[data-page="award-nominee"] {
   backface-visibility: hidden;
 }
 
-.bmc-card.is-intro .bmc-card-pose {
-  animation: none !important;
-}
-
 .bmc-center.is-intro-hidden {
   opacity: 0 !important;
   pointer-events: none;
-  visibility: hidden;
 }
 
 .bmc-page.is-introing .bmc-kicker {
@@ -2837,24 +2828,6 @@ body[data-page="award-nominee"] {
   opacity: 0.45;
 }
 
-@keyframes bmc-float-y {
-  0%,
-  100% {
-    transform:
-      perspective(var(--bmc-persp, 520px))
-      rotateY(var(--bmc-yaw, 0deg))
-      scale(var(--bmc-zoom, 1))
-      translateY(0);
-  }
-  50% {
-    transform:
-      perspective(var(--bmc-persp, 520px))
-      rotateY(var(--bmc-yaw, 0deg))
-      scale(var(--bmc-zoom, 1))
-      translateY(-18px);
-  }
-}
-
 @media (max-width: 900px) {
   .bmc-stage {
     overflow-x: auto;
@@ -2862,14 +2835,7 @@ body[data-page="award-nominee"] {
   }
 
   .bmc-card-pose {
-    animation: none;
     transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bmc-card-pose {
-    animation: none !important;
   }
 }
 

@@ -1125,6 +1125,7 @@ function animateEl(el, keyframes, options) {
     const anim = el.animate(keyframes, options);
     anim.finished
       .then(() => {
+        // Keep end frame as inline styles so cancel does not flash back to pre-anim values.
         try {
           anim.commitStyles();
         } catch (_) {
@@ -1199,7 +1200,6 @@ async function playBmcIntro() {
   if (center) {
     center.classList.add("is-intro-hidden");
     center.style.opacity = "0";
-    center.style.visibility = "hidden";
   }
 
   finals.forEach(({ el }, i) => {
@@ -1259,57 +1259,32 @@ async function playBmcIntro() {
   await Promise.all(flightJobs);
   if (token !== bmcIntroToken) return;
 
-  finals.forEach(({ el }) => {
-    el.style.opacity = "1";
-    el.style.transform = base;
-    el.style.zIndex = "";
-  });
-
-  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  if (token !== bmcIntroToken) return;
-
+  // One-shot handoff: drop WAAPI inlines to matching CSS — no float restart, no visibility flip.
   finals.forEach(({ el }) => {
     el.style.opacity = "";
     el.style.transform = "";
+    el.style.zIndex = "";
     el.classList.remove("is-intro");
   });
   rail.classList.remove("is-intro");
 
-  // Best Music Cover fades in after the rail has settled.
+  // Title fades in with opacity only (avoids transform settle hitch).
   if (center && token === bmcIntroToken) {
     center.classList.remove("is-intro-hidden");
-    center.style.visibility = "visible";
     center.style.opacity = "0";
-    if (!(await waitMs(160, token))) return;
+    await new Promise((r) => requestAnimationFrame(r));
+    if (token !== bmcIntroToken) return;
     await animateEl(
       center,
-      [
-        {
-          opacity: 0,
-          transform: `${base} translate3d(0, 14px, 0)`,
-          offset: 0,
-        },
-        {
-          opacity: 0.25,
-          transform: `${base} translate3d(0, 7px, 0)`,
-          offset: 0.45,
-        },
-        {
-          opacity: 1,
-          transform: `${base} translate3d(0, 0, 0)`,
-          offset: 1,
-        },
-      ],
+      [{ opacity: 0 }, { opacity: 1 }],
       {
-        duration: 2400,
-        easing: "cubic-bezier(0.18, 0.58, 0.16, 1)",
+        duration: 2200,
+        easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
         fill: "forwards",
       }
     );
     if (token !== bmcIntroToken) return;
     center.style.opacity = "";
-    center.style.transform = "";
-    center.style.visibility = "";
   }
 
   page?.classList.remove("is-introing");
