@@ -30,7 +30,12 @@ export const SINGLE_AWARDS = [
   { zh: "最佳夏季单曲", en: "Best Estival Single" },
   { zh: "最佳秋季单曲", en: "Best Autumnal Single" },
   { zh: "最佳冬季单曲", en: "Best Hibernal Single" },
-  { zh: "最佳歌唱单曲", en: "Best Vocal Single" },
+  {
+    zh: "最佳歌唱单曲",
+    en: "Best Vocal Single",
+    id: "best-vocal-single",
+    status: "NOMINATED",
+  },
   { zh: "最佳个人表演", en: "Best Single Performance" },
   { zh: "最佳现场表演", en: "Best Live Performance" },
   {
