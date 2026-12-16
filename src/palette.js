@@ -112,14 +112,13 @@ export async function paletteFromTracks(tracks) {
 }
 
 /**
- * Studio field from recent award covers (Gracie terracotta, Kehlani ember,
- * Charlie wine, Benson olive kept only as a cool mid — not the whole grade).
+ * Studio field from recent award covers: wine ink, rose, golden yellow, terracotta.
  */
 export const HOME_PALETTE = [
   [0.16, 0.05, 0.09],
-  [0.52, 0.22, 0.3],
-  [0.7, 0.48, 0.28],
-  [0.9, 0.34, 0.18],
+  [0.5, 0.24, 0.28],
+  [0.82, 0.68, 0.28],
+  [0.9, 0.36, 0.18],
 ];
 
 function mix3(a, b, t) {

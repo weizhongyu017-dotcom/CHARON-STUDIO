@@ -1,11 +1,11 @@
-import { startField } from "./field.js?v=65";
+import { startField } from "./field.js?v=66";
 import {
   HOME_PALETTE,
   paletteFromCoverDeep,
   paletteFromHomeTrack,
   paletteFromHues,
   paletteFromTracks,
-} from "./palette.js?v=109";
+} from "./palette.js?v=110";
 import {
   ALL_MONTHS,
   LATEST_MONTH,
