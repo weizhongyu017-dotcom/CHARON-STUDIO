@@ -116,8 +116,8 @@ export async function paletteFromTracks(tracks) {
  */
 export const HOME_PALETTE = [
   [0.16, 0.05, 0.09],
-  [0.5, 0.24, 0.28],
-  [0.82, 0.68, 0.28],
+  [0.48, 0.22, 0.26],
+  [0.96, 0.82, 0.22],
   [0.9, 0.36, 0.18],
 ];
 
@@ -153,9 +153,10 @@ export async function paletteFromHomeTrack(track) {
 
   return [
     mix3(base[0], soft, 0.18),
-    mix3(base[1], mid, 0.22),
-    mix3(base[2], cool, 0.2),
-    mix3(base[3], hot, 0.26),
+    mix3(base[1], mid, 0.2),
+    // keep the gold slot mostly intact
+    mix3(base[2], cool, 0.08),
+    mix3(base[3], hot, 0.24),
   ];
 }
 

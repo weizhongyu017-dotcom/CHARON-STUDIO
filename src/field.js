@@ -1,4 +1,4 @@
-import { HOME_PALETTE } from "./palette.js?v=110";
+import { HOME_PALETTE } from "./palette.js?v=111";
 
 const VERT = `
 attribute vec2 a_pos;
@@ -96,17 +96,18 @@ void main() {
 
   vec3 ink = vec3(0.0, 0.005, 0.015);
   vec3 col = mix(c0, c1, smoothstep(0.15, 0.85, n));
-  col = mix(col, c2, mist * 0.86);
-  col = mix(col, c3, ember * 0.82);
-  col = mix(col, c3 * 0.5 + c1 * 0.4, vein * 0.52);
-  col += c2 * bloom * 0.26;
-  col += c3 * bloom * ember * 0.22;
+  col = mix(col, c2, mist * 0.95);
+  col = mix(col, c3, ember * 0.78);
+  col = mix(col, c3 * 0.45 + c1 * 0.35 + c2 * 0.35, vein * 0.55);
+  col += c2 * bloom * 0.42;
+  col += c3 * bloom * ember * 0.18;
 
-  // light: shafts + ridge highlights
-  vec3 lightTint = mix(c2, c3, 0.45) * 1.35 + vec3(0.08, 0.07, 0.05);
-  col += lightTint * shaft * (0.34 + u_mode * 0.12);
-  col += mix(c1, c3, 0.55) * ridge * 0.28;
-  col += c2 * bloom * breath * 0.12;
+  // light: gold-forward shafts + ridge highlights
+  vec3 lightTint = mix(c2, c3, 0.22) * 1.55 + vec3(0.12, 0.1, 0.04);
+  col += lightTint * shaft * (0.48 + u_mode * 0.14);
+  col += mix(c2, c3, 0.35) * ridge * 0.36;
+  col += c2 * bloom * breath * 0.22;
+  col += c2 * mist * shaft * 0.16;
 
   // shadow: deepen troughs opposite the light breath
   col = mix(col, ink, shade * 0.42);
