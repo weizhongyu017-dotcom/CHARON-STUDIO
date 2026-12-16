@@ -1409,7 +1409,7 @@ function awardNominatedListView() {
       : `<div class="nom-cell-head">
           <div class="nom-cell-top">
             <span class="nom-cell-index">${pad(i + 1)}</span>
-            <span class="nom-cell-tag is-tba">TBA</span>
+            <span class="nom-cell-tag is-tba">TBA 12.20</span>
           </div>
           <h3 class="nom-cell-zh">${escapeHtml(a.zh)}</h3>
           <p class="nom-cell-en">${escapeHtml(a.en)}</p>
@@ -1491,7 +1491,7 @@ function awardView() {
     const href = a.id ? `#/award/${encodeURIComponent(a.id)}` : "";
     const status = a.status
       ? `<p class="award-status">${escapeHtml(a.status)}</p>`
-      : "";
+      : `<p class="award-status is-tba">TBA 12.20</p>`;
     const inner = `
       <span class="award-index">${pad(i + 1)}</span>
       <h3 class="award-zh">${escapeHtml(a.zh)}</h3>

@@ -2856,6 +2856,11 @@ body[data-page="award-nominee"] {
   opacity: 0.45;
 }
 
+.award-status.is-tba {
+  opacity: 0.32;
+  letter-spacing: 0.16em;
+}
+
 @media (max-width: 900px) {
   .bmc-stage {
     overflow-x: auto;
