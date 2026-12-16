@@ -57,8 +57,8 @@ void main() {
   vec2 m = u_mouse * 2.0 - 1.0;
   m.x *= u_res.x / u_res.y;
 
-  // keep motion calm; push contrast via shape + chroma instead
-  float t = u_time * (0.065 + u_mode * 0.04);
+  // calm base drift + a touch more light-band travel when mode rises
+  float t = u_time * (0.072 + u_mode * 0.048);
 
   // deeper domain warp → clearer color islands
   vec2 q = p * 0.78;
@@ -71,10 +71,23 @@ void main() {
   float n2 = fbm(q * 2.2 - t * 0.9 + n * 1.4);
   float n3 = fbm(q * 3.1 + n2 + t * 0.35);
 
-  float vein = smoothstep(0.32, 0.78, n2);
-  float bloom = smoothstep(0.55, 0.95, n3);
-  float ember = smoothstep(0.2, 0.7, n) * (0.55 + 0.45 * (1.0 - uv.y));
-  float mist = smoothstep(0.4, 0.95, n2 + n * 0.25);
+  float vein = smoothstep(0.28, 0.82, n2);
+  float bloom = smoothstep(0.48, 0.96, n3);
+  float ember = smoothstep(0.18, 0.72, n) * (0.5 + 0.5 * (1.0 - uv.y));
+  float mist = smoothstep(0.36, 0.96, n2 + n * 0.25);
+
+  // traveling caustic / light shaft across the field
+  float shaftPhase = p.x * 0.72 + p.y * 1.05 - t * 0.62 + warp * 0.85;
+  float shaft = pow(1.0 - abs(sin(shaftPhase)), 6.0);
+  shaft *= smoothstep(0.25, 0.75, n2) * (0.55 + 0.45 * mist);
+
+  // soft specular ridge along denser veins
+  float ridge = smoothstep(0.58, 0.92, n2) * smoothstep(0.35, 0.8, n3);
+  ridge *= 0.55 + 0.45 * sin(t * 1.1 + n * 6.2831);
+
+  // slow breathing exposure (light ↔ shadow)
+  float breath = 0.5 + 0.5 * sin(t * 0.38 + n * 2.0);
+  float shade = smoothstep(0.55, 0.12, n) * (0.45 + 0.55 * (1.0 - breath));
 
   vec3 c0 = saturateCol(u_c0, 1.28);
   vec3 c1 = saturateCol(u_c1, 1.32);
@@ -83,20 +96,30 @@ void main() {
 
   vec3 ink = vec3(0.0, 0.005, 0.015);
   vec3 col = mix(c0, c1, smoothstep(0.15, 0.85, n));
-  col = mix(col, c2, mist * 0.82);
-  col = mix(col, c3, ember * 0.78);
-  col = mix(col, c3 * 0.5 + c1 * 0.4, vein * 0.48);
-  col += c2 * bloom * 0.2;
-  col += c3 * bloom * ember * 0.16;
+  col = mix(col, c2, mist * 0.86);
+  col = mix(col, c3, ember * 0.82);
+  col = mix(col, c3 * 0.5 + c1 * 0.4, vein * 0.52);
+  col += c2 * bloom * 0.26;
+  col += c3 * bloom * ember * 0.22;
 
-  // middle exposure: readable color, still nocturnal
-  col = mix(ink, col, 0.88);
-  col *= 0.55 + vein * 0.38 + bloom * 0.22;
-  col = saturateCol(col, 1.15 + u_mode * 0.12);
-  col = pow(max(col, vec3(0.0)), vec3(0.98));
+  // light: shafts + ridge highlights
+  vec3 lightTint = mix(c2, c3, 0.45) * 1.35 + vec3(0.08, 0.07, 0.05);
+  col += lightTint * shaft * (0.34 + u_mode * 0.12);
+  col += mix(c1, c3, 0.55) * ridge * 0.28;
+  col += c2 * bloom * breath * 0.12;
 
-  float vignette = smoothstep(1.5, 0.1, length(p * 0.8));
-  col *= mix(0.42, 1.0, vignette);
+  // shadow: deepen troughs opposite the light breath
+  col = mix(col, ink, shade * 0.42);
+  col *= 1.0 - shade * 0.22;
+
+  // middle exposure: readable color, still nocturnal — lifted contrast
+  col = mix(ink, col, 0.9);
+  col *= 0.48 + vein * 0.42 + bloom * 0.28 + shaft * 0.18 + breath * 0.08;
+  col = saturateCol(col, 1.18 + u_mode * 0.14);
+  col = pow(max(col, vec3(0.0)), vec3(0.94));
+
+  float vignette = smoothstep(1.55, 0.08, length(p * 0.82));
+  col *= mix(0.36, 1.05, vignette);
 
   gl_FragColor = vec4(col, 1.0);
 }
