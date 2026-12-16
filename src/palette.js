@@ -111,11 +111,12 @@ export async function paletteFromTracks(tracks) {
   return mixed;
 }
 
+/** Dusk field from recent award covers: wine ink, dusty rose, olive gold, terracotta. */
 export const HOME_PALETTE = [
-  [0.12, 0.18, 0.34],
-  [0.22, 0.4, 0.72],
-  [0.48, 0.7, 0.68],
-  [0.86, 0.42, 0.16],
+  [0.14, 0.08, 0.11],
+  [0.42, 0.28, 0.34],
+  [0.58, 0.6, 0.34],
+  [0.84, 0.38, 0.24],
 ];
 
 function mix3(a, b, t) {

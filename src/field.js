@@ -1,4 +1,4 @@
-import { HOME_PALETTE } from "./palette.js?v=62";
+import { HOME_PALETTE } from "./palette.js?v=108";
 
 const VERT = `
 attribute vec2 a_pos;
