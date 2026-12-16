@@ -112,13 +112,13 @@ export async function paletteFromTracks(tracks) {
 }
 
 /**
- * Studio field from recent award covers: wine ink, rose, golden yellow, terracotta.
+ * Studio field: lacquer red + gold — less black, more lacquered warmth.
  */
 export const HOME_PALETTE = [
-  [0.16, 0.05, 0.09],
-  [0.48, 0.22, 0.26],
-  [0.96, 0.82, 0.22],
-  [0.9, 0.36, 0.18],
+  [0.38, 0.08, 0.1],
+  [0.72, 0.22, 0.24],
+  [0.98, 0.84, 0.28],
+  [0.92, 0.42, 0.2],
 ];
 
 function mix3(a, b, t) {
