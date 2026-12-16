@@ -111,12 +111,15 @@ export async function paletteFromTracks(tracks) {
   return mixed;
 }
 
-/** Dusk field from recent award covers: wine ink, dusty rose, olive gold, terracotta. */
+/**
+ * Studio field from recent award covers (Gracie terracotta, Kehlani ember,
+ * Charlie wine, Benson olive kept only as a cool mid — not the whole grade).
+ */
 export const HOME_PALETTE = [
-  [0.14, 0.08, 0.11],
-  [0.42, 0.28, 0.34],
-  [0.58, 0.6, 0.34],
-  [0.84, 0.38, 0.24],
+  [0.16, 0.05, 0.09],
+  [0.52, 0.22, 0.3],
+  [0.7, 0.48, 0.28],
+  [0.9, 0.34, 0.18],
 ];
 
 function mix3(a, b, t) {
@@ -132,7 +135,10 @@ function lift(rgb, amount = 0.28) {
   return rgb.map((c) => Math.min(0.94, c * (1 - amount * 0.35) + amount * 0.72));
 }
 
-/** Home field: FAV.01 cover leads; light atmospheric veil instead of deep night. */
+/**
+ * Home / award field: recent-cover studio palette leads.
+ * FAV.01 only tints lightly so monthly cover cannot bury the base grade.
+ */
 export async function paletteFromHomeTrack(track) {
   const base = HOME_PALETTE.map((c) => [...c]);
   if (!track) return base;
@@ -141,16 +147,16 @@ export async function paletteFromHomeTrack(track) {
   const accent = sampled || (track.hue ? hexToRgb(track.hue) : null);
   if (!accent) return base;
 
-  const soft = lift(accent, 0.34);
-  const mid = boost(accent, 0.22);
-  const hot = boost(accent, 0.38);
-  const cool = lift(mix3(accent, [accent[2], accent[0], accent[1]], 0.28), 0.24);
+  const soft = lift(accent, 0.28);
+  const mid = boost(accent, 0.16);
+  const hot = boost(accent, 0.28);
+  const cool = lift(mix3(accent, [accent[2], accent[0], accent[1]], 0.28), 0.2);
 
   return [
-    mix3(base[0], soft, 0.9),
-    mix3(base[1], mid, 0.92),
-    mix3(base[2], cool, 0.88),
-    mix3(base[3], hot, 0.94),
+    mix3(base[0], soft, 0.18),
+    mix3(base[1], mid, 0.22),
+    mix3(base[2], cool, 0.2),
+    mix3(base[3], hot, 0.26),
   ];
 }
 
