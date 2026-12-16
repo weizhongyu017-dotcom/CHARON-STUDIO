@@ -35,9 +35,9 @@ import {
   AWARD_EDITION,
   SINGLE_AWARDS,
   SPECIAL_AWARDS,
-} from "./data/awards.js?v=148";
+} from "./data/awards.js?v=149";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=148";
+import { getAwardNominees } from "./data/award-nominees.js?v=149";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
@@ -206,6 +206,9 @@ function parseRoute() {
     return { name: "news-index" };
   }
 
+  if (p === "/award/nominated" || p === "/award/nominated/") {
+    return { name: "award-nominated" };
+  }
   const awardNom = p.match(/^\/award\/([^/]+)\/?$/);
   if (awardNom) {
     return { name: "award-nominee", id: decodeURIComponent(awardNom[1]) };
@@ -964,18 +967,54 @@ function awardNomineeView(id) {
 
   const list = pack.nominees;
   const title = splitAwardEnTitle(pack.en);
-  // Always 5 left / 5 right for this category when there are 10 nominees.
-  const mid = list.length === 10 ? 5 : Math.floor(list.length / 2);
-  const left = list.slice(0, mid);
-  const right = list.slice(mid);
-  const leftCards = left
-    .map((item, i) => awardNomineeCard(item, "left", left.length - i, i + 1))
-    .join("");
-  const rightCards = right
-    .map((item, i) =>
-      awardNomineeCard(item, "right", i + 1, mid + i + 1)
-    )
-    .join("");
+  const isRow = list.length < 10;
+
+  let stageBody = "";
+  if (isRow) {
+    const rowCards = list
+      .map((item, i) => awardNomineeCard(item, "row", i + 1, i + 1))
+      .join("");
+    stageBody = `
+        <button type="button" class="bmc-center is-row-title is-intro-hidden" data-bmc-toggle aria-expanded="false" aria-controls="bmc-list">
+          <span class="bmc-center-en">
+            <span class="bmc-center-en-top">${escapeHtml(title.top)}</span>
+            ${title.rest ? `<span class="bmc-center-en-rest">${escapeHtml(title.rest)}</span>` : ""}
+          </span>
+          <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
+          <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
+          <span class="bmc-center-hint">点击展开提名名单</span>
+        </button>
+        <div class="bmc-rail is-row is-intro">
+          ${rowCards}
+        </div>`;
+  } else {
+    // Always 5 left / 5 right for this category when there are 10 nominees.
+    const mid = list.length === 10 ? 5 : Math.floor(list.length / 2);
+    const left = list.slice(0, mid);
+    const right = list.slice(mid);
+    const leftCards = left
+      .map((item, i) => awardNomineeCard(item, "left", left.length - i, i + 1))
+      .join("");
+    const rightCards = right
+      .map((item, i) =>
+        awardNomineeCard(item, "right", i + 1, mid + i + 1)
+      )
+      .join("");
+    stageBody = `
+        <div class="bmc-rail is-intro">
+          ${leftCards}
+          <button type="button" class="bmc-center is-intro-hidden" data-bmc-toggle aria-expanded="false" aria-controls="bmc-list">
+            <span class="bmc-center-en">
+              <span class="bmc-center-en-top">${escapeHtml(title.top)}</span>
+              ${title.rest ? `<span class="bmc-center-en-rest">${escapeHtml(title.rest)}</span>` : ""}
+            </span>
+            <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
+            <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
+            <span class="bmc-center-hint">点击展开提名名单</span>
+          </button>
+          ${rightCards}
+        </div>`;
+  }
 
   const rows = list
     .map(
@@ -993,22 +1032,10 @@ function awardNomineeView(id) {
 
   return `
     ${header("award")}
-    <main class="bmc-page">
+    <main class="bmc-page${isRow ? " is-row" : ""}">
       <p class="bmc-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
       <section class="bmc-stage" aria-label="${escapeAttr(pack.en)} nominated covers">
-        <div class="bmc-rail is-intro">
-          ${leftCards}
-          <button type="button" class="bmc-center is-intro-hidden" data-bmc-toggle aria-expanded="false" aria-controls="bmc-list">
-            <span class="bmc-center-en">
-              <span class="bmc-center-en-top">${escapeHtml(title.top)}</span>
-              ${title.rest ? `<span class="bmc-center-en-rest">${escapeHtml(title.rest)}</span>` : ""}
-            </span>
-            <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
-            <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
-            <span class="bmc-center-hint">点击展开提名名单</span>
-          </button>
-          ${rightCards}
-        </div>
+        ${stageBody}
       </section>
 
       <section id="bmc-list" class="bmc-list-panel" hidden>
@@ -1027,6 +1054,73 @@ function fitBmcRail() {
   const rail = document.querySelector(".bmc-rail");
   if (!rail) return;
 
+  if (rail.classList.contains("is-row")) {
+    const cards = [...rail.querySelectorAll(".bmc-card")];
+    const count = cards.length;
+    if (!count) return;
+
+    const page = document.querySelector(".bmc-page");
+    const titleEl = page?.querySelector(".bmc-center.is-row-title");
+    const kickerEl = page?.querySelector(".bmc-kicker");
+    const edge = Math.max(24, Math.min(72, window.innerWidth * 0.05));
+    const availW = Math.max(280, window.innerWidth - edge * 2);
+    const titleH = titleEl?.getBoundingClientRect().height || 140;
+    const kickerH = kickerEl?.getBoundingClientRect().height || 20;
+    const availH = Math.max(210, window.innerHeight - 170 - titleH - kickerH);
+
+    const twoRows = window.innerWidth < 720 && count >= 4;
+    const cols = twoRows ? Math.ceil(count / 2) : count;
+    const rows = twoRows ? 2 : 1;
+
+    const gapRatio = cols <= 3 ? 0.065 : cols <= 5 ? 0.04 : 0.028;
+    const gap = Math.max(16, Math.min(92, availW * gapRatio));
+    const rowGap = 36;
+    const cap = cols <= 3 ? 290 : cols <= 5 ? 230 : 205;
+
+    const maxByW = (availW - gap * Math.max(cols - 1, 0)) / cols;
+    const maxByH = (availH - rowGap * (rows - 1)) / rows - 54;
+    const card = Math.max(96, Math.min(cap, maxByW, maxByH));
+
+    // Scale gap proportionally if cards hit vertical cap so spacing remains balanced.
+    const idealGap = twoRows
+      ? gap
+      : Math.max(20, Math.min(110, (availW - card * cols) / Math.max(cols, 1)));
+    const usedGap = Math.min(gap, idealGap);
+    const totalW = cols * card + Math.max(cols - 1, 0) * usedGap;
+    const rowH = card + 54;
+    const totalH = rows * rowH + (rows - 1) * rowGap;
+
+    rail.style.width = `${Math.round(Math.max(availW, totalW))}px`;
+    rail.style.height = `${Math.round(totalH)}px`;
+    rail.style.setProperty("--bmc-card", `${Math.round(card)}px`);
+    rail.style.setProperty("--bmc-center", "auto");
+
+    const maxYaw = cols <= 3 ? 8 : 13;
+    cards.forEach((el, i) => {
+      const r = twoRows ? Math.floor(i / cols) : 0;
+      const rowCount = twoRows
+        ? r === rows - 1
+          ? count - cols * r
+          : cols
+        : count;
+      const c = twoRows ? i % cols : i;
+      const rowW = rowCount * card + Math.max(rowCount - 1, 0) * usedGap;
+      const x = -rowW / 2 + card / 2 + c * (card + usedGap);
+      const y = -totalH / 2 + rowH / 2 + r * (rowH + rowGap);
+      const norm =
+        rowCount > 1 ? (c - (rowCount - 1) / 2) / ((rowCount - 1) / 2) : 0;
+      const yaw = twoRows ? 0 : -norm * maxYaw;
+
+      el.style.left = `calc(50% + ${x.toFixed(1)}px)`;
+      el.style.top = `calc(50% + ${y.toFixed(1)}px)`;
+      el.style.setProperty("--bmc-depth", String(i + 1));
+      el.style.setProperty("--bmc-yaw", `${yaw.toFixed(1)}deg`);
+      el.style.setProperty("--bmc-zoom", "1");
+      el.style.setProperty("--bmc-persp", "780px");
+    });
+    return;
+  }
+
   const left = [...rail.querySelectorAll('.bmc-card[data-side="left"]')];
   const right = [...rail.querySelectorAll('.bmc-card[data-side="right"]')];
   const mid = rail.querySelector(".bmc-center");
@@ -1035,7 +1129,9 @@ function fitBmcRail() {
   const edge = 24;
   const avail = Math.max(360, window.innerWidth - edge * 2);
   const half = avail / 2;
-  const titleW = Math.min(300, Math.max(210, avail * 0.16));
+  const titleBase = Math.min(300, Math.max(210, avail * 0.16));
+  const titleMeasured = mid?.querySelector(".bmc-center-en")?.getBoundingClientRect().width || 0;
+  const titleW = Math.min(Math.max(titleBase, titleMeasured + 16), Math.max(300, avail * 0.34));
   const titleHalf = titleW / 2 + 22;
   let card = Math.min(148, Math.max(118, avail * 0.08));
   const outerPad = 2.05;
@@ -1292,6 +1388,100 @@ async function playBmcIntro() {
   delete document.body.dataset.bmcIntro;
 }
 
+function awardNominatedListView() {
+  document.title = `NOMINATED — ${AWARD_EDITION.title}(${AWARD_EDITION.year}) — CHARON STUDIO`;
+  document.body.dataset.page = "award-nominated";
+  field.setMode(0.25);
+
+  const nominatedCount = SINGLE_AWARDS.filter((a) => a.id && getAwardNominees(a.id)).length;
+
+  const singleCells = SINGLE_AWARDS.map((a, i) => {
+    const pack = a.id ? getAwardNominees(a.id) : null;
+    const headTitle = pack
+      ? `<a class="nom-cell-link" href="#/award/${encodeURIComponent(a.id)}">
+          <div class="nom-cell-top">
+            <span class="nom-cell-index">${pad(i + 1)}</span>
+            <span class="nom-cell-tag">NOMINATED ↗</span>
+          </div>
+          <h3 class="nom-cell-zh">${escapeHtml(a.zh)}</h3>
+          <p class="nom-cell-en">${escapeHtml(a.en)}</p>
+        </a>`
+      : `<div class="nom-cell-head">
+          <div class="nom-cell-top">
+            <span class="nom-cell-index">${pad(i + 1)}</span>
+            <span class="nom-cell-tag is-tba">TBA</span>
+          </div>
+          <h3 class="nom-cell-zh">${escapeHtml(a.zh)}</h3>
+          <p class="nom-cell-en">${escapeHtml(a.en)}</p>
+        </div>`;
+
+    const body = pack
+      ? `<ol class="nom-items">${pack.nominees
+          .map(
+            (n, idx) => `
+          <li class="nom-item">
+            <span class="nom-item-num">${pad(idx + 1)}</span>
+            <div class="nom-item-text">
+              <p class="nom-item-work">${escapeHtml(n.work)}</p>
+              <p class="nom-item-artist">${escapeHtml(n.artist)}<span> · ${escapeHtml(n.kindZh || n.kind)}</span></p>
+            </div>
+          </li>`
+          )
+          .join("")}</ol>`
+      : `<p class="nom-tba">待公布 · Nominees TBA</p>`;
+
+    return `<article class="nom-cell${pack ? " is-nominated" : ""}">${headTitle}${body}</article>`;
+  }).join("");
+
+  const specialCells = SPECIAL_AWARDS.map(
+    (a, i) => `
+    <article class="nom-cell">
+      <div class="nom-cell-head">
+        <div class="nom-cell-top">
+          <span class="nom-cell-index">${pad(i + 1)}</span>
+          ${a.count ? `<span class="nom-cell-tag is-tba">${a.count} SEATS</span>` : ""}
+        </div>
+        <h3 class="nom-cell-zh">${escapeHtml(a.zh)}</h3>
+        <p class="nom-cell-en">${escapeHtml(a.en)}</p>
+      </div>
+      <p class="nom-tba">待公布 · Nominees TBA</p>
+    </article>`
+  ).join("");
+
+  return `
+    ${header("award")}
+    <main class="nom-page">
+      <header class="nom-hero">
+        <div class="nom-hero-left">
+          <p class="kicker">${escapeHtml(AWARD_EDITION.studio)} ‣ ${AWARD_EDITION.year} Complete List</p>
+          <h1 class="nom-title">NOMINATED</h1>
+          <p class="nom-summary">${SINGLE_AWARDS.length} 项单项奖 · ${SPECIAL_AWARDS.length} 项专项奖 · 已公布 ${nominatedCount} 项提名名单</p>
+        </div>
+        <a class="nom-back" href="#/award">← 返回奖项设置</a>
+      </header>
+
+      <section class="nom-section" aria-labelledby="nom-single-head">
+        <div class="nom-section-head">
+          <p class="kicker" id="nom-single-head">单项 ‣ Singles (${SINGLE_AWARDS.length})</p>
+        </div>
+        <div class="nom-grid">${singleCells}</div>
+      </section>
+
+      <section class="nom-section" aria-labelledby="nom-special-head">
+        <div class="nom-section-head">
+          <p class="kicker" id="nom-special-head">专项 ‣ Specials (${SPECIAL_AWARDS.length})</p>
+        </div>
+        <div class="nom-grid">${specialCells}</div>
+      </section>
+
+      <footer class="site-footer award-footer">
+        <span>${escapeHtml(AWARD_EDITION.studio)}</span>
+        <span>${escapeHtml(AWARD_EDITION.title)}(${AWARD_EDITION.year})</span>
+      </footer>
+    </main>
+  `;
+}
+
 function awardView() {
   document.title = `${AWARD_EDITION.title}(${AWARD_EDITION.year}) — CHARON STUDIO`;
   document.body.dataset.page = "award";
@@ -1332,6 +1522,14 @@ function awardView() {
           <span class="award-title-year">(${AWARD_EDITION.year})</span>
         </h1>
       </header>
+
+      <div class="award-entry-bar">
+        <a class="award-nominated-entry" href="#/award/nominated">
+          <span class="award-entry-tag">NOMINATED</span>
+          <span class="award-entry-label">全部提名名单</span>
+          <span class="award-entry-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
 
       <section class="award-section" aria-labelledby="award-single">
         <div class="award-section-head">
@@ -2524,6 +2722,10 @@ async function render() {
     app.innerHTML = awardView();
     const colors = await ensureHomePalette();
     if (parseRoute().name === "award") field.setPalette(colors);
+  } else if (route.name === "award-nominated") {
+    app.innerHTML = awardNominatedListView();
+    const colors = await ensureHomePalette();
+    if (parseRoute().name === "award-nominated") field.setPalette(colors);
   } else if (route.name === "award-nominee") {
     const html = awardNomineeView(route.id);
     if (!html) {
