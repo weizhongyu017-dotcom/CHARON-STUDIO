@@ -2964,19 +2964,20 @@ body[data-page="award-show"] .bmc-page {
   padding-top: 72px;
 }
 
-/* —— NOMINATED showcase: title + covers as one vertically centered block —— */
+/* —— NOMINATED showcase: title locked to same Y; covers flow below —— */
 .show-page {
-  --show-cover: clamp(108px, 12.5vw, 148px);
+  --show-cover: clamp(132px, 14.5vw, 168px);
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding: 72px var(--pad) 48px;
+  /* Fixed title start — same seat for every award, optical mid-upper */
+  padding: clamp(168px, 28vh, 250px) var(--pad) 56px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(28px, 4vh, 44px);
+  justify-content: flex-start;
+  gap: clamp(36px, 4.5vh, 52px);
 }
 
 .show-title {
@@ -3043,13 +3044,13 @@ body[data-page="award-show"] .bmc-page {
 
 .show-grid {
   --show-cols: 5;
-  width: min(100%, 920px);
+  width: min(100%, 980px);
   margin: 0;
   padding-top: 0;
   display: grid;
   grid-template-columns: repeat(var(--show-cols), var(--show-cover));
   justify-content: center;
-  gap: 20px 22px;
+  gap: 22px 26px;
   align-items: start;
   flex: 0 0 auto;
 }
@@ -3100,24 +3101,25 @@ body[data-page="award-show"] .bmc-page {
 
 @media (max-width: 900px) {
   .show-page {
-    --show-cover: clamp(96px, 18vw, 128px);
-    padding-top: 84px;
+    --show-cover: clamp(110px, 20vw, 140px);
+    padding-top: clamp(132px, 22vh, 180px);
   }
 
   .show-grid {
     --show-cols: 3 !important;
-    width: min(100%, 460px);
+    width: min(100%, 520px);
   }
 }
 
 @media (max-width: 560px) {
   .show-page {
-    --show-cover: clamp(88px, 28vw, 112px);
+    --show-cover: clamp(96px, 30vw, 120px);
+    padding-top: 120px;
   }
 
   .show-grid {
     --show-cols: 2 !important;
-    width: min(100%, 300px);
+    width: min(100%, 320px);
   }
 }
 
