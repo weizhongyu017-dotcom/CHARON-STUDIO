@@ -3003,10 +3003,12 @@ window.addEventListener("resize", () => {
     if (document.body.dataset.bmcIntro === "1") {
       bmcIntroToken += 1;
       delete document.body.dataset.bmcIntro;
-      document.querySelector(".bmc-page")?.classList.remove("is-introing");
+      document
+        .querySelector(".bmc-page")
+        ?.classList.remove("is-introing", "is-fade-intro");
       document.querySelector(".bmc-rail")?.classList.remove("is-intro");
       document.querySelectorAll(".bmc-card").forEach((el) => {
-        el.classList.remove("is-intro");
+        el.classList.remove("is-intro", "is-fading");
         el.getAnimations().forEach((a) => a.cancel());
         el.style.opacity = "";
         el.style.transform = "";
