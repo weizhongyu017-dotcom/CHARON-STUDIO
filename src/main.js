@@ -1046,7 +1046,8 @@ function awardNomineeView(id, opts = {}) {
 
   const list = pack.nominees;
   const title = splitAwardEnTitle(pack.en);
-  const isRow = list.length < 10;
+  // Showcase always uses a flat sequential grid — never the V cover-flow.
+  const isRow = showcase || list.length < 10;
 
   const cardOpts = { showWork: showcase };
   let stageBody = "";
@@ -1054,6 +1055,9 @@ function awardNomineeView(id, opts = {}) {
     const rowCards = list
       .map((item, i) => awardNomineeCard(item, "row", i + 1, i + 1, cardOpts))
       .join("");
+    const hint = showcase
+      ? ""
+      : `<span class="bmc-center-hint">点击展开提名名单</span>`;
     stageBody = `
         <button type="button" class="bmc-center is-row-title is-intro-hidden" data-bmc-toggle aria-expanded="false" aria-controls="bmc-list">
           <span class="bmc-center-en">
@@ -1062,11 +1066,9 @@ function awardNomineeView(id, opts = {}) {
           </span>
           <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
           <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
-          <span class="bmc-center-hint">${
-            showcase ? "点击查看完整提名 · 左右键切换奖项" : "点击展开提名名单"
-          }</span>
+          ${hint}
         </button>
-        <div class="bmc-rail is-row is-intro">
+        <div class="bmc-rail is-row is-intro${showcase ? " is-showcase-grid" : ""}">
           ${rowCards}
         </div>`;
   } else {
@@ -1094,9 +1096,7 @@ function awardNomineeView(id, opts = {}) {
             </span>
             <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
             <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
-            <span class="bmc-center-hint">${
-              showcase ? "点击查看完整提名 · 左右键切换奖项" : "点击展开提名名单"
-            }</span>
+            <span class="bmc-center-hint">点击展开提名名单</span>
           </button>
           ${rightCards}
         </div>`;
@@ -1150,24 +1150,37 @@ function fitBmcRail() {
     const page = document.querySelector(".bmc-page");
     const titleEl = page?.querySelector(".bmc-center.is-row-title");
     const kickerEl = page?.querySelector(".bmc-kicker");
+    const showcase =
+      document.body.dataset.page === "award-show" ||
+      rail.classList.contains("is-showcase-grid");
     const edge = Math.max(24, Math.min(72, window.innerWidth * 0.05));
     const availW = Math.max(280, window.innerWidth - edge * 2);
     const titleH = titleEl?.getBoundingClientRect().height || 140;
     const kickerH = kickerEl?.getBoundingClientRect().height || 20;
-    const availH = Math.max(210, window.innerHeight - 170 - titleH - kickerH);
+    const topChrome = showcase ? 210 : 170;
+    const availH = Math.max(210, window.innerHeight - topChrome - titleH - kickerH);
 
-    const twoRows = window.innerWidth < 720 && count >= 4;
-    const cols = twoRows ? Math.ceil(count / 2) : count;
+    // Showcase: flat sequential grid (e.g. 2×5), never the V cover-flow.
+    const twoRows =
+      showcase
+        ? count >= 6
+        : window.innerWidth < 720 && count >= 4;
+    const cols = twoRows
+      ? showcase
+        ? Math.ceil(count / 2)
+        : Math.ceil(count / 2)
+      : count;
     const rows = twoRows ? 2 : 1;
 
-    const gapRatio = cols <= 3 ? 0.065 : cols <= 5 ? 0.04 : 0.028;
+    const gapRatio = cols <= 3 ? 0.065 : cols <= 5 ? 0.045 : 0.03;
     const gap = Math.max(16, Math.min(92, availW * gapRatio));
-    const rowGap = 36;
-    const cap = cols <= 3 ? 290 : cols <= 5 ? 230 : 205;
+    const rowGap = showcase ? 28 : 36;
+    const cap = cols <= 3 ? 290 : cols <= 5 ? 220 : 190;
+    const captionH = showcase ? 72 : 54;
 
     const maxByW = (availW - gap * Math.max(cols - 1, 0)) / cols;
-    const maxByH = (availH - rowGap * (rows - 1)) / rows - 54;
-    const card = Math.max(96, Math.min(cap, maxByW, maxByH));
+    const maxByH = (availH - rowGap * (rows - 1)) / rows - captionH;
+    const card = Math.max(88, Math.min(cap, maxByW, maxByH));
 
     // Scale gap proportionally if cards hit vertical cap so spacing remains balanced.
     const idealGap = twoRows
@@ -1175,7 +1188,7 @@ function fitBmcRail() {
       : Math.max(20, Math.min(110, (availW - card * cols) / Math.max(cols, 1)));
     const usedGap = Math.min(gap, idealGap);
     const totalW = cols * card + Math.max(cols - 1, 0) * usedGap;
-    const rowH = card + 54;
+    const rowH = card + captionH;
     const totalH = rows * rowH + (rows - 1) * rowGap;
 
     rail.style.width = `${Math.round(Math.max(availW, totalW))}px`;
@@ -1183,7 +1196,7 @@ function fitBmcRail() {
     rail.style.setProperty("--bmc-card", `${Math.round(card)}px`);
     rail.style.setProperty("--bmc-center", "auto");
 
-    const maxYaw = cols <= 3 ? 8 : 13;
+    const maxYaw = showcase ? 0 : cols <= 3 ? 8 : 13;
     cards.forEach((el, i) => {
       const r = twoRows ? Math.floor(i / cols) : 0;
       const rowCount = twoRows
@@ -1197,14 +1210,14 @@ function fitBmcRail() {
       const y = -totalH / 2 + rowH / 2 + r * (rowH + rowGap);
       const norm =
         rowCount > 1 ? (c - (rowCount - 1) / 2) / ((rowCount - 1) / 2) : 0;
-      const yaw = twoRows ? 0 : -norm * maxYaw;
+      const yaw = twoRows || showcase ? 0 : -norm * maxYaw;
 
       el.style.left = `calc(50% + ${x.toFixed(1)}px)`;
       el.style.top = `calc(50% + ${y.toFixed(1)}px)`;
       el.style.setProperty("--bmc-depth", String(i + 1));
       el.style.setProperty("--bmc-yaw", `${yaw.toFixed(1)}deg`);
       el.style.setProperty("--bmc-zoom", "1");
-      el.style.setProperty("--bmc-persp", "780px");
+      el.style.setProperty("--bmc-persp", showcase ? "1200px" : "780px");
     });
     return;
   }
