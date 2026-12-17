@@ -1,4 +1,4 @@
-import { HOME_PALETTE } from "./palette.js?v=112";
+import { HOME_PALETTE } from "./palette.js?v=113";
 
 const VERT = `
 attribute vec2 a_pos;
@@ -85,45 +85,43 @@ void main() {
   float ridge = smoothstep(0.58, 0.92, n2) * smoothstep(0.35, 0.8, n3);
   ridge *= 0.55 + 0.45 * sin(t * 1.1 + n * 6.2831);
 
-  // slow breathing exposure (light ↔ shadow) — softer, less black crush
+  // slow breathing — restrained so type stays readable
   float breath = 0.5 + 0.5 * sin(t * 0.38 + n * 2.0);
-  float shade = smoothstep(0.5, 0.16, n) * (0.28 + 0.4 * (1.0 - breath));
+  float shade = smoothstep(0.52, 0.14, n) * (0.35 + 0.45 * (1.0 - breath));
 
-  vec3 c0 = saturateCol(u_c0, 1.32);
-  vec3 c1 = saturateCol(u_c1, 1.38);
-  vec3 c2 = saturateCol(u_c2, 1.4);
-  vec3 c3 = saturateCol(u_c3, 1.36);
+  vec3 c0 = saturateCol(u_c0, 1.22);
+  vec3 c1 = saturateCol(u_c1, 1.26);
+  vec3 c2 = saturateCol(u_c2, 1.28);
+  vec3 c3 = saturateCol(u_c3, 1.24);
 
-  // lacquer underlayer instead of pure black ink
-  vec3 ink = mix(vec3(0.12, 0.02, 0.03), c0, 0.55);
-  vec3 col = mix(c0, c1, smoothstep(0.12, 0.88, n));
-  col = mix(col, c2, mist * 0.98);
-  col = mix(col, c1 * 0.65 + c3 * 0.35, ember * 0.88);
-  col = mix(col, c1 * 0.4 + c2 * 0.4 + c3 * 0.2, vein * 0.6);
-  col += c2 * bloom * 0.48;
-  col += c1 * bloom * ember * 0.22;
-  col += c3 * ember * 0.14;
+  // deep lacquer underlayer — dark, still red-tinted
+  vec3 ink = mix(vec3(0.04, 0.01, 0.015), c0, 0.7);
+  vec3 col = mix(c0, c1, smoothstep(0.14, 0.86, n));
+  col = mix(col, c2, mist * 0.72);
+  col = mix(col, c1 * 0.7 + c3 * 0.3, ember * 0.7);
+  col = mix(col, c1 * 0.45 + c2 * 0.35 + c3 * 0.2, vein * 0.42);
+  col += c2 * bloom * 0.22;
+  col += c1 * bloom * ember * 0.12;
+  col += c3 * ember * 0.08;
 
-  // light: red-gold shafts + lacquer ridges
-  vec3 lightTint = mix(c2, c1, 0.28) * 1.6 + vec3(0.14, 0.1, 0.04);
-  col += lightTint * shaft * (0.52 + u_mode * 0.14);
-  col += mix(c2, c1, 0.4) * ridge * 0.4;
-  col += c2 * bloom * breath * 0.26;
-  col += c2 * mist * shaft * 0.2;
-  col += c1 * mist * 0.1;
+  // light: quieter red-gold shafts
+  vec3 lightTint = mix(c2, c1, 0.32) * 1.25 + vec3(0.08, 0.06, 0.02);
+  col += lightTint * shaft * (0.28 + u_mode * 0.1);
+  col += mix(c2, c1, 0.4) * ridge * 0.22;
+  col += c2 * bloom * breath * 0.12;
+  col += c2 * mist * shaft * 0.08;
 
-  // shadow: burgundy troughs, not black voids
-  col = mix(col, ink, shade * 0.22);
-  col *= 1.0 - shade * 0.1;
+  // deeper troughs for contrast under white type
+  col = mix(col, ink, shade * 0.34);
+  col *= 1.0 - shade * 0.16;
 
-  // higher floor exposure — less black, more lacquer red/gold
-  col = mix(ink, col, 0.96);
-  col *= 0.62 + vein * 0.34 + bloom * 0.28 + shaft * 0.16 + breath * 0.1;
-  col = saturateCol(col, 1.22 + u_mode * 0.12);
-  col = pow(max(col, vec3(0.0)), vec3(0.9));
+  col = mix(ink, col, 0.88);
+  col *= 0.42 + vein * 0.28 + bloom * 0.18 + shaft * 0.1 + breath * 0.06;
+  col = saturateCol(col, 1.1 + u_mode * 0.08);
+  col = pow(max(col, vec3(0.0)), vec3(0.96));
 
-  float vignette = smoothstep(1.6, 0.12, length(p * 0.78));
-  col *= mix(0.62, 1.08, vignette);
+  float vignette = smoothstep(1.55, 0.1, length(p * 0.8));
+  col *= mix(0.4, 0.98, vignette);
 
   gl_FragColor = vec4(col, 1.0);
 }
