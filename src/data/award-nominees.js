@@ -961,12 +961,12 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-vernal-single/ding-shiguang-wuming-huaxiang.jpg",
       },
       {
-        artist: "丁世光",
-        work: "月食 (The Weeping Woman)",
+        artist: "任素汐 / 毛不易",
+        work: "别来无恙",
         kind: "single",
         kindZh: "单曲",
-        sortKey: "Ding Shiguang Yueshi",
-        cover: "./src/media/best-vernal-single/ding-shiguang-yueshi.jpg",
+        sortKey: "Ren Suxi",
+        cover: "./src/media/best-vernal-single/ren-suxi-mao-buyi-bielai-wuyang.jpg",
       },
       {
         artist: "George Benson",
