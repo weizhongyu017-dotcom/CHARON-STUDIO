@@ -127,10 +127,10 @@ export const year2026 = {
           "rank": 1
         },
         {
-          "title": "月食 (The Weeping Woman)",
-          "artist": "丁世光",
-          "album": "月食 - Single",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3a/74/dd/3a74dd73-330a-ea50-47ec-1519f75e368f/9555150725866.jpg/1200x1200bb.jpg",
+          "title": "别来无恙",
+          "artist": "任素汐/毛不易",
+          "album": "浮尘几章 - EP",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/20/f9/40/20f940a5-2fdb-bafb-2872-3a21e2a1f923/4896010447432.jpg/1200x1200bb.jpg",
           "hue": "#9bb8a8",
           "rank": 2
         },

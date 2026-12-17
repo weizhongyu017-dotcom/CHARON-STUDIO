@@ -13,7 +13,7 @@ import {
   YEARS,
   findMonth,
   monthsForYear,
-} from "./data/catalog.js?v=62";
+} from "./data/catalog.js?v=63";
 import {
   buildAlbumStats,
   buildArtistBoard,
@@ -37,7 +37,7 @@ import {
   SPECIAL_AWARDS,
 } from "./data/awards.js?v=151";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=151";
+import { getAwardNominees } from "./data/award-nominees.js?v=152";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
