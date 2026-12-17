@@ -1393,10 +1393,10 @@ async function playBmcShowcaseIntro(rail, center, page, cards) {
   }
 
   // Hold on the title, then reveal covers one by one in place — slower cadence
-  if (!(await waitMs(900, token))) return;
+  if (!(await waitMs(1100, token))) return;
 
-  const fadeMs = 1200;
-  const stagger = 420;
+  const fadeMs = 1800;
+  const stagger = 700;
   for (let i = 0; i < cards.length; i++) {
     if (token !== bmcIntroToken) return;
     const el = cards[i];
