@@ -2964,20 +2964,38 @@ body[data-page="award-show"] .bmc-page {
   padding-top: 72px;
 }
 
-/* —— NOMINATED showcase: title locked to same Y; covers flow below —— */
+/* —— NOMINATED showcase: title locked; covers shrink to fit one viewport —— */
+body[data-page="award-show"] {
+  overflow: hidden;
+  height: 100vh;
+}
+
 .show-page {
-  --show-cover: clamp(280px, 30vw, 400px);
+  --show-cover: 280px;
   position: relative;
   z-index: 1;
+  height: 100vh;
   min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
   /* Fixed title start — same seat for every award */
-  padding: clamp(108px, 13vh, 152px) clamp(16px, 3vw, 40px) 48px;
+  padding: clamp(108px, 13vh, 152px) clamp(16px, 3vw, 40px) 36px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: clamp(48px, 6vh, 76px);
+}
+
+.show-page.is-compact {
+  padding-top: clamp(88px, 9vh, 120px);
+  gap: clamp(28px, 3.6vh, 44px);
+}
+
+.show-page.is-dense {
+  padding-top: clamp(76px, 7.5vh, 104px);
+  gap: clamp(20px, 2.6vh, 32px);
 }
 
 .show-title {
@@ -2992,6 +3010,14 @@ body[data-page="award-show"] .bmc-page {
   gap: 16px;
   justify-items: center;
   flex: 0 0 auto;
+}
+
+.show-page.is-compact .show-title {
+  gap: 10px;
+}
+
+.show-page.is-dense .show-title {
+  gap: 8px;
 }
 
 .show-title.is-hidden,
@@ -3025,11 +3051,35 @@ body[data-page="award-show"] .bmc-page {
   font-size: clamp(64px, 7.4vw, 108px);
 }
 
+.show-page.is-compact .show-en-top {
+  font-size: clamp(42px, 4.8vw, 68px);
+}
+
+.show-page.is-compact .show-en-rest {
+  font-size: clamp(48px, 5.6vw, 80px);
+}
+
+.show-page.is-dense .show-en-top {
+  font-size: clamp(34px, 3.8vw, 54px);
+}
+
+.show-page.is-dense .show-en-rest {
+  font-size: clamp(38px, 4.4vw, 64px);
+}
+
 .show-zh {
   font-family: "Noto Sans SC", var(--sans);
   font-size: clamp(22px, 2vw, 32px);
   letter-spacing: 0.28em;
   opacity: 0.72;
+}
+
+.show-page.is-compact .show-zh {
+  font-size: clamp(17px, 1.5vw, 24px);
+}
+
+.show-page.is-dense .show-zh {
+  font-size: clamp(15px, 1.3vw, 20px);
 }
 
 .show-status {
@@ -3040,6 +3090,11 @@ body[data-page="award-show"] .bmc-page {
   opacity: 0.5;
   border: 1px solid rgba(255, 255, 255, 0.28);
   padding: 8px 18px;
+}
+
+.show-page.is-compact .show-status {
+  padding: 5px 12px;
+  font-size: clamp(11px, 0.9vw, 13px);
 }
 
 .show-grid {
@@ -3059,9 +3114,13 @@ body[data-page="award-show"] .bmc-page {
   margin: 0;
   width: var(--show-cover);
   display: grid;
-  gap: 14px;
+  gap: 10px;
   justify-items: center;
   text-align: center;
+}
+
+.show-page.is-compact .show-cell {
+  gap: 8px;
 }
 
 .show-cell-frame {
@@ -3079,7 +3138,7 @@ body[data-page="award-show"] .bmc-page {
 }
 
 .show-cell-artist {
-  font-size: clamp(16px, 1.35vw, 22px);
+  font-size: clamp(12px, calc(var(--show-cover) * 0.055), 22px);
   font-weight: 600;
   letter-spacing: 0.02em;
   max-width: 100%;
@@ -3089,8 +3148,8 @@ body[data-page="award-show"] .bmc-page {
 }
 
 .show-cell-work {
-  font-size: clamp(14px, 1.15vw, 18px);
-  line-height: 1.35;
+  font-size: clamp(11px, calc(var(--show-cover) * 0.045), 18px);
+  line-height: 1.3;
   opacity: 0.55;
   max-width: 100%;
   display: -webkit-box;
@@ -3099,33 +3158,23 @@ body[data-page="award-show"] .bmc-page {
   overflow: hidden;
 }
 
-@media (max-width: 1200px) {
-  .show-page {
-    --show-cover: clamp(220px, 26vw, 300px) !important;
-  }
-}
-
 @media (max-width: 900px) {
   .show-page {
-    --show-cover: clamp(168px, 28vw, 220px) !important;
-    padding-top: clamp(96px, 12vh, 128px);
+    padding-top: clamp(88px, 10vh, 120px);
   }
 
   .show-grid {
-    --show-cols: 3 !important;
-    width: min(100%, 860px);
+    width: min(100%, 920px);
   }
 }
 
 @media (max-width: 560px) {
   .show-page {
-    --show-cover: clamp(136px, 40vw, 180px) !important;
-    padding-top: 88px;
+    padding-top: 80px;
   }
 
   .show-grid {
-    --show-cols: 2 !important;
-    width: min(100%, 460px);
+    width: min(100%, 480px);
   }
 }
 

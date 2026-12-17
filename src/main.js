@@ -970,6 +970,92 @@ function bindAwardShowcaseNav() {
   unbindAwardShowNav = () => window.removeEventListener("keydown", onKey);
 }
 
+function showGridLayout(count) {
+  const n = Math.max(1, count | 0);
+  const w = window.innerWidth;
+  if (w <= 560) {
+    const cols = Math.min(2, n);
+    return { cols, rows: Math.ceil(n / cols) };
+  }
+  if (w <= 900) {
+    const cols = Math.min(3, n);
+    return { cols, rows: Math.ceil(n / cols) };
+  }
+  if (n <= 5) return { cols: n, rows: 1 };
+  if (n === 6) return { cols: 3, rows: 2 };
+  if (n <= 8) return { cols: 4, rows: Math.ceil(n / 4) };
+  return { cols: 5, rows: Math.ceil(n / 5) };
+}
+
+function fitShowGridToViewport() {
+  const page = document.querySelector(".show-page");
+  const grid = document.querySelector(".show-grid");
+  const title = document.querySelector(".show-title");
+  if (!page || !grid) return;
+
+  const cells = [...grid.querySelectorAll(".show-cell")];
+  const count = cells.length;
+  if (!count) return;
+
+  const { cols, rows } = showGridLayout(count);
+  grid.style.setProperty("--show-cols", String(cols));
+  page.dataset.showRows = String(rows);
+  page.dataset.showCount = String(count);
+
+  const compact = rows >= 2;
+  page.classList.toggle("is-compact", compact);
+  page.classList.toggle("is-dense", rows >= 3 || count >= 9);
+
+  const pageStyle = getComputedStyle(page);
+  const padTop = parseFloat(pageStyle.paddingTop) || 0;
+  const padBottom = parseFloat(pageStyle.paddingBottom) || 0;
+  const padLeft = parseFloat(pageStyle.paddingLeft) || 0;
+  const padRight = parseFloat(pageStyle.paddingRight) || 0;
+  const pageGap = parseFloat(pageStyle.rowGap || pageStyle.gap) || 48;
+
+  const gapX = compact ? 28 : 48;
+  const gapY = compact ? 22 : 36;
+  grid.style.gap = `${gapY}px ${gapX}px`;
+
+  const titleH = title ? title.getBoundingClientRect().height : 180;
+  const availH = Math.max(
+    160,
+    window.innerHeight - padTop - padBottom - titleH - pageGap - 6
+  );
+  const availW = Math.max(160, page.clientWidth - padLeft - padRight);
+
+  const maxByW = (availW - (cols - 1) * gapX) / cols;
+  const caption = compact ? 58 : 72;
+  const maxByH = (availH - (rows - 1) * gapY) / rows - caption;
+  const preferredMax = count <= 3 ? 400 : count <= 5 ? 300 : count <= 6 ? 240 : 220;
+  const cover = Math.max(
+    96,
+    Math.floor(Math.min(maxByW, maxByH, preferredMax))
+  );
+
+  page.style.setProperty("--show-cover", `${cover}px`);
+
+  // Second pass after caption fonts settle to the new cover size
+  const sample = cells[0];
+  if (!sample) return;
+  const frame = sample.querySelector(".show-cell-frame");
+  const measuredCaption = Math.max(
+    44,
+    sample.getBoundingClientRect().height - (frame?.getBoundingClientRect().height || cover)
+  );
+  const refined = Math.max(
+    96,
+    Math.floor(
+      Math.min(
+        maxByW,
+        (availH - (rows - 1) * gapY) / rows - measuredCaption,
+        preferredMax
+      )
+    )
+  );
+  if (refined !== cover) page.style.setProperty("--show-cover", `${refined}px`);
+}
+
 function awardShowcaseView(id) {
   const packs = nominatedPacksInOrder();
   if (!packs.length) return null;
@@ -980,15 +1066,7 @@ function awardShowcaseView(id) {
   const next = packs[idx + 1];
   const title = splitAwardEnTitle(pack.en);
   const list = pack.nominees;
-  const cols = list.length <= 5 ? list.length : Math.ceil(list.length / 2);
-  const coverByCols = {
-    1: "clamp(340px, 44vw, 520px)",
-    2: "clamp(300px, 36vw, 440px)",
-    3: "clamp(280px, 30vw, 400px)",
-    4: "clamp(236px, 22vw, 310px)",
-    5: "clamp(200px, 17vw, 268px)",
-  };
-  const cover = coverByCols[Math.min(Math.max(cols, 1), 5)];
+  const { cols, rows } = showGridLayout(list.length);
 
   document.title = `${pack.en} — NOMINATED — CHARON STUDIO`;
   document.body.dataset.page = "award-show";
@@ -1028,7 +1106,7 @@ function awardShowcaseView(id) {
         }
       </div>
     </nav>
-    <main class="show-page" style="--show-cover:${cover}">
+    <main class="show-page" data-show-rows="${rows}" data-show-count="${list.length}">
       <header class="show-title is-hidden">
         <p class="show-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
         <h1 class="show-en">
@@ -1377,6 +1455,8 @@ async function playShowGridIntro() {
   const cells = [...document.querySelectorAll(".show-cell")];
   if (!page || !cells.length) return;
 
+  fitShowGridToViewport();
+
   const token = ++bmcIntroToken;
   document.body.dataset.bmcIntro = "1";
 
@@ -1395,6 +1475,7 @@ async function playShowGridIntro() {
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     finish();
+    fitShowGridToViewport();
     return;
   }
 
@@ -2972,7 +3053,14 @@ async function render() {
     }
     app.innerHTML = html;
     bindAwardShowcaseNav();
+    fitShowGridToViewport();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (document.body.dataset.page === "award-show") fitShowGridToViewport();
+      });
+    }
     requestAnimationFrame(() => {
+      fitShowGridToViewport();
       requestAnimationFrame(() => {
         playShowGridIntro();
       });
@@ -3029,7 +3117,13 @@ window.addEventListener("resize", () => {
         el.getAnimations().forEach((a) => a.cancel());
         el.style.opacity = "";
       });
+      const t = document.querySelector(".show-title");
+      if (t) {
+        t.style.opacity = "";
+        t.style.transform = "";
+      }
     }
+    fitShowGridToViewport();
     return;
   }
   if (document.body.dataset.page === "award-nominee") {
