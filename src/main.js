@@ -206,6 +206,13 @@ function parseRoute() {
     return { name: "news-index" };
   }
 
+  if (p === "/award/show" || p === "/award/show/") {
+    return { name: "award-show", id: null };
+  }
+  const awardShow = p.match(/^\/award\/show\/([^/]+)\/?$/);
+  if (awardShow) {
+    return { name: "award-show", id: decodeURIComponent(awardShow[1]) };
+  }
   if (p === "/award/nominated" || p === "/award/nominated/") {
     return { name: "award-nominated" };
   }
@@ -929,15 +936,81 @@ function awardLandingView() {
         </h1>
         <p class="sla-sub">用音乐铭记我们的 <em>${AWARD_EDITION.year}</em></p>
         <div class="sla-actions">
-          <a class="sla-btn" href="#/award">进入奖项</a>
-          <a class="sla-btn is-ghost" href="#/studio">进入工作室</a>
+          <a class="sla-btn is-ghost" href="#/award">进入奖项</a>
+          <a class="sla-btn" href="#/award/show">NOMINATED</a>
         </div>
       </section>
     </main>
   `;
 }
 
-function awardNomineeCard(item, side, depth, rank) {
+function nominatedPacksInOrder() {
+  return SINGLE_AWARDS.map((a) => (a.id ? getAwardNominees(a.id) : null)).filter(
+    Boolean
+  );
+}
+
+let unbindAwardShowNav = null;
+
+function bindAwardShowcaseNav() {
+  if (typeof unbindAwardShowNav === "function") {
+    unbindAwardShowNav();
+    unbindAwardShowNav = null;
+  }
+  const onKey = (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const sel =
+      e.key === "ArrowRight" ? ".bmc-show-next[href]" : ".bmc-show-prev[href]";
+    const link = document.querySelector(sel);
+    if (!link) return;
+    e.preventDefault();
+    location.hash = link.getAttribute("href");
+  };
+  window.addEventListener("keydown", onKey);
+  unbindAwardShowNav = () => window.removeEventListener("keydown", onKey);
+}
+
+function awardShowcaseView(id) {
+  const packs = nominatedPacksInOrder();
+  if (!packs.length) return null;
+  let idx = packs.findIndex((p) => p.id === id);
+  if (idx < 0) idx = 0;
+  const pack = packs[idx];
+  const prev = packs[idx - 1];
+  const next = packs[idx + 1];
+  const body = awardNomineeView(pack.id, { showcase: true });
+  if (!body) return null;
+
+  const nav = `
+    <nav class="bmc-show-nav" aria-label="Nominated showcase">
+      <a class="bmc-show-home" href="#/">← 开场</a>
+      <div class="bmc-show-step">
+        ${
+          prev
+            ? `<a class="bmc-show-prev" href="#/award/show/${encodeURIComponent(prev.id)}">← 上一项</a>`
+            : `<span class="bmc-show-prev is-disabled" aria-disabled="true">← 上一项</span>`
+        }
+        <p class="bmc-show-progress">
+          <span class="bmc-show-index">${pad(idx + 1)} / ${pad(packs.length)}</span>
+          <span class="bmc-show-name">${escapeHtml(pack.zh)}</span>
+          <span class="bmc-show-en">${escapeHtml(pack.en)}</span>
+        </p>
+        ${
+          next
+            ? `<a class="bmc-show-next" href="#/award/show/${encodeURIComponent(next.id)}">下一项 →</a>`
+            : `<a class="bmc-show-next" href="#/">完成 ↑</a>`
+        }
+      </div>
+    </nav>`;
+
+  return body.replace(
+    '<main class="bmc-page',
+    `${nav}<main class="bmc-page is-showcase`
+  );
+}
+
+function awardNomineeCard(item, side, depth, rank, opts = {}) {
+  const showWork = Boolean(opts.showWork);
   return `
     <figure class="bmc-card" style="--bmc-depth:${depth}; --bmc-rank:${rank}" data-side="${side}">
       <div class="bmc-card-pose">
@@ -945,6 +1018,11 @@ function awardNomineeCard(item, side, depth, rank) {
           <img src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
         </div>
         <figcaption class="bmc-card-artist">${escapeHtml(item.artist)}</figcaption>
+        ${
+          showWork
+            ? `<p class="bmc-card-work">${escapeHtml(item.work)}</p>`
+            : ""
+        }
       </div>
     </figure>
   `;
@@ -957,22 +1035,24 @@ function splitAwardEnTitle(en) {
   return { top: text, rest: "" };
 }
 
-function awardNomineeView(id) {
+function awardNomineeView(id, opts = {}) {
   const pack = getAwardNominees(id);
   if (!pack) return null;
+  const showcase = Boolean(opts.showcase);
 
   document.title = `${pack.en} — ${AWARD_EDITION.title} — CHARON STUDIO`;
-  document.body.dataset.page = "award-nominee";
+  document.body.dataset.page = showcase ? "award-show" : "award-nominee";
   field.setMode(0.15);
 
   const list = pack.nominees;
   const title = splitAwardEnTitle(pack.en);
   const isRow = list.length < 10;
 
+  const cardOpts = { showWork: showcase };
   let stageBody = "";
   if (isRow) {
     const rowCards = list
-      .map((item, i) => awardNomineeCard(item, "row", i + 1, i + 1))
+      .map((item, i) => awardNomineeCard(item, "row", i + 1, i + 1, cardOpts))
       .join("");
     stageBody = `
         <button type="button" class="bmc-center is-row-title is-intro-hidden" data-bmc-toggle aria-expanded="false" aria-controls="bmc-list">
@@ -982,7 +1062,9 @@ function awardNomineeView(id) {
           </span>
           <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
           <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
-          <span class="bmc-center-hint">点击展开提名名单</span>
+          <span class="bmc-center-hint">${
+            showcase ? "点击查看完整提名 · 左右键切换奖项" : "点击展开提名名单"
+          }</span>
         </button>
         <div class="bmc-rail is-row is-intro">
           ${rowCards}
@@ -993,11 +1075,13 @@ function awardNomineeView(id) {
     const left = list.slice(0, mid);
     const right = list.slice(mid);
     const leftCards = left
-      .map((item, i) => awardNomineeCard(item, "left", left.length - i, i + 1))
+      .map((item, i) =>
+        awardNomineeCard(item, "left", left.length - i, i + 1, cardOpts)
+      )
       .join("");
     const rightCards = right
       .map((item, i) =>
-        awardNomineeCard(item, "right", i + 1, mid + i + 1)
+        awardNomineeCard(item, "right", i + 1, mid + i + 1, cardOpts)
       )
       .join("");
     stageBody = `
@@ -1010,7 +1094,9 @@ function awardNomineeView(id) {
             </span>
             <span class="bmc-center-zh">${escapeHtml(pack.zh)}</span>
             <span class="bmc-center-status">${escapeHtml(pack.status)}</span>
-            <span class="bmc-center-hint">点击展开提名名单</span>
+            <span class="bmc-center-hint">${
+              showcase ? "点击查看完整提名 · 左右键切换奖项" : "点击展开提名名单"
+            }</span>
           </button>
           ${rightCards}
         </div>`;
@@ -1044,7 +1130,9 @@ function awardNomineeView(id) {
           <p>${list.length} 组提名 · 按歌手首字母排序</p>
         </header>
         <ol class="bmc-list">${rows}</ol>
-        <a class="bmc-back" href="#/award">← 返回奖项设置</a>
+        <a class="bmc-back" href="${showcase ? "#/" : "#/award"}">${
+          showcase ? "← 返回开场" : "← 返回奖项设置"
+        }</a>
       </section>
     </main>
   `;
@@ -2599,6 +2687,10 @@ async function render() {
     destroyDiscRail();
     destroyDiscRail = null;
   }
+  if (typeof unbindAwardShowNav === "function") {
+    unbindAwardShowNav();
+    unbindAwardShowNav = null;
+  }
 
   if (route.name === "month") {
     const month = findMonth(route.year, route.month);
@@ -2726,6 +2818,40 @@ async function render() {
     app.innerHTML = awardNominatedListView();
     const colors = await ensureHomePalette();
     if (parseRoute().name === "award-nominated") field.setPalette(colors);
+  } else if (route.name === "award-show") {
+    const packs = nominatedPacksInOrder();
+    if (!packs.length) {
+      location.hash = "#/award";
+      return;
+    }
+    const startId = route.id && packs.some((p) => p.id === route.id) ? route.id : packs[0].id;
+    if (!route.id || route.id !== startId) {
+      location.hash = `#/award/show/${encodeURIComponent(startId)}`;
+      return;
+    }
+    const html = awardShowcaseView(startId);
+    if (!html) {
+      location.hash = "#/";
+      return;
+    }
+    app.innerHTML = html;
+    bindAwardNomineeToggle();
+    bindAwardShowcaseNav();
+    const runFit = () => {
+      if (document.body.dataset.bmcIntro === "1") return;
+      fitBmcRail();
+    };
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        playBmcIntro();
+      });
+    });
+    document.querySelectorAll(".bmc-card-frame img").forEach((img) => {
+      if (img.complete) return;
+      img.addEventListener("load", runFit, { once: true });
+    });
+    const colors = await ensureHomePalette();
+    if (parseRoute().name === "award-show") field.setPalette(colors);
   } else if (route.name === "award-nominee") {
     const html = awardNomineeView(route.id);
     if (!html) {
@@ -2766,7 +2892,10 @@ window.addEventListener("hashchange", () => {
 });
 window.addEventListener("resize", () => {
   if (document.body.dataset.page === "home") fitMast();
-  if (document.body.dataset.page === "award-nominee") {
+  if (
+    document.body.dataset.page === "award-nominee" ||
+    document.body.dataset.page === "award-show"
+  ) {
     if (document.body.dataset.bmcIntro === "1") {
       bmcIntroToken += 1;
       delete document.body.dataset.bmcIntro;
