@@ -115,10 +115,10 @@ export async function paletteFromTracks(tracks) {
  * Studio field: muted lacquer red + gold — dark enough for white type.
  */
 export const HOME_PALETTE = [
-  [0.22, 0.05, 0.07],
-  [0.46, 0.14, 0.16],
-  [0.62, 0.48, 0.16],
-  [0.58, 0.26, 0.14],
+  [0.14, 0.03, 0.045],
+  [0.32, 0.09, 0.11],
+  [0.42, 0.32, 0.1],
+  [0.4, 0.16, 0.09],
 ];
 
 function mix3(a, b, t) {
