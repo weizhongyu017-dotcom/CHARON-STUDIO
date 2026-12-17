@@ -2964,24 +2964,30 @@ body[data-page="award-show"] .bmc-page {
   padding-top: 72px;
 }
 
-/* —— NOMINATED showcase: flat grid, no V cover-flow —— */
+/* —— NOMINATED showcase: fixed title seat + compact flat grid —— */
 .show-page {
+  --show-title-top: 118px;
+  --show-title-h: 168px;
+  --show-cover: clamp(96px, 11vw, 132px);
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding: 88px var(--pad) 8vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(28px, 4.5vh, 52px);
+  padding: 0 var(--pad) 7vh;
+  box-sizing: border-box;
 }
 
 .show-title {
+  position: absolute;
+  top: var(--show-title-top);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 720px);
+  min-height: var(--show-title-h);
   text-align: center;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   justify-items: center;
-  max-width: min(92vw, 720px);
+  align-content: start;
 }
 
 .show-title.is-hidden,
@@ -3008,16 +3014,16 @@ body[data-page="award-show"] .bmc-page {
 }
 
 .show-en-top {
-  font-size: clamp(28px, 3.2vw, 46px);
+  font-size: clamp(24px, 2.6vw, 38px);
 }
 
 .show-en-rest {
-  font-size: clamp(32px, 3.8vw, 54px);
+  font-size: clamp(28px, 3.1vw, 44px);
 }
 
 .show-zh {
   font-family: "Noto Sans SC", var(--sans);
-  font-size: clamp(14px, 1.2vw, 18px);
+  font-size: clamp(13px, 1.1vw, 17px);
   letter-spacing: 0.28em;
   opacity: 0.72;
 }
@@ -3034,24 +3040,28 @@ body[data-page="award-show"] .bmc-page {
 
 .show-grid {
   --show-cols: 5;
-  width: min(100%, 1180px);
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding-top: calc(var(--show-title-top) + var(--show-title-h) + 18px);
   display: grid;
-  grid-template-columns: repeat(var(--show-cols), minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 28px) clamp(14px, 1.8vw, 24px);
+  grid-template-columns: repeat(var(--show-cols), var(--show-cover));
+  justify-content: center;
+  gap: 18px 20px;
   align-items: start;
 }
 
 .show-cell {
   margin: 0;
+  width: var(--show-cover);
   display: grid;
-  gap: 8px;
+  gap: 7px;
   justify-items: center;
   text-align: center;
 }
 
 .show-cell-frame {
-  width: 100%;
-  aspect-ratio: 1;
+  width: var(--show-cover);
+  height: var(--show-cover);
   overflow: hidden;
   background: #111;
 }
@@ -3064,7 +3074,7 @@ body[data-page="award-show"] .bmc-page {
 }
 
 .show-cell-artist {
-  font-size: clamp(12px, 0.95vw, 15px);
+  font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 600;
   letter-spacing: 0.02em;
   max-width: 100%;
@@ -3074,7 +3084,7 @@ body[data-page="award-show"] .bmc-page {
 }
 
 .show-cell-work {
-  font-size: clamp(10px, 0.75vw, 12px);
+  font-size: clamp(10px, 0.7vw, 11px);
   line-height: 1.35;
   opacity: 0.55;
   max-width: 100%;
@@ -3085,14 +3095,26 @@ body[data-page="award-show"] .bmc-page {
 }
 
 @media (max-width: 900px) {
+  .show-page {
+    --show-title-top: 108px;
+    --show-title-h: 150px;
+    --show-cover: clamp(88px, 18vw, 120px);
+  }
+
   .show-grid {
     --show-cols: 3 !important;
+    width: min(100%, 420px);
   }
 }
 
 @media (max-width: 560px) {
+  .show-page {
+    --show-cover: clamp(84px, 28vw, 110px);
+  }
+
   .show-grid {
     --show-cols: 2 !important;
+    width: min(100%, 280px);
   }
 }
 
