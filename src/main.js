@@ -1380,7 +1380,7 @@ async function playShowGridIntro() {
     });
     if (title) {
       title.style.opacity = "";
-      title.style.transform = "translateX(-50%)";
+      title.style.transform = "";
     }
     delete document.body.dataset.bmcIntro;
   };
@@ -1405,8 +1405,8 @@ async function playShowGridIntro() {
     await animateEl(
       title,
       [
-        { opacity: 0, transform: "translateX(-50%) translateY(14px)" },
-        { opacity: 1, transform: "translateX(-50%) translateY(0)" },
+        { opacity: 0, transform: "translateY(14px)" },
+        { opacity: 1, transform: "translateY(0)" },
       ],
       {
         duration: 1400,
@@ -1416,7 +1416,7 @@ async function playShowGridIntro() {
     );
     if (token !== bmcIntroToken) return;
     title.style.opacity = "";
-    title.style.transform = "translateX(-50%)";
+    title.style.transform = "";
   }
 
   if (!(await waitMs(900, token))) return;
