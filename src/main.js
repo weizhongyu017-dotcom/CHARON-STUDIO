@@ -978,10 +978,28 @@ function awardShowcaseView(id) {
   const pack = packs[idx];
   const prev = packs[idx - 1];
   const next = packs[idx + 1];
-  const body = awardNomineeView(pack.id, { showcase: true });
-  if (!body) return null;
+  const title = splitAwardEnTitle(pack.en);
+  const list = pack.nominees;
+  const cols = list.length <= 5 ? list.length : Math.ceil(list.length / 2);
 
-  const nav = `
+  document.title = `${pack.en} — NOMINATED — CHARON STUDIO`;
+  document.body.dataset.page = "award-show";
+  field.setMode(0.15);
+
+  const cells = list
+    .map(
+      (item, i) => `
+      <figure class="show-cell is-hidden" style="--show-i:${i}">
+        <div class="show-cell-frame">
+          <img src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
+        </div>
+        <figcaption class="show-cell-artist">${escapeHtml(item.artist)}</figcaption>
+        <p class="show-cell-work">${escapeHtml(item.work)}</p>
+      </figure>`
+    )
+    .join("");
+
+  return `
     <nav class="bmc-show-nav" aria-label="Nominated showcase">
       <a class="bmc-show-home" href="#/">← 开场</a>
       <div class="bmc-show-step">
@@ -1001,31 +1019,22 @@ function awardShowcaseView(id) {
             : `<a class="bmc-show-next" href="#/">完成 ↑</a>`
         }
       </div>
-    </nav>`;
-
-  // Force showcase + flat row classes regardless of source markup.
-  let html = body;
-  if (html.includes('<main class="bmc-page is-row">')) {
-    html = html.replace(
-      '<main class="bmc-page is-row">',
-      `${nav}<main class="bmc-page is-showcase is-row">`
-    );
-  } else if (html.includes('<main class="bmc-page">')) {
-    html = html.replace(
-      '<main class="bmc-page">',
-      `${nav}<main class="bmc-page is-showcase is-row">`
-    );
-  } else {
-    html = html.replace(
-      /<main class="bmc-page[^"]*"/,
-      `${nav}<main class="bmc-page is-showcase is-row"`
-    );
-  }
-  html = html.replace(
-    /class="bmc-rail is-row is-intro(?: is-showcase-grid)?"/g,
-    'class="bmc-rail is-row is-intro is-showcase-grid"'
-  );
-  return html;
+    </nav>
+    <main class="show-page">
+      <header class="show-title is-hidden">
+        <p class="show-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
+        <h1 class="show-en">
+          <span class="show-en-top">${escapeHtml(title.top)}</span>
+          ${title.rest ? `<span class="show-en-rest">${escapeHtml(title.rest)}</span>` : ""}
+        </h1>
+        <p class="show-zh">${escapeHtml(pack.zh)}</p>
+        <p class="show-status">${escapeHtml(pack.status)}</p>
+      </header>
+      <section class="show-grid" style="--show-cols:${cols}" aria-label="${escapeAttr(pack.en)} nominees">
+        ${cells}
+      </section>
+    </main>
+  `;
 }
 
 function awardNomineeCard(item, side, depth, rank, opts = {}) {
@@ -1354,85 +1363,70 @@ function animateEl(el, keyframes, options) {
   });
 }
 
-async function playBmcShowcaseIntro(rail, center, page, cards) {
+async function playShowGridIntro() {
+  const page = document.querySelector(".show-page");
+  const title = document.querySelector(".show-title");
+  const cells = [...document.querySelectorAll(".show-cell")];
+  if (!page || !cells.length) return;
+
   const token = ++bmcIntroToken;
   document.body.dataset.bmcIntro = "1";
-  page?.classList.add("is-introing", "is-fade-intro");
-  fitBmcRail();
 
-  const finishIntro = () => {
-    rail.classList.remove("is-intro");
-    cards.forEach((el) => {
-      el.classList.remove("is-intro", "is-fading");
+  const finish = () => {
+    title?.classList.remove("is-hidden");
+    cells.forEach((el) => {
+      el.classList.remove("is-hidden");
       el.style.opacity = "";
-      el.style.transform = "";
     });
-    if (center) {
-      center.classList.remove("is-intro-hidden");
-      center.style.opacity = "";
-      center.style.transform = "";
-      center.style.visibility = "";
+    if (title) {
+      title.style.opacity = "";
+      title.style.transform = "";
     }
-    page?.classList.remove("is-introing", "is-fade-intro");
     delete document.body.dataset.bmcIntro;
   };
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    finishIntro();
+    finish();
     return;
   }
 
-  rail.classList.add("is-intro");
-  cards.forEach((el) => {
-    el.classList.add("is-intro");
+  cells.forEach((el) => {
+    el.classList.add("is-hidden");
     el.style.opacity = "0";
   });
-
-  if (center) {
-    center.classList.add("is-intro-hidden");
-    center.style.opacity = "0";
-    // Never animate absolute centering transforms onto row titles —
-    // that briefly parks the name in the wrong corner.
-    center.style.transform = "";
+  if (title) {
+    title.classList.add("is-hidden");
+    title.style.opacity = "0";
   }
 
-  // 1) Award title fades in at its final seat (center), then covers follow
-  if (center) {
-    if (!(await waitMs(280, token))) return;
-    const isRowTitle = center.classList.contains("is-row-title");
-    center.classList.remove("is-intro-hidden");
-    center.style.opacity = "0";
-    await new Promise((r) => requestAnimationFrame(r));
-    await new Promise((r) => requestAnimationFrame(r));
+  if (!(await waitMs(240, token))) return;
+  if (title) {
+    title.classList.remove("is-hidden");
+    await animateEl(
+      title,
+      [
+        { opacity: 0, transform: "translateY(14px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      {
+        duration: 1400,
+        easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
+        fill: "forwards",
+      }
+    );
     if (token !== bmcIntroToken) return;
-    const titleKeys = isRowTitle
-      ? [
-          { opacity: 0, transform: "translateY(12px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ]
-      : [
-          { opacity: 0, transform: "translate(-50%, calc(-50% + 12px))" },
-          { opacity: 1, transform: "translate(-50%, -50%)" },
-        ];
-    await animateEl(center, titleKeys, {
-      duration: 1400,
-      easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
-      fill: "forwards",
-    });
-    if (token !== bmcIntroToken) return;
-    center.style.opacity = "";
-    center.style.transform = "";
+    title.style.opacity = "";
+    title.style.transform = "";
   }
 
-  // Hold on the title, then reveal covers one by one in place — slower cadence
-  if (!(await waitMs(1100, token))) return;
+  if (!(await waitMs(900, token))) return;
 
-  const fadeMs = 1800;
-  const stagger = 700;
-  for (let i = 0; i < cards.length; i++) {
+  const fadeMs = 1600;
+  const stagger = 650;
+  for (let i = 0; i < cells.length; i++) {
     if (token !== bmcIntroToken) return;
-    const el = cards[i];
-    el.classList.add("is-fading");
+    const el = cells[i];
+    el.classList.remove("is-hidden");
     await animateEl(
       el,
       [{ opacity: 0 }, { opacity: 1 }],
@@ -1444,33 +1438,24 @@ async function playBmcShowcaseIntro(rail, center, page, cards) {
     );
     if (token !== bmcIntroToken) return;
     el.style.opacity = "";
-    el.classList.remove("is-fading", "is-intro");
-    if (i < cards.length - 1) {
-      if (!(await waitMs(stagger, token))) return;
-    }
+    if (i < cells.length - 1 && !(await waitMs(stagger, token))) return;
   }
 
   if (token !== bmcIntroToken) return;
-  rail.classList.remove("is-intro");
-  page?.classList.remove("is-introing", "is-fade-intro");
   delete document.body.dataset.bmcIntro;
 }
 
 async function playBmcIntro() {
+  if (document.body.dataset.page === "award-show") {
+    await playShowGridIntro();
+    return;
+  }
+
   const rail = document.querySelector(".bmc-rail");
   const center = document.querySelector(".bmc-center");
   const page = document.querySelector(".bmc-page");
   const cards = [...document.querySelectorAll(".bmc-card")];
   if (!rail || !cards.length) return;
-
-  // NOMINATED showcase: title first, then covers fade in one cell at a time.
-  if (
-    document.body.dataset.page === "award-show" ||
-    page?.classList.contains("is-showcase")
-  ) {
-    await playBmcShowcaseIntro(rail, center, page, cards);
-    return;
-  }
 
   const token = ++bmcIntroToken;
   document.body.dataset.bmcIntro = "1";
@@ -2978,20 +2963,11 @@ async function render() {
       return;
     }
     app.innerHTML = html;
-    bindAwardNomineeToggle();
     bindAwardShowcaseNav();
-    const runFit = () => {
-      if (document.body.dataset.bmcIntro === "1") return;
-      fitBmcRail();
-    };
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        playBmcIntro();
+        playShowGridIntro();
       });
-    });
-    document.querySelectorAll(".bmc-card-frame img").forEach((img) => {
-      if (img.complete) return;
-      img.addEventListener("load", runFit, { once: true });
     });
     const colors = await ensureHomePalette();
     if (parseRoute().name === "award-show") field.setPalette(colors);
@@ -3035,10 +3011,20 @@ window.addEventListener("hashchange", () => {
 });
 window.addEventListener("resize", () => {
   if (document.body.dataset.page === "home") fitMast();
-  if (
-    document.body.dataset.page === "award-nominee" ||
-    document.body.dataset.page === "award-show"
-  ) {
+  if (document.body.dataset.page === "award-show") {
+    if (document.body.dataset.bmcIntro === "1") {
+      bmcIntroToken += 1;
+      delete document.body.dataset.bmcIntro;
+      document.querySelector(".show-title")?.classList.remove("is-hidden");
+      document.querySelectorAll(".show-cell").forEach((el) => {
+        el.classList.remove("is-hidden");
+        el.getAnimations().forEach((a) => a.cancel());
+        el.style.opacity = "";
+      });
+    }
+    return;
+  }
+  if (document.body.dataset.page === "award-nominee") {
     if (document.body.dataset.bmcIntro === "1") {
       bmcIntroToken += 1;
       delete document.body.dataset.bmcIntro;
