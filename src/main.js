@@ -981,6 +981,14 @@ function awardShowcaseView(id) {
   const title = splitAwardEnTitle(pack.en);
   const list = pack.nominees;
   const cols = list.length <= 5 ? list.length : Math.ceil(list.length / 2);
+  const coverByCols = {
+    1: "clamp(340px, 44vw, 520px)",
+    2: "clamp(300px, 36vw, 440px)",
+    3: "clamp(280px, 30vw, 400px)",
+    4: "clamp(236px, 22vw, 310px)",
+    5: "clamp(200px, 17vw, 268px)",
+  };
+  const cover = coverByCols[Math.min(Math.max(cols, 1), 5)];
 
   document.title = `${pack.en} — NOMINATED — CHARON STUDIO`;
   document.body.dataset.page = "award-show";
@@ -1020,7 +1028,7 @@ function awardShowcaseView(id) {
         }
       </div>
     </nav>
-    <main class="show-page">
+    <main class="show-page" style="--show-cover:${cover}">
       <header class="show-title is-hidden">
         <p class="show-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
         <h1 class="show-en">
