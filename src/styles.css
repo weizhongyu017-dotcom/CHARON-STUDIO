@@ -2966,8 +2966,8 @@ body[data-page="award-show"] .bmc-page {
 
 /* —— NOMINATED showcase: fixed title seat + compact flat grid —— */
 .show-page {
-  --show-title-top: 118px;
-  --show-title-h: 168px;
+  --show-title-top: 168px;
+  --show-title-h: 156px;
   --show-cover: clamp(96px, 11vw, 132px);
   position: relative;
   z-index: 1;
@@ -3096,8 +3096,8 @@ body[data-page="award-show"] .bmc-page {
 
 @media (max-width: 900px) {
   .show-page {
-    --show-title-top: 108px;
-    --show-title-h: 150px;
+    --show-title-top: 148px;
+    --show-title-h: 140px;
     --show-cover: clamp(88px, 18vw, 120px);
   }
 
