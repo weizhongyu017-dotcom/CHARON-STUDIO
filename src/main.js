@@ -1359,37 +1359,44 @@ async function playBmcShowcaseIntro(rail, center, page, cards) {
   if (center) {
     center.classList.add("is-intro-hidden");
     center.style.opacity = "0";
+    // Never animate absolute centering transforms onto row titles —
+    // that briefly parks the name in the wrong corner.
+    center.style.transform = "";
   }
 
-  // 1) Award title first
+  // 1) Award title fades in at its final seat (center), then covers follow
   if (center) {
-    if (!(await waitMs(220, token))) return;
+    if (!(await waitMs(280, token))) return;
+    const isRowTitle = center.classList.contains("is-row-title");
     center.classList.remove("is-intro-hidden");
     center.style.opacity = "0";
     await new Promise((r) => requestAnimationFrame(r));
+    await new Promise((r) => requestAnimationFrame(r));
     if (token !== bmcIntroToken) return;
-    await animateEl(
-      center,
-      [
-        { opacity: 0, transform: "translate(-50%, calc(-50% + 10px))" },
-        { opacity: 1, transform: "translate(-50%, -50%)" },
-      ],
-      {
-        duration: 1100,
-        easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
-        fill: "forwards",
-      }
-    );
+    const titleKeys = isRowTitle
+      ? [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ]
+      : [
+          { opacity: 0, transform: "translate(-50%, calc(-50% + 12px))" },
+          { opacity: 1, transform: "translate(-50%, -50%)" },
+        ];
+    await animateEl(center, titleKeys, {
+      duration: 1400,
+      easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
+      fill: "forwards",
+    });
     if (token !== bmcIntroToken) return;
     center.style.opacity = "";
     center.style.transform = "";
   }
 
-  // Hold on the title, then reveal covers one by one in place
-  if (!(await waitMs(480, token))) return;
+  // Hold on the title, then reveal covers one by one in place — slower cadence
+  if (!(await waitMs(900, token))) return;
 
-  const fadeMs = 620;
-  const stagger = 160;
+  const fadeMs = 1200;
+  const stagger = 420;
   for (let i = 0; i < cards.length; i++) {
     if (token !== bmcIntroToken) return;
     const el = cards[i];
