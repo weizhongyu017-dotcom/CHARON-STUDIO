@@ -1003,10 +1003,29 @@ function awardShowcaseView(id) {
       </div>
     </nav>`;
 
-  return body.replace(
-    '<main class="bmc-page',
-    `${nav}<main class="bmc-page is-showcase`
+  // Force showcase + flat row classes regardless of source markup.
+  let html = body;
+  if (html.includes('<main class="bmc-page is-row">')) {
+    html = html.replace(
+      '<main class="bmc-page is-row">',
+      `${nav}<main class="bmc-page is-showcase is-row">`
+    );
+  } else if (html.includes('<main class="bmc-page">')) {
+    html = html.replace(
+      '<main class="bmc-page">',
+      `${nav}<main class="bmc-page is-showcase is-row">`
+    );
+  } else {
+    html = html.replace(
+      /<main class="bmc-page[^"]*"/,
+      `${nav}<main class="bmc-page is-showcase is-row"`
+    );
+  }
+  html = html.replace(
+    /class="bmc-rail is-row is-intro(?: is-showcase-grid)?"/g,
+    'class="bmc-rail is-row is-intro is-showcase-grid"'
   );
+  return html;
 }
 
 function awardNomineeCard(item, side, depth, rank, opts = {}) {
