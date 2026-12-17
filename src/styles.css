@@ -2656,6 +2656,15 @@ body[data-page="award-nominee"] {
   backface-visibility: hidden;
 }
 
+/* Showcase: stay in seat, fade only — no flight transform. */
+.bmc-page.is-fade-intro .bmc-rail.is-intro .bmc-card {
+  will-change: opacity;
+}
+
+.bmc-page.is-fade-intro .bmc-rail.is-intro .bmc-card.is-intro {
+  opacity: 0;
+}
+
 .bmc-center.is-intro-hidden {
   opacity: 0 !important;
   pointer-events: none;

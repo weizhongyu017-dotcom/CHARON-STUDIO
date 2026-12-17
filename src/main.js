@@ -1322,12 +1322,116 @@ function animateEl(el, keyframes, options) {
   });
 }
 
+async function playBmcShowcaseIntro(rail, center, page, cards) {
+  const token = ++bmcIntroToken;
+  document.body.dataset.bmcIntro = "1";
+  page?.classList.add("is-introing", "is-fade-intro");
+  fitBmcRail();
+
+  const finishIntro = () => {
+    rail.classList.remove("is-intro");
+    cards.forEach((el) => {
+      el.classList.remove("is-intro", "is-fading");
+      el.style.opacity = "";
+      el.style.transform = "";
+    });
+    if (center) {
+      center.classList.remove("is-intro-hidden");
+      center.style.opacity = "";
+      center.style.transform = "";
+      center.style.visibility = "";
+    }
+    page?.classList.remove("is-introing", "is-fade-intro");
+    delete document.body.dataset.bmcIntro;
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finishIntro();
+    return;
+  }
+
+  rail.classList.add("is-intro");
+  cards.forEach((el) => {
+    el.classList.add("is-intro");
+    el.style.opacity = "0";
+  });
+
+  if (center) {
+    center.classList.add("is-intro-hidden");
+    center.style.opacity = "0";
+  }
+
+  // 1) Award title first
+  if (center) {
+    if (!(await waitMs(220, token))) return;
+    center.classList.remove("is-intro-hidden");
+    center.style.opacity = "0";
+    await new Promise((r) => requestAnimationFrame(r));
+    if (token !== bmcIntroToken) return;
+    await animateEl(
+      center,
+      [
+        { opacity: 0, transform: "translate(-50%, calc(-50% + 10px))" },
+        { opacity: 1, transform: "translate(-50%, -50%)" },
+      ],
+      {
+        duration: 1100,
+        easing: "cubic-bezier(0.16, 0.6, 0.16, 1)",
+        fill: "forwards",
+      }
+    );
+    if (token !== bmcIntroToken) return;
+    center.style.opacity = "";
+    center.style.transform = "";
+  }
+
+  // Hold on the title, then reveal covers one by one in place
+  if (!(await waitMs(480, token))) return;
+
+  const fadeMs = 620;
+  const stagger = 160;
+  for (let i = 0; i < cards.length; i++) {
+    if (token !== bmcIntroToken) return;
+    const el = cards[i];
+    el.classList.add("is-fading");
+    await animateEl(
+      el,
+      [{ opacity: 0 }, { opacity: 1 }],
+      {
+        duration: fadeMs,
+        easing: "cubic-bezier(0.22, 0.7, 0.18, 1)",
+        fill: "forwards",
+      }
+    );
+    if (token !== bmcIntroToken) return;
+    el.style.opacity = "";
+    el.classList.remove("is-fading", "is-intro");
+    if (i < cards.length - 1) {
+      if (!(await waitMs(stagger, token))) return;
+    }
+  }
+
+  if (token !== bmcIntroToken) return;
+  rail.classList.remove("is-intro");
+  page?.classList.remove("is-introing", "is-fade-intro");
+  delete document.body.dataset.bmcIntro;
+}
+
 async function playBmcIntro() {
   const rail = document.querySelector(".bmc-rail");
   const center = document.querySelector(".bmc-center");
   const page = document.querySelector(".bmc-page");
   const cards = [...document.querySelectorAll(".bmc-card")];
   if (!rail || !cards.length) return;
+
+  // NOMINATED showcase: title first, then covers fade in one cell at a time.
+  if (
+    document.body.dataset.page === "award-show" ||
+    page?.classList.contains("is-showcase")
+  ) {
+    await playBmcShowcaseIntro(rail, center, page, cards);
+    return;
+  }
 
   const token = ++bmcIntroToken;
   document.body.dataset.bmcIntro = "1";
