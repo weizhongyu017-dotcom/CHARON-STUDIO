@@ -11,11 +11,36 @@ export const AWARD_EDITION = {
 
 /** 单项奖 — Chinese label + English name */
 export const SINGLE_AWARDS = [
-  { zh: "年度制作", en: "Record Of The Year" },
-  { zh: "年度专辑", en: "Album Of The Year" },
-  { zh: "年度歌曲", en: "Song Of The Year" },
-  { zh: "年度歌手", en: "Artist Of The Year" },
-  { zh: "最佳新人", en: "Best New Artist" },
+  {
+    zh: "年度制作",
+    en: "Record Of The Year",
+    id: "record-of-the-year",
+    status: "NOMINATED",
+  },
+  {
+    zh: "年度专辑",
+    en: "Album Of The Year",
+    id: "album-of-the-year",
+    status: "NOMINATED",
+  },
+  {
+    zh: "年度歌曲",
+    en: "Song Of The Year",
+    id: "song-of-the-year",
+    status: "NOMINATED",
+  },
+  {
+    zh: "年度歌手",
+    en: "Artist Of The Year",
+    id: "artist-of-the-year",
+    status: "NOMINATED",
+  },
+  {
+    zh: "最佳新人",
+    en: "Best New Artist",
+    id: "best-new-artist",
+    status: "NOMINATED",
+  },
   {
     zh: "最佳流行歌唱专辑",
     en: "Best Pop Vocal Album",
