@@ -38,7 +38,7 @@ import {
 } from "./data/awards.js?v=202";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
 import { getAwardNominees } from "./data/award-nominees.js?v=202";
-import { getAwardPreview } from "./data/award-previews.js?v=203";
+import { getAwardPreview } from "./data/award-previews.js?v=204";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
@@ -972,8 +972,9 @@ function stopShowPreview({ fade = false } = {}) {
   }
   const audio = showPreviewAudio;
   const cell = showPreviewCell;
-  showPreviewCell?.classList.remove("is-playing");
+  showPreviewCell?.classList.remove("is-playing", "is-loading");
   showPreviewCell = null;
+  void cell;
   if (!audio) return;
   const finish = () => {
     try {
@@ -1003,7 +1004,42 @@ function stopShowPreview({ fade = false } = {}) {
     finish();
   };
   showPreviewFade = requestAnimationFrame(tick);
-  void cell;
+}
+
+function markShowPreviewError(cell, message = "暂不可播") {
+  if (!cell) return;
+  cell.classList.remove("is-playing", "is-loading");
+  cell.classList.add("is-preview-error");
+  const status = cell.querySelector(".show-cell-status");
+  if (status) status.textContent = message;
+  window.setTimeout(() => {
+    cell.classList.remove("is-preview-error");
+  }, 2200);
+}
+
+function waitAudioReady(audio, ms = 8000) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const finish = (fn, arg) => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      audio.removeEventListener("loadeddata", onReady);
+      audio.removeEventListener("canplay", onReady);
+      audio.removeEventListener("error", onErr);
+      fn(arg);
+    };
+    const onReady = () => finish(resolve);
+    const onErr = () => finish(reject, new Error("preview load failed"));
+    const timer = window.setTimeout(
+      () => finish(reject, new Error("preview timeout")),
+      ms
+    );
+    audio.addEventListener("loadeddata", onReady, { once: true });
+    audio.addEventListener("canplay", onReady, { once: true });
+    audio.addEventListener("error", onErr, { once: true });
+    if (audio.readyState >= 2) finish(resolve);
+  });
 }
 
 async function playShowPreview(cell) {
@@ -1019,42 +1055,41 @@ async function playShowPreview(cell) {
   audio.src = url;
   showPreviewAudio = audio;
   showPreviewCell = cell;
-  cell.classList.add("is-playing");
+  cell.classList.remove("is-preview-error");
+  cell.classList.add("is-loading");
   try {
-    await new Promise((resolve, reject) => {
-      const onReady = () => {
-        cleanup();
-        resolve();
-      };
-      const onErr = () => {
-        cleanup();
-        reject(new Error("preview load failed"));
-      };
-      const cleanup = () => {
-        audio.removeEventListener("canplay", onReady);
-        audio.removeEventListener("error", onErr);
-      };
-      audio.addEventListener("canplay", onReady, { once: true });
-      audio.addEventListener("error", onErr, { once: true });
-      audio.load();
-    });
+    await waitAudioReady(audio);
     if (showPreviewAudio !== audio) return;
+    const dur = Number.isFinite(audio.duration) ? audio.duration : 30;
     const startAt = Math.min(
       SHOW_PREVIEW_START,
-      Math.max(0, (audio.duration || 30) - SHOW_PREVIEW_MS / 1000 - 0.5)
+      Math.max(0, dur - SHOW_PREVIEW_MS / 1000 - 0.5)
     );
-    audio.currentTime = startAt;
+    try {
+      audio.currentTime = startAt;
+    } catch {
+      /* some browsers block seek until play */
+    }
     audio.volume = 1;
     await audio.play();
+    if (audio.currentTime < 0.5 && startAt > 0) {
+      try {
+        audio.currentTime = startAt;
+      } catch {
+        /* ignore */
+      }
+    }
+    cell.classList.remove("is-loading");
+    cell.classList.add("is-playing");
     showPreviewTimer = setTimeout(() => {
       stopShowPreview({ fade: true });
     }, SHOW_PREVIEW_MS);
   } catch {
-    cell.classList.remove("is-playing");
     if (showPreviewAudio === audio) {
       showPreviewAudio = null;
       showPreviewCell = null;
     }
+    markShowPreviewError(cell);
   }
 }
 
@@ -1224,8 +1259,9 @@ function awardShowcaseView(id) {
           <img src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
           ${
             playable
-              ? `<span class="show-cell-play" aria-hidden="true"><span class="show-cell-play-icon"></span></span>
-          <span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
+              ? `<span class="show-cell-play" aria-hidden="true"><span class="show-cell-play-icon"></span><span class="show-cell-play-label">试听</span></span>
+          <span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="show-cell-status" aria-live="polite">暂不可播</span>`
               : ""
           }
         </div>
@@ -1853,7 +1889,7 @@ function awardNominatedListView() {
   const singleCells = SINGLE_AWARDS.map((a, i) => {
     const pack = a.id ? getAwardNominees(a.id) : null;
     const headTitle = pack
-      ? `<a class="nom-cell-link" href="#/award/${encodeURIComponent(a.id)}">
+      ? `<a class="nom-cell-link" href="#/award/show/${encodeURIComponent(a.id)}">
           <div class="nom-cell-top">
             <span class="nom-cell-index">${pad(i + 1)}</span>
             <span class="nom-cell-tag">NOMINATED ↗</span>
@@ -1943,7 +1979,7 @@ function awardView() {
   field.setMode(0.35);
 
   const singles = SINGLE_AWARDS.map((a, i) => {
-    const href = a.id ? `#/award/${encodeURIComponent(a.id)}` : "";
+    const href = a.id ? `#/award/show/${encodeURIComponent(a.id)}` : "";
     const status = a.status
       ? `<p class="award-status">${escapeHtml(a.status)}</p>`
       : `<p class="award-status is-tba">TBA 12.20</p>`;
