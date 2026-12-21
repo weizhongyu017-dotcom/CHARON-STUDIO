@@ -1006,15 +1006,9 @@ function stopShowPreview({ fade = false } = {}) {
   showPreviewFade = requestAnimationFrame(tick);
 }
 
-function markShowPreviewError(cell, message = "暂不可播") {
+function markShowPreviewError(cell) {
   if (!cell) return;
-  cell.classList.remove("is-playing", "is-loading");
-  cell.classList.add("is-preview-error");
-  const status = cell.querySelector(".show-cell-status");
-  if (status) status.textContent = message;
-  window.setTimeout(() => {
-    cell.classList.remove("is-preview-error");
-  }, 2200);
+  cell.classList.remove("is-playing", "is-loading", "is-preview-error");
 }
 
 function waitAudioReady(audio, ms = 8000) {
@@ -1098,28 +1092,43 @@ function bindShowPreview() {
     unbindShowPreview();
     unbindShowPreview = null;
   }
-  const onActivate = (cell) => {
-    if (!cell?.classList.contains("is-playable")) return;
-    playShowPreview(cell);
+  const cells = [...document.querySelectorAll(".show-page .show-cell.is-playable")];
+  if (!cells.length) return;
+
+  const hoverTimers = new WeakMap();
+  const onEnter = (e) => {
+    const cell = e.currentTarget;
+    const prev = hoverTimers.get(cell);
+    if (prev) window.clearTimeout(prev);
+    const t = window.setTimeout(() => {
+      hoverTimers.delete(cell);
+      if (!cell.matches(":hover")) return;
+      playShowPreview(cell);
+    }, 50);
+    hoverTimers.set(cell, t);
   };
-  const onClick = (e) => {
-    const cell = e.target.closest(".show-cell.is-playable");
-    if (!cell || !document.querySelector(".show-page")?.contains(cell)) return;
-    e.preventDefault();
-    onActivate(cell);
+  const onLeave = (e) => {
+    const cell = e.currentTarget;
+    const prev = hoverTimers.get(cell);
+    if (prev) {
+      window.clearTimeout(prev);
+      hoverTimers.delete(cell);
+    }
+    if (showPreviewCell === cell) stopShowPreview({ fade: true });
   };
-  const onKey = (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    const cell = e.target.closest?.(".show-cell.is-playable");
-    if (!cell) return;
-    e.preventDefault();
-    onActivate(cell);
-  };
-  document.addEventListener("click", onClick);
-  document.addEventListener("keydown", onKey);
+
+  cells.forEach((cell) => {
+    cell.addEventListener("pointerenter", onEnter);
+    cell.addEventListener("pointerleave", onLeave);
+  });
+
   unbindShowPreview = () => {
-    document.removeEventListener("click", onClick);
-    document.removeEventListener("keydown", onKey);
+    cells.forEach((cell) => {
+      const prev = hoverTimers.get(cell);
+      if (prev) window.clearTimeout(prev);
+      cell.removeEventListener("pointerenter", onEnter);
+      cell.removeEventListener("pointerleave", onLeave);
+    });
     stopShowPreview();
   };
 }
@@ -1252,16 +1261,14 @@ function awardShowcaseView(id) {
       return `
       <figure class="show-cell is-hidden${playable ? " is-playable" : ""}" style="--show-i:${i}"${
         playable
-          ? ` data-preview="${escapeAttr(preview)}" tabindex="0" role="button" aria-label="试听 ${escapeAttr(item.artist)} — ${escapeAttr(item.work)}"`
+          ? ` data-preview="${escapeAttr(preview)}" aria-label="${escapeAttr(item.artist)} — ${escapeAttr(item.work)} 悬停试听"`
           : ""
       }>
         <div class="show-cell-frame">
           <img src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
           ${
             playable
-              ? `<span class="show-cell-play" aria-hidden="true"><span class="show-cell-play-icon"></span><span class="show-cell-play-label">试听</span></span>
-          <span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="show-cell-status" aria-live="polite">暂不可播</span>`
+              ? `<span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
               : ""
           }
         </div>
