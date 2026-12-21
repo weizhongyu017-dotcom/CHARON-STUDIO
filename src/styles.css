@@ -3124,6 +3124,7 @@ body[data-page="award-show"] {
 }
 
 .show-cell-frame {
+  position: relative;
   width: var(--show-cover);
   height: var(--show-cover);
   overflow: hidden;
@@ -3135,6 +3136,109 @@ body[data-page="award-show"] {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.show-cell.is-playable {
+  cursor: pointer;
+}
+
+.show-cell.is-playable:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 6px;
+}
+
+.show-cell-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 2, 4, 0.28);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.show-cell.is-playable:hover .show-cell-play,
+.show-cell.is-playable:focus-visible .show-cell-play {
+  opacity: 1;
+}
+
+.show-cell.is-playing .show-cell-play {
+  opacity: 0;
+}
+
+.show-cell-play-icon {
+  width: clamp(28px, 18%, 52px);
+  height: clamp(28px, 18%, 52px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(8, 2, 4, 0.35);
+  position: relative;
+}
+
+.show-cell-play-icon::before {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-style: solid;
+  border-width: 0.32em 0 0.32em 0.55em;
+  border-color: transparent transparent transparent #fff;
+  font-size: clamp(12px, 28%, 18px);
+}
+
+.show-cell-wave {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.show-cell.is-playing .show-cell-wave {
+  display: flex;
+}
+
+.show-cell-wave i {
+  display: block;
+  width: 3px;
+  height: 40%;
+  background: rgba(255, 255, 255, 0.9);
+  animation: show-wave 720ms ease-in-out infinite;
+}
+
+.show-cell-wave i:nth-child(2) {
+  animation-delay: 120ms;
+  height: 70%;
+}
+
+.show-cell-wave i:nth-child(3) {
+  animation-delay: 240ms;
+  height: 55%;
+}
+
+@keyframes show-wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.show-cell.is-playing .show-cell-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  pointer-events: none;
 }
 
 .show-cell-artist {

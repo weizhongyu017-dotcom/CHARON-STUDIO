@@ -38,6 +38,7 @@ import {
 } from "./data/awards.js?v=202";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
 import { getAwardNominees } from "./data/award-nominees.js?v=202";
+import { getAwardPreview } from "./data/award-previews.js?v=203";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
@@ -952,6 +953,142 @@ function nominatedPacksInOrder() {
 
 let unbindAwardShowNav = null;
 
+const SHOW_PREVIEW_MS = 8000;
+const SHOW_PREVIEW_START = 4;
+let showPreviewAudio = null;
+let showPreviewTimer = null;
+let showPreviewFade = null;
+let showPreviewCell = null;
+let unbindShowPreview = null;
+
+function stopShowPreview({ fade = false } = {}) {
+  if (showPreviewTimer) {
+    clearTimeout(showPreviewTimer);
+    showPreviewTimer = null;
+  }
+  if (showPreviewFade) {
+    cancelAnimationFrame(showPreviewFade);
+    showPreviewFade = null;
+  }
+  const audio = showPreviewAudio;
+  const cell = showPreviewCell;
+  showPreviewCell?.classList.remove("is-playing");
+  showPreviewCell = null;
+  if (!audio) return;
+  const finish = () => {
+    try {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    } catch {
+      /* ignore */
+    }
+    if (showPreviewAudio === audio) showPreviewAudio = null;
+  };
+  if (!fade || audio.paused) {
+    finish();
+    return;
+  }
+  const start = performance.now();
+  const from = audio.volume;
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / 280);
+    audio.volume = from * (1 - t);
+    if (t < 1) {
+      showPreviewFade = requestAnimationFrame(tick);
+      return;
+    }
+    showPreviewFade = null;
+    audio.volume = from;
+    finish();
+  };
+  showPreviewFade = requestAnimationFrame(tick);
+  void cell;
+}
+
+async function playShowPreview(cell) {
+  const url = cell?.dataset?.preview;
+  if (!url) return;
+  if (showPreviewCell === cell && showPreviewAudio && !showPreviewAudio.paused) {
+    stopShowPreview({ fade: true });
+    return;
+  }
+  stopShowPreview();
+  const audio = new Audio();
+  audio.preload = "auto";
+  audio.src = url;
+  showPreviewAudio = audio;
+  showPreviewCell = cell;
+  cell.classList.add("is-playing");
+  try {
+    await new Promise((resolve, reject) => {
+      const onReady = () => {
+        cleanup();
+        resolve();
+      };
+      const onErr = () => {
+        cleanup();
+        reject(new Error("preview load failed"));
+      };
+      const cleanup = () => {
+        audio.removeEventListener("canplay", onReady);
+        audio.removeEventListener("error", onErr);
+      };
+      audio.addEventListener("canplay", onReady, { once: true });
+      audio.addEventListener("error", onErr, { once: true });
+      audio.load();
+    });
+    if (showPreviewAudio !== audio) return;
+    const startAt = Math.min(
+      SHOW_PREVIEW_START,
+      Math.max(0, (audio.duration || 30) - SHOW_PREVIEW_MS / 1000 - 0.5)
+    );
+    audio.currentTime = startAt;
+    audio.volume = 1;
+    await audio.play();
+    showPreviewTimer = setTimeout(() => {
+      stopShowPreview({ fade: true });
+    }, SHOW_PREVIEW_MS);
+  } catch {
+    cell.classList.remove("is-playing");
+    if (showPreviewAudio === audio) {
+      showPreviewAudio = null;
+      showPreviewCell = null;
+    }
+  }
+}
+
+function bindShowPreview() {
+  if (typeof unbindShowPreview === "function") {
+    unbindShowPreview();
+    unbindShowPreview = null;
+  }
+  const onActivate = (cell) => {
+    if (!cell?.classList.contains("is-playable")) return;
+    playShowPreview(cell);
+  };
+  const onClick = (e) => {
+    const cell = e.target.closest(".show-cell.is-playable");
+    if (!cell || !document.querySelector(".show-page")?.contains(cell)) return;
+    e.preventDefault();
+    onActivate(cell);
+  };
+  const onKey = (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const cell = e.target.closest?.(".show-cell.is-playable");
+    if (!cell) return;
+    e.preventDefault();
+    onActivate(cell);
+  };
+  document.addEventListener("click", onClick);
+  document.addEventListener("keydown", onKey);
+  unbindShowPreview = () => {
+    document.removeEventListener("click", onClick);
+    document.removeEventListener("keydown", onKey);
+    stopShowPreview();
+  };
+}
+
 function bindAwardShowcaseNav() {
   if (typeof unbindAwardShowNav === "function") {
     unbindAwardShowNav();
@@ -959,6 +1096,7 @@ function bindAwardShowcaseNav() {
   }
   const onKey = (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if (e.target?.closest?.(".show-cell.is-playable")) return;
     const sel =
       e.key === "ArrowRight" ? ".bmc-show-next[href]" : ".bmc-show-prev[href]";
     const link = document.querySelector(sel);
@@ -1073,16 +1211,28 @@ function awardShowcaseView(id) {
   field.setMode(0.15);
 
   const cells = list
-    .map(
-      (item, i) => `
-      <figure class="show-cell is-hidden" style="--show-i:${i}">
+    .map((item, i) => {
+      const preview = getAwardPreview(item.cover);
+      const playable = Boolean(preview);
+      return `
+      <figure class="show-cell is-hidden${playable ? " is-playable" : ""}" style="--show-i:${i}"${
+        playable
+          ? ` data-preview="${escapeAttr(preview)}" tabindex="0" role="button" aria-label="试听 ${escapeAttr(item.artist)} — ${escapeAttr(item.work)}"`
+          : ""
+      }>
         <div class="show-cell-frame">
           <img src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
+          ${
+            playable
+              ? `<span class="show-cell-play" aria-hidden="true"><span class="show-cell-play-icon"></span></span>
+          <span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
+              : ""
+          }
         </div>
         <figcaption class="show-cell-artist">${escapeHtml(item.artist)}</figcaption>
         <p class="show-cell-work">${escapeHtml(item.work)}</p>
-      </figure>`
-    )
+      </figure>`;
+    })
     .join("");
 
   return `
@@ -3053,6 +3203,7 @@ async function render() {
     }
     app.innerHTML = html;
     bindAwardShowcaseNav();
+    bindShowPreview();
     fitShowGridToViewport();
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
@@ -3103,6 +3254,11 @@ async function render() {
 }
 
 window.addEventListener("hashchange", () => {
+  stopShowPreview();
+  if (typeof unbindShowPreview === "function") {
+    unbindShowPreview();
+    unbindShowPreview = null;
+  }
   render();
 });
 window.addEventListener("resize", () => {
