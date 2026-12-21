@@ -955,63 +955,35 @@ let unbindAwardShowNav = null;
 
 const SHOW_PREVIEW_MS = 8000;
 const SHOW_PREVIEW_START = 4;
+const SHOW_PREVIEW_ENTER_MS = 70;
 let showPreviewAudio = null;
 let showPreviewTimer = null;
-let showPreviewFade = null;
 let showPreviewCell = null;
+let showPreviewGen = 0;
 let unbindShowPreview = null;
 
-function stopShowPreview({ fade = false } = {}) {
+function stopShowPreview() {
+  showPreviewGen += 1;
   if (showPreviewTimer) {
     clearTimeout(showPreviewTimer);
     showPreviewTimer = null;
   }
-  if (showPreviewFade) {
-    cancelAnimationFrame(showPreviewFade);
-    showPreviewFade = null;
-  }
-  const audio = showPreviewAudio;
-  const cell = showPreviewCell;
   showPreviewCell?.classList.remove("is-playing", "is-loading");
   showPreviewCell = null;
-  void cell;
+  const audio = showPreviewAudio;
+  showPreviewAudio = null;
   if (!audio) return;
-  const finish = () => {
-    try {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-    } catch {
-      /* ignore */
-    }
-    if (showPreviewAudio === audio) showPreviewAudio = null;
-  };
-  if (!fade || audio.paused) {
-    finish();
-    return;
+  try {
+    audio.pause();
+    audio.currentTime = 0;
+    audio.removeAttribute("src");
+    audio.load();
+  } catch {
+    /* ignore */
   }
-  const start = performance.now();
-  const from = audio.volume;
-  const tick = (now) => {
-    const t = Math.min(1, (now - start) / 280);
-    audio.volume = from * (1 - t);
-    if (t < 1) {
-      showPreviewFade = requestAnimationFrame(tick);
-      return;
-    }
-    showPreviewFade = null;
-    audio.volume = from;
-    finish();
-  };
-  showPreviewFade = requestAnimationFrame(tick);
 }
 
-function markShowPreviewError(cell) {
-  if (!cell) return;
-  cell.classList.remove("is-playing", "is-loading", "is-preview-error");
-}
-
-function waitAudioReady(audio, ms = 8000) {
+function waitAudioReady(audio, ms = 6000) {
   return new Promise((resolve, reject) => {
     let done = false;
     const finish = (fn, arg) => {
@@ -1038,22 +1010,36 @@ function waitAudioReady(audio, ms = 8000) {
 
 async function playShowPreview(cell) {
   const url = cell?.dataset?.preview;
-  if (!url) return;
+  if (!url || !cell?.isConnected) return;
   if (showPreviewCell === cell && showPreviewAudio && !showPreviewAudio.paused) {
-    stopShowPreview({ fade: true });
     return;
   }
+
   stopShowPreview();
+  const gen = showPreviewGen;
   const audio = new Audio();
   audio.preload = "auto";
   audio.src = url;
   showPreviewAudio = audio;
   showPreviewCell = cell;
-  cell.classList.remove("is-preview-error");
   cell.classList.add("is-loading");
+
+  const stillActive = () =>
+    gen === showPreviewGen &&
+    showPreviewCell === cell &&
+    showPreviewAudio === audio &&
+    cell.matches(":hover");
+
   try {
     await waitAudioReady(audio);
-    if (showPreviewAudio !== audio) return;
+    if (!stillActive()) {
+      try {
+        audio.pause();
+      } catch {
+        /* ignore */
+      }
+      return;
+    }
     const dur = Number.isFinite(audio.duration) ? audio.duration : 30;
     const startAt = Math.min(
       SHOW_PREVIEW_START,
@@ -1062,10 +1048,19 @@ async function playShowPreview(cell) {
     try {
       audio.currentTime = startAt;
     } catch {
-      /* some browsers block seek until play */
+      /* ignore */
     }
     audio.volume = 1;
     await audio.play();
+    if (!stillActive()) {
+      try {
+        audio.pause();
+      } catch {
+        /* ignore */
+      }
+      cell.classList.remove("is-loading", "is-playing");
+      return;
+    }
     if (audio.currentTime < 0.5 && startAt > 0) {
       try {
         audio.currentTime = startAt;
@@ -1076,14 +1071,15 @@ async function playShowPreview(cell) {
     cell.classList.remove("is-loading");
     cell.classList.add("is-playing");
     showPreviewTimer = setTimeout(() => {
-      stopShowPreview({ fade: true });
+      if (gen === showPreviewGen) stopShowPreview();
     }, SHOW_PREVIEW_MS);
   } catch {
+    if (gen !== showPreviewGen) return;
     if (showPreviewAudio === audio) {
       showPreviewAudio = null;
       showPreviewCell = null;
     }
-    markShowPreviewError(cell);
+    cell.classList.remove("is-playing", "is-loading");
   }
 }
 
@@ -1092,43 +1088,67 @@ function bindShowPreview() {
     unbindShowPreview();
     unbindShowPreview = null;
   }
+  const page = document.querySelector(".show-page");
   const cells = [...document.querySelectorAll(".show-page .show-cell.is-playable")];
-  if (!cells.length) return;
+  if (!page || !cells.length) return;
 
-  const hoverTimers = new WeakMap();
-  const onEnter = (e) => {
-    const cell = e.currentTarget;
-    const prev = hoverTimers.get(cell);
-    if (prev) window.clearTimeout(prev);
-    const t = window.setTimeout(() => {
-      hoverTimers.delete(cell);
-      if (!cell.matches(":hover")) return;
-      playShowPreview(cell);
-    }, 50);
-    hoverTimers.set(cell, t);
-  };
-  const onLeave = (e) => {
-    const cell = e.currentTarget;
-    const prev = hoverTimers.get(cell);
-    if (prev) {
-      window.clearTimeout(prev);
-      hoverTimers.delete(cell);
+  let enterTimer = null;
+  let pendingCell = null;
+
+  const clearEnter = () => {
+    if (enterTimer) {
+      window.clearTimeout(enterTimer);
+      enterTimer = null;
     }
-    if (showPreviewCell === cell) stopShowPreview({ fade: true });
+    pendingCell = null;
   };
 
-  cells.forEach((cell) => {
-    cell.addEventListener("pointerenter", onEnter);
-    cell.addEventListener("pointerleave", onLeave);
-  });
+  const cellFromPoint = (x, y) => {
+    const el = document.elementFromPoint(x, y);
+    return el?.closest?.(".show-page .show-cell.is-playable") || null;
+  };
+
+  const syncHover = (cell) => {
+    if (cell) {
+      if (pendingCell === cell && enterTimer) return;
+      if (showPreviewCell === cell) {
+        clearEnter();
+        return;
+      }
+      clearEnter();
+      pendingCell = cell;
+      enterTimer = window.setTimeout(() => {
+        enterTimer = null;
+        const next = pendingCell;
+        pendingCell = null;
+        if (!next?.isConnected || !next.matches(":hover")) return;
+        playShowPreview(next);
+      }, SHOW_PREVIEW_ENTER_MS);
+      return;
+    }
+    clearEnter();
+    if (showPreviewCell) stopShowPreview();
+  };
+
+  const onMove = (e) => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    syncHover(cellFromPoint(e.clientX, e.clientY));
+  };
+
+  const onLeavePage = () => {
+    clearEnter();
+    stopShowPreview();
+  };
+
+  page.addEventListener("pointermove", onMove, { passive: true });
+  page.addEventListener("pointerleave", onLeavePage);
+  window.addEventListener("blur", onLeavePage);
 
   unbindShowPreview = () => {
-    cells.forEach((cell) => {
-      const prev = hoverTimers.get(cell);
-      if (prev) window.clearTimeout(prev);
-      cell.removeEventListener("pointerenter", onEnter);
-      cell.removeEventListener("pointerleave", onLeave);
-    });
+    clearEnter();
+    page.removeEventListener("pointermove", onMove);
+    page.removeEventListener("pointerleave", onLeavePage);
+    window.removeEventListener("blur", onLeavePage);
     stopShowPreview();
   };
 }
