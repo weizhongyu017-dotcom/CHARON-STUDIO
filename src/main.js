@@ -37,8 +37,8 @@ import {
   SPECIAL_AWARDS,
 } from "./data/awards.js?v=202";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=202";
-import { getAwardPreview } from "./data/award-previews.js?v=204";
+import { getAwardNominees } from "./data/award-nominees.js?v=205";
+import { getAwardPreview } from "./data/award-previews.js?v=205";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
