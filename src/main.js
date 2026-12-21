@@ -1261,7 +1261,7 @@ function awardShowcaseView(id) {
       return `
       <figure class="show-cell is-hidden${playable ? " is-playable" : ""}" style="--show-i:${i}"${
         playable
-          ? ` data-preview="${escapeAttr(preview)}" aria-label="${escapeAttr(item.artist)} — ${escapeAttr(item.work)} 悬停试听"`
+          ? ` data-preview="${escapeAttr(preview)}"`
           : ""
       }>
         <div class="show-cell-frame">
