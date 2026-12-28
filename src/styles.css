@@ -3316,14 +3316,30 @@ body[data-page="award-show"] {
 
 .flow-clip-frame {
   position: absolute;
-  /* Oversize in layout (not CSS scale) so the player stays sharp while cropping chrome. */
+  /* Force a large layout box so Bilibili serves HD, then crop chrome — no CSS upscale. */
   top: 50%;
   left: 50%;
-  width: 118%;
-  height: 118%;
+  width: max(112vw, 1920px);
+  height: max(112vh, 1080px);
+  min-width: 1920px;
+  min-height: 1080px;
   border: 0;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+.flow-slide.has-clip .flow-slide-sheen {
+  display: none;
+}
+
+.flow-slide.has-clip .flow-slide-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    transparent 22%,
+    transparent 68%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
 }
 
 .flow-audio-unlock {
@@ -3526,8 +3542,8 @@ body[data-page="award-show"] {
 }
 
 .flow-stage.is-paused .flow-clip-frame {
-  /* pause cue only; iframe media keep-alive depends on host player */
-  filter: brightness(0.92);
+  /* Keep full sharpness while paused; no brightness filter. */
+  filter: none;
 }
 
 body[data-page="award-show"]:has(.is-flow-showcase) .bmc-show-nav {

@@ -302,11 +302,13 @@ export function bindFlowShowcase(opts = {}) {
     stopOverlayAudio();
     const iframe = document.createElement("iframe");
     iframe.className = "flow-clip-frame";
+    iframe.width = 1920;
+    iframe.height = 1080;
     iframe.src = url;
     iframe.allow =
       "autoplay; encrypted-media; fullscreen; picture-in-picture; accelerometer; clipboard-write; gyroscope; web-share";
     iframe.allowFullscreen = false;
-    iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.title = `${item.artist} clip`;
     slot.appendChild(iframe);
     slide.classList.add("is-clip-playing");
