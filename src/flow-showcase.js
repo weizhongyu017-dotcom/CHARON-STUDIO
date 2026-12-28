@@ -1,5 +1,5 @@
 /**
- * Water-flow nominee showcase — Grammy-style “bloom → frame → cycle → bloom”
+ * Water-flow nominee showcase — LTR river → frame enlarge → in-frame captions.
  * Prototype: Record Of The Year only.
  */
 
@@ -9,8 +9,9 @@ const EASE_FLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
 const DWELL_MS = 3400;
 const CROSS_MS = 1200;
-const OPEN_MS = 2000;
-const CLOSE_MS = 1500;
+const RIVER_MS = 2400;
+const OPEN_MS = 1800;
+const CLOSE_MS = 1400;
 
 let flowToken = 0;
 let unbindFlow = null;
@@ -46,34 +47,6 @@ function animateEl(el, keyframes, options) {
   });
 }
 
-function bloomSvg() {
-  const petals = Array.from({ length: 8 }, (_, i) => {
-    const rot = i * 45;
-    return `<g class="flow-petal-arm" transform="rotate(${rot})" style="--petal-i:${i}">
-        <ellipse class="flow-petal" cx="0" cy="-42" rx="18" ry="46" />
-      </g>`;
-  }).join("");
-  return `
-    <svg class="flow-bloom-svg" viewBox="-90 -90 180 180" aria-hidden="true">
-      <defs>
-        <linearGradient id="flowBloomStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="rgba(255,232,196,0.95)" />
-          <stop offset="55%" stop-color="rgba(232,186,120,0.85)" />
-          <stop offset="100%" stop-color="rgba(180,120,70,0.55)" />
-        </linearGradient>
-        <radialGradient id="flowBloomFill" cx="50%" cy="45%" r="65%">
-          <stop offset="0%" stop-color="rgba(255,236,210,0.22)" />
-          <stop offset="70%" stop-color="rgba(120,70,40,0.08)" />
-          <stop offset="100%" stop-color="rgba(0,0,0,0)" />
-        </radialGradient>
-      </defs>
-      <g class="flow-bloom-spin" fill="url(#flowBloomFill)" stroke="url(#flowBloomStroke)" stroke-width="1.35">
-        ${petals}
-        <circle class="flow-bloom-core" cx="0" cy="0" r="16" />
-      </g>
-    </svg>`;
-}
-
 export function usesFlowShowcase(id) {
   return FLOW_SHOWCASE_IDS.has(id);
 }
@@ -96,6 +69,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         <div class="flow-slide-media">
           <img src="${esc(item.cover)}" alt="${esc(`${item.artist} — ${item.work}`)}" loading="${i < 2 ? "eager" : "lazy"}" draggable="false" />
           <div class="flow-slide-sheen" aria-hidden="true"></div>
+          <div class="flow-slide-veil" aria-hidden="true"></div>
         </div>
       </article>`
     )
@@ -137,12 +111,15 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           ${title.rest ? `<span class="show-en-rest">${esc(title.rest)}</span>` : ""}
         </h1>
         <p class="show-zh">${esc(pack.zh)}</p>
-        <p class="show-status">${esc(pack.status)} · FLOW PROTOTYPE</p>
+        <p class="show-status">${esc(pack.status)}</p>
       </header>
 
       <section class="flow-stage" aria-label="${esc(pack.en)} flow showcase">
-        <div class="flow-bloom is-alive" aria-hidden="true">
-          ${bloomSvg()}
+        <div class="flow-river is-alive" aria-hidden="true">
+          <div class="flow-river-band"></div>
+          <div class="flow-river-band is-soft"></div>
+          <div class="flow-river-band is-thin"></div>
+          <div class="flow-river-glint"></div>
         </div>
 
         <div class="flow-frame" aria-hidden="true">
@@ -153,12 +130,11 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
               ${slides}
             </div>
           </div>
-        </div>
-
-        <div class="flow-meta" aria-live="polite">
-          <p class="flow-index"><span data-flow-index>01</span> / ${pad(list.length)}</p>
-          <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
-          <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+          <div class="flow-meta" aria-live="polite">
+            <p class="flow-index"><span data-flow-index>01</span> / ${pad(list.length)}</p>
+            <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+            <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+          </div>
         </div>
 
         <div class="flow-dots" role="tablist" aria-label="Nominees">
@@ -206,8 +182,9 @@ export function bindFlowShowcase(opts = {}) {
   if (!root) return null;
 
   const stage = root.querySelector(".flow-stage");
-  const bloom = root.querySelector(".flow-bloom");
+  const river = root.querySelector(".flow-river");
   const frame = root.querySelector(".flow-frame");
+  const meta = root.querySelector(".flow-meta");
   const slides = [...root.querySelectorAll(".flow-slide")];
   const toggleBtn = root.querySelector("[data-flow-toggle]");
   const replayBtn = root.querySelector("[data-flow-replay]");
@@ -222,64 +199,84 @@ export function bindFlowShowcase(opts = {}) {
   const field = opts.field;
   field?.setMode?.(1);
 
-  slides.forEach((slide, i) => {
-    slide.style.opacity = i === 0 ? "0" : "0";
+  slides.forEach((slide) => {
+    slide.style.opacity = "0";
     slide.style.transform = "translate3d(-18%, 0, 0) scale(0.96)";
     slide.style.zIndex = "0";
   });
+  if (meta) {
+    meta.style.opacity = "0";
+    meta.style.transform = "translate3d(0, 12px, 0)";
+  }
   if (frame) {
     frame.style.opacity = "0";
-    frame.style.transform = "scale(0.72) rotate(-8deg)";
+    frame.style.transform = "scale(0.28)";
     frame.setAttribute("aria-hidden", "true");
   }
-  if (bloom) {
-    bloom.style.opacity = "1";
-    bloom.style.transform = "scale(1)";
-    bloom.classList.add("is-alive");
+  if (river) {
+    river.style.opacity = "1";
+    river.classList.add("is-alive");
   }
 
   const openFrame = async () => {
     if (reduced) {
-      if (bloom) {
-        bloom.style.opacity = "0";
-        bloom.classList.remove("is-alive");
+      if (river) {
+        river.style.opacity = "0";
+        river.classList.remove("is-alive");
       }
       if (frame) {
         frame.style.opacity = "1";
         frame.style.transform = "none";
         frame.setAttribute("aria-hidden", "false");
       }
+      if (meta) {
+        meta.style.opacity = "1";
+        meta.style.transform = "none";
+      }
       return true;
     }
-    const jobs = [];
-    if (bloom) {
+
+    // 1) River drifts left → right
+    if (river) {
+      river.classList.add("is-alive", "is-sweeping");
+      await animateEl(
+        river,
+        [
+          { opacity: 0.35, transform: "translate3d(-18%, 0, 0) scaleX(0.72)" },
+          { opacity: 1, transform: "translate3d(0%, 0, 0) scaleX(1)", offset: 0.45 },
+          { opacity: 0.85, transform: "translate3d(12%, 0, 0) scaleX(1.08)" },
+        ],
+        { duration: RIVER_MS, easing: EASE_SOFT, fill: "forwards" }
+      );
+      if (token !== flowToken) return false;
+    }
+
+    // 2) Frame enlarges from the river; river softens away
+    frame?.setAttribute("aria-hidden", "false");
+    const jobs = [
+      animateEl(
+        frame,
+        [
+          { opacity: 0.15, transform: "scale(0.28)" },
+          { opacity: 1, transform: "scale(1)" },
+        ],
+        { duration: OPEN_MS, easing: EASE_FLOW, fill: "forwards" }
+      ),
+    ];
+    if (river) {
       jobs.push(
         animateEl(
-          bloom,
+          river,
           [
-            { opacity: 1, transform: "scale(1) rotate(0deg)" },
-            { opacity: 0.2, transform: "scale(1.55) rotate(48deg)", offset: 0.55 },
-            { opacity: 0, transform: "scale(1.9) rotate(72deg)" },
+            { opacity: 0.85, transform: "translate3d(12%, 0, 0) scaleX(1.08)" },
+            { opacity: 0, transform: "translate3d(28%, 0, 0) scaleX(1.35)" },
           ],
           { duration: OPEN_MS, easing: EASE_SOFT, fill: "forwards" }
         )
       );
     }
-    if (frame) {
-      frame.setAttribute("aria-hidden", "false");
-      jobs.push(
-        animateEl(
-          frame,
-          [
-            { opacity: 0, transform: "scale(0.72) rotate(-8deg)" },
-            { opacity: 1, transform: "scale(1) rotate(0deg)" },
-          ],
-          { duration: OPEN_MS, easing: EASE_FLOW, fill: "forwards" }
-        )
-      );
-    }
     await Promise.all(jobs);
-    bloom?.classList.remove("is-alive");
+    river?.classList.remove("is-alive", "is-sweeping");
     return token === flowToken;
   };
 
@@ -289,33 +286,45 @@ export function bindFlowShowcase(opts = {}) {
         frame.style.opacity = "0";
         frame.setAttribute("aria-hidden", "true");
       }
-      if (bloom) {
-        bloom.style.opacity = "1";
-        bloom.classList.add("is-alive");
+      if (river) {
+        river.style.opacity = "1";
+        river.classList.add("is-alive");
       }
       return true;
     }
     const jobs = [];
+    if (meta) {
+      jobs.push(
+        animateEl(
+          meta,
+          [
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+          ],
+          { duration: 500, easing: EASE_SOFT, fill: "forwards" }
+        )
+      );
+    }
     if (frame) {
       jobs.push(
         animateEl(
           frame,
           [
-            { opacity: 1, transform: "scale(1) rotate(0deg)" },
-            { opacity: 0, transform: "scale(0.78) rotate(10deg)" },
+            { opacity: 1, transform: "scale(1)" },
+            { opacity: 0, transform: "scale(0.42)" },
           ],
           { duration: CLOSE_MS, easing: EASE_SOFT, fill: "forwards" }
         )
       );
     }
-    if (bloom) {
-      bloom.classList.add("is-alive");
+    if (river) {
+      river.classList.add("is-alive");
       jobs.push(
         animateEl(
-          bloom,
+          river,
           [
-            { opacity: 0, transform: "scale(1.7) rotate(60deg)" },
-            { opacity: 1, transform: "scale(1) rotate(0deg)" },
+            { opacity: 0, transform: "translate3d(-10%, 0, 0) scaleX(0.8)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scaleX(1)" },
           ],
           { duration: CLOSE_MS, easing: EASE_FLOW, fill: "forwards" }
         )
@@ -336,21 +345,45 @@ export function bindFlowShowcase(opts = {}) {
         s.style.opacity = si === i ? "1" : "0";
         s.style.transform = "none";
       });
+      if (meta) {
+        meta.style.opacity = "1";
+        meta.style.transform = "none";
+      }
       return true;
     }
+    const jobs = [];
     if (entering) {
-      await animateEl(
-        slide,
-        [
-          { opacity: 0, transform: "translate3d(-22%, 0, 0) scale(0.94)" },
-          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-        ],
-        { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
+      jobs.push(
+        animateEl(
+          slide,
+          [
+            { opacity: 0, transform: "translate3d(-22%, 0, 0) scale(0.94)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+          ],
+          { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
+        )
       );
+      if (meta) {
+        jobs.push(
+          animateEl(
+            meta,
+            [
+              { opacity: 0, transform: "translate3d(-8%, 8px, 0)" },
+              { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            ],
+            { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
+          )
+        );
+      }
     } else {
       slide.style.opacity = "1";
       slide.style.transform = "translate3d(0, 0, 0) scale(1)";
+      if (meta) {
+        meta.style.opacity = "1";
+        meta.style.transform = "translate3d(0, 0, 0)";
+      }
     }
+    await Promise.all(jobs);
     return token === flowToken;
   };
 
@@ -453,9 +486,13 @@ export function bindFlowShowcase(opts = {}) {
       frame.style.transform = "none";
       frame.setAttribute("aria-hidden", "false");
     }
-    if (bloom) {
-      bloom.style.opacity = "0";
-      bloom.classList.remove("is-alive");
+    if (meta) {
+      meta.style.opacity = "1";
+      meta.style.transform = "none";
+    }
+    if (river) {
+      river.style.opacity = "0";
+      river.classList.remove("is-alive", "is-sweeping");
     }
     index = i;
     setMeta(root, list, i);
@@ -472,11 +509,10 @@ export function bindFlowShowcase(opts = {}) {
     field?.setMode?.(0);
   };
 
-  // Hold the bloom briefly so the flower→frame morph reads clearly.
   window.setTimeout(() => {
     if (token !== flowToken) return;
     runSequence(0);
-  }, reduced ? 80 : 1100);
+  }, reduced ? 60 : 280);
 
   return unbindFlow;
 }
