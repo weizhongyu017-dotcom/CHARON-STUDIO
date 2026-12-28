@@ -121,9 +121,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1un4y1d7SV",
           cid: 1573800974,
-          start: 72,
+          start: 168,
           seconds: 10,
-          note: "Official video · CHIHIRO 4K",
+          note: "Official video · CHIHIRO 4K · mid section",
         },
       },
       {

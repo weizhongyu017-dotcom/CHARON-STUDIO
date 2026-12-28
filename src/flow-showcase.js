@@ -533,19 +533,13 @@ export function bindFlowShowcase(opts = {}) {
       const hold = Math.max(600, dwell - fadeMs);
       if (!(await wait(hold, token))) return;
       if (!(await waitWhilePaused())) return;
-      if (i >= slides.length - 1) {
-        if (!(await exitSlide(i, { fadeMs }))) return;
-        break;
-      }
+      // Finish this clip's fade completely before the next video mounts.
+      if (!(await exitSlide(i, { fadeMs }))) return;
+      if (i >= slides.length - 1) break;
 
       const next = i + 1;
-      const exitP = exitSlide(i, { fadeMs });
-      const enterP = (async () => {
-        if (!(await wait(Math.min(480, fadeMs * 0.35), token))) return false;
-        return showSlide(next);
-      })();
-      const [okExit, okEnter] = await Promise.all([exitP, enterP]);
-      if (!okExit || !okEnter) return;
+      if (!(await wait(180, token))) return;
+      if (!(await showSlide(next))) return;
       index = next;
     }
 
