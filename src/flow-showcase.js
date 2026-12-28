@@ -66,7 +66,7 @@ function youtubeEmbedUrl(clip) {
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
   const params = new URLSearchParams({
     autoplay: "1",
-    mute: "1",
+    mute: "0",
     controls: "0",
     modestbranding: "1",
     playsinline: "1",
@@ -83,7 +83,7 @@ function bilibiliEmbedUrl(clip) {
   const bvid = encodeURIComponent(clip.bvid || clip.id || "");
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
   const page = Math.max(1, Math.floor(Number(clip.page) || 1));
-  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&p=${page}&autoplay=1&muted=1&danmaku=0&t=${start}&high_quality=1&poster=0`;
+  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&p=${page}&autoplay=1&muted=0&danmaku=0&t=${start}&high_quality=1&as_wide=1&poster=0`;
 }
 
 function clipEmbedUrl(clip) {
@@ -251,7 +251,7 @@ export function bindFlowShowcase(opts = {}) {
     iframe.className = "flow-clip-frame";
     iframe.src = url;
     iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      "autoplay; encrypted-media; fullscreen; picture-in-picture; accelerometer; clipboard-write; gyroscope; web-share";
     iframe.allowFullscreen = false;
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.title = `${item.artist} clip`;
@@ -301,7 +301,7 @@ export function bindFlowShowcase(opts = {}) {
     await animateEl(
       frame,
       [
-        { opacity: 0, filter: "blur(14px)", transform: "scale(1.02)" },
+        { opacity: 0, filter: "blur(4px)", transform: "scale(1.01)" },
         { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
       ],
       { duration: OPEN_MS, easing: EASE_SOFT, fill: "forwards" }
@@ -502,10 +502,21 @@ export function bindFlowShowcase(opts = {}) {
     mountSlideClip(slides[i], list[i]);
   };
 
+  const unlockAudio = () => {
+    // Browser autoplay policies may block sound until a gesture; remount then.
+    mountSlideClip(slides[index], list[index]);
+    stage.removeEventListener("pointerdown", unlockAudio);
+    root.removeEventListener("pointerdown", unlockAudio);
+  };
+
   root.querySelector(".flow-dots")?.addEventListener("click", onGoto);
+  stage.addEventListener("pointerdown", unlockAudio, { passive: true });
+  root.addEventListener("pointerdown", unlockAudio, { passive: true });
 
   unbindFlow = () => {
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
+    stage.removeEventListener("pointerdown", unlockAudio);
+    root.removeEventListener("pointerdown", unlockAudio);
     clearAllClips();
     field?.setMode?.(0.15);
   };
