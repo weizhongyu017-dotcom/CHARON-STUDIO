@@ -3289,6 +3289,7 @@ body[data-page="award-show"] {
   height: 100%;
 }
 
+.flow-slide-poster,
 .flow-slide-media img {
   width: 100%;
   height: 100%;
@@ -3296,6 +3297,39 @@ body[data-page="award-show"] {
   object-position: center center;
   display: block;
   transform: scale(1.03);
+}
+
+.flow-slide-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #050505;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+
+.flow-slide.is-clip-playing .flow-slide-clip {
+  opacity: 1;
+}
+
+.flow-slide.is-clip-playing .flow-slide-poster {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.flow-clip-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 177.78vh;
+  height: 100vh;
+  min-width: 100%;
+  min-height: 56.25vw;
+  border: 0;
+  transform: translate(-50%, -50%) scale(1.18);
+  pointer-events: none;
 }
 
 .flow-slide-veil {
@@ -3526,6 +3560,11 @@ body[data-page="award-show"] {
 
 .flow-stage.is-paused .flow-slide-sheen {
   animation-play-state: paused;
+}
+
+.flow-stage.is-paused .flow-clip-frame {
+  /* pause cue only; iframe media keep-alive depends on host player */
+  filter: brightness(0.92);
 }
 
 body[data-page="award-show"]:has(.is-flow-showcase) .bmc-show-nav {

@@ -8,6 +8,7 @@ export const FLOW_SHOWCASE_IDS = new Set(["record-of-the-year"]);
 const EASE_FLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
 const DWELL_MS = 3400;
+const CLIP_DWELL_MS = 9000;
 const CROSS_MS = 1200;
 const BREATHE_MS = 2200;
 const OPEN_MS = 1600;
@@ -60,19 +61,66 @@ function esc(value) {
     .replaceAll("'", "&#39;");
 }
 
+function youtubeEmbedUrl(clip) {
+  const id = encodeURIComponent(clip.id || "");
+  const start = Math.max(0, Math.floor(Number(clip.start) || 0));
+  const params = new URLSearchParams({
+    autoplay: "1",
+    mute: "1",
+    controls: "0",
+    modestbranding: "1",
+    playsinline: "1",
+    rel: "0",
+    iv_load_policy: "3",
+    fs: "0",
+    disablekb: "1",
+    start: String(start),
+  });
+  return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+}
+
+function bilibiliEmbedUrl(clip) {
+  const bvid = encodeURIComponent(clip.bvid || clip.id || "");
+  const start = Math.max(0, Math.floor(Number(clip.start) || 0));
+  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&autoplay=1&muted=1&danmaku=0&t=${start}&high_quality=1&poster=0`;
+}
+
+function clipEmbedUrl(clip) {
+  if (!clip) return "";
+  if (clip.provider === "bilibili") return bilibiliEmbedUrl(clip);
+  if (clip.provider === "youtube") return youtubeEmbedUrl(clip);
+  return "";
+}
+
+function dwellForItem(item) {
+  const seconds = Number(item?.clip?.seconds);
+  if (Number.isFinite(seconds) && seconds > 0) {
+    return Math.min(10000, Math.max(DWELL_MS, Math.round(seconds * 1000)));
+  }
+  return item?.clip ? CLIP_DWELL_MS : DWELL_MS;
+}
+
 export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, editionTitle }) {
   const list = pack.nominees || [];
   const slides = list
-    .map(
-      (item, i) => `
-      <article class="flow-slide" data-flow-i="${i}" aria-hidden="${i === 0 ? "false" : "true"}">
+    .map((item, i) => {
+      const clip = item.clip;
+      const hasClip = Boolean(clip && (clip.id || clip.bvid));
+      const provider = clip?.provider || "";
+      return `
+      <article class="flow-slide${hasClip ? " has-clip" : ""}" data-flow-i="${i}" aria-hidden="${i === 0 ? "false" : "true"}"${
+        hasClip
+          ? ` data-clip-provider="${esc(provider)}" data-clip-id="${esc(clip.id || clip.bvid || "")}" data-clip-start="${esc(String(clip.start || 0))}" data-clip-seconds="${esc(String(clip.seconds || 9))}"`
+          : ""
+      }>
         <div class="flow-slide-media">
-          <img src="${esc(item.cover)}" alt="${esc(`${item.artist} — ${item.work}`)}" loading="${i < 2 ? "eager" : "lazy"}" draggable="false" />
+          <img class="flow-slide-poster" src="${esc(item.cover)}" alt="${esc(`${item.artist} — ${item.work}`)}" loading="${i < 2 ? "eager" : "lazy"}" draggable="false" />
+          ${hasClip ? `<div class="flow-slide-clip" aria-hidden="true"></div>` : ""}
           <div class="flow-slide-sheen" aria-hidden="true"></div>
           <div class="flow-slide-veil" aria-hidden="true"></div>
         </div>
-      </article>`
-    )
+      </article>`;
+    })
     .join("");
 
   const dots = list
@@ -190,6 +238,35 @@ export function bindFlowShowcase(opts = {}) {
   field?.setMode?.(1);
   stage.classList.add("is-breathing");
 
+  const clearSlideClip = (slide) => {
+    if (!slide) return;
+    const slot = slide.querySelector(".flow-slide-clip");
+    if (slot) slot.replaceChildren();
+    slide.classList.remove("is-clip-playing");
+  };
+
+  const clearAllClips = () => {
+    slides.forEach(clearSlideClip);
+  };
+
+  const mountSlideClip = (slide, item) => {
+    if (!slide || !item?.clip) return;
+    const slot = slide.querySelector(".flow-slide-clip");
+    const url = clipEmbedUrl(item.clip);
+    if (!slot || !url) return;
+    clearSlideClip(slide);
+    const iframe = document.createElement("iframe");
+    iframe.className = "flow-clip-frame";
+    iframe.src = url;
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = false;
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    iframe.title = `${item.artist} clip`;
+    slot.appendChild(iframe);
+    slide.classList.add("is-clip-playing");
+  };
+
   slides.forEach((slide) => {
     slide.style.opacity = "0";
     slide.style.transform = "translate3d(-12%, 0, 0)";
@@ -291,6 +368,7 @@ export function bindFlowShowcase(opts = {}) {
     if (!slide) return false;
     setMeta(root, list, i);
     slide.style.zIndex = "2";
+    mountSlideClip(slide, list[i]);
     if (reduced) {
       slides.forEach((s, si) => {
         s.style.opacity = si === i ? "1" : "0";
@@ -342,6 +420,7 @@ export function bindFlowShowcase(opts = {}) {
     const slide = slides[i];
     if (!slide) return false;
     if (reduced) {
+      clearSlideClip(slide);
       slide.style.opacity = "0";
       return true;
     }
@@ -354,6 +433,7 @@ export function bindFlowShowcase(opts = {}) {
       ],
       { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards" }
     );
+    clearSlideClip(slide);
     return token === flowToken;
   };
 
@@ -375,7 +455,7 @@ export function bindFlowShowcase(opts = {}) {
 
     for (let i = index; i < slides.length; i++) {
       if (!(await waitWhilePaused())) return;
-      if (!(await wait(DWELL_MS, token))) return;
+      if (!(await wait(dwellForItem(list[i]), token))) return;
       if (!(await waitWhilePaused())) return;
       if (i >= slides.length - 1) break;
 
@@ -391,6 +471,7 @@ export function bindFlowShowcase(opts = {}) {
     }
 
     if (!(await wait(900, token))) return;
+    clearAllClips();
     slides.forEach((s) => {
       s.style.opacity = "0";
     });
@@ -427,6 +508,7 @@ export function bindFlowShowcase(opts = {}) {
     stage.classList.add("is-paused");
     stage.classList.remove("is-breathing", "is-revealing");
     if (toggleBtn) toggleBtn.textContent = "Play";
+    clearAllClips();
     slides.forEach((s, si) => {
       s.style.opacity = si === i ? "1" : "0";
       s.style.transform = "translate3d(0, 0, 0)";
@@ -445,6 +527,7 @@ export function bindFlowShowcase(opts = {}) {
     field?.setMode?.(0.42);
     index = i;
     setMeta(root, list, i);
+    mountSlideClip(slides[i], list[i]);
   };
 
   toggleBtn?.addEventListener("click", onToggle);
@@ -455,6 +538,7 @@ export function bindFlowShowcase(opts = {}) {
     toggleBtn?.removeEventListener("click", onToggle);
     replayBtn?.removeEventListener("click", onReplay);
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
+    clearAllClips();
     field?.setMode?.(0.15);
   };
 

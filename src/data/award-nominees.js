@@ -18,6 +18,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/record-of-the-year/ding-shiguang-ai-wo-de-ren.jpg",
+        clip: {
+          provider: "youtube",
+          id: "JZ9KNNjcza0",
+          start: 28,
+          seconds: 9,
+          note: "近年代表 MV · 不散的筵席",
+        },
       },
       {
         artist: "Grimes",
@@ -26,6 +33,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Grimes",
         cover: "./src/media/record-of-the-year/grimes-realiti.jpg",
+        clip: {
+          provider: "youtube",
+          id: "N9XKLqGqwLA",
+          start: 42,
+          seconds: 9,
+          note: "Official video · REALiTi",
+        },
       },
       {
         artist: "Miley Cyrus",
@@ -34,6 +48,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/record-of-the-year/miley-cyrus-different-religion.jpg",
+        clip: {
+          provider: "youtube",
+          id: "966zTPOgf7c",
+          start: 32,
+          seconds: 9,
+          note: "Official video · Different Religion",
+        },
       },
       {
         artist: "Troye Sivan",
@@ -42,6 +63,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Troye Sivan",
         cover: "./src/media/record-of-the-year/troye-sivan-party.jpg",
+        clip: {
+          provider: "youtube",
+          id: "Yvl4QSAyWR4",
+          start: 48,
+          seconds: 9,
+          note: "Official video · Party",
+        },
       },
       {
         artist: "XG",
@@ -50,6 +78,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "XG",
         cover: "./src/media/record-of-the-year/xg-depends.jpg",
+        clip: {
+          provider: "youtube",
+          id: "ftDNJhhJ22k",
+          start: 38,
+          seconds: 9,
+          note: "Official video · DEPENDS",
+        },
       },
       {
         artist: "Tinashe",
@@ -58,6 +93,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tinashe",
         cover: "./src/media/record-of-the-year/tinashe-melatonin.jpg",
+        clip: {
+          provider: "youtube",
+          id: "Zh4t2TaeA38",
+          start: 36,
+          seconds: 9,
+          note: "Official video · Melatonin",
+        },
       },
       {
         artist: "Billie Eilish",
@@ -66,6 +108,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Billie Eilish",
         cover: "./src/media/record-of-the-year/billie-eilish-chihiro.jpg",
+        clip: {
+          provider: "youtube",
+          id: "BY_XwvKogC8",
+          start: 58,
+          seconds: 9,
+          note: "Official video · CHIHIRO",
+        },
       },
       {
         artist: "Harry Styles",
@@ -74,6 +123,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/record-of-the-year/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "youtube",
+          id: "M4qX5wzx-wY",
+          start: 42,
+          seconds: 9,
+          note: "Official video · Coming Up Roses",
+        },
       },
       {
         artist: "Ariana Grande",
@@ -82,6 +138,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/record-of-the-year/ariana-grande-hate-that.jpg",
+        clip: {
+          provider: "youtube",
+          id: "82-jTNka3uc",
+          start: 52,
+          seconds: 9,
+          note: "Official video · hate that i made you love me",
+        },
       },
       {
         artist: "单依纯",
@@ -90,6 +153,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/record-of-the-year/shan-yichun-youqu.jpg",
+        clip: {
+          provider: "youtube",
+          id: "OAQXRII5rHc",
+          start: 34,
+          seconds: 9,
+          note: "近年代表 MV · 珠玉",
+        },
       },
     ],
   },
