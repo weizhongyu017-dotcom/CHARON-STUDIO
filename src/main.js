@@ -40,6 +40,12 @@ import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
 import { getAwardNominees } from "./data/award-nominees.js?v=211";
 import { getAwardPreview } from "./data/award-previews.js?v=211";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
+import {
+  usesFlowShowcase,
+  flowShowcaseMarkup,
+  bindFlowShowcase,
+  stopFlowShowcase,
+} from "./flow-showcase.js?v=213";
 
 const app = document.querySelector("#app");
 const field = startField(document.querySelector("#field"));
@@ -1393,12 +1399,24 @@ function awardShowcaseView(id) {
   const next = packs[idx + 1];
   const title = splitAwardEnTitle(pack.en);
   const list = pack.nominees;
-  const performance = isPerformanceAward(pack.id);
-  const { cols, rows } = showGridLayout(list.length, { landscape: performance });
 
   document.title = `${pack.en} — NOMINATED — CHARON STUDIO`;
   document.body.dataset.page = "award-show";
   field.setMode(0.15);
+
+  if (usesFlowShowcase(pack.id)) {
+    return flowShowcaseMarkup(pack, {
+      title,
+      prev,
+      next,
+      packsLen: packs.length,
+      idx,
+      editionTitle: AWARD_EDITION.title,
+    });
+  }
+
+  const performance = isPerformanceAward(pack.id);
+  const { cols, rows } = showGridLayout(list.length, { landscape: performance });
 
   const highlight = performance
     ? list.find((item) => item.clip && item.clip.provider === "bilibili")
@@ -3413,20 +3431,26 @@ async function render() {
     }
     app.innerHTML = html;
     bindAwardShowcaseNav();
-    bindShowPreview();
-    bindShowClip();
-    fitShowGridToViewport();
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (document.body.dataset.page === "award-show") fitShowGridToViewport();
+    const flowPage = document.querySelector(".show-page.is-flow-showcase");
+    if (flowPage) {
+      const flowPack = getAwardNominees(startId);
+      bindFlowShowcase({ field, nominees: flowPack?.nominees || [] });
+    } else {
+      bindShowPreview();
+      bindShowClip();
+      fitShowGridToViewport();
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          if (document.body.dataset.page === "award-show") fitShowGridToViewport();
+        });
+      }
+      requestAnimationFrame(() => {
+        fitShowGridToViewport();
+        requestAnimationFrame(() => {
+          playShowGridIntro();
+        });
       });
     }
-    requestAnimationFrame(() => {
-      fitShowGridToViewport();
-      requestAnimationFrame(() => {
-        playShowGridIntro();
-      });
-    });
     const colors = await ensureHomePalette();
     if (parseRoute().name === "award-show") field.setPalette(colors);
   } else if (route.name === "award-nominee") {
@@ -3467,6 +3491,7 @@ async function render() {
 window.addEventListener("hashchange", () => {
   stopShowPreview();
   stopShowClip();
+  stopFlowShowcase();
   if (typeof unbindShowPreview === "function") {
     unbindShowPreview();
     unbindShowPreview = null;

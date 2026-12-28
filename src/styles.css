@@ -3218,6 +3218,333 @@ body[data-page="award-show"] {
   }
 }
 
+/* —— Flow showcase (water bloom → frame → LTR nominees) —— */
+.show-page.is-flow-showcase {
+  gap: clamp(18px, 3vh, 28px);
+  padding-top: clamp(96px, 11vh, 128px);
+  justify-content: flex-start;
+}
+
+.show-page.is-flow-showcase .flow-title {
+  gap: 8px;
+  min-height: 0;
+}
+
+.show-page.is-flow-showcase .show-en-top {
+  font-size: clamp(36px, 4.2vw, 58px);
+}
+
+.show-page.is-flow-showcase .show-en-rest {
+  font-size: clamp(40px, 4.8vw, 68px);
+}
+
+.show-page.is-flow-showcase .show-zh {
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.flow-stage {
+  position: relative;
+  width: min(100%, 920px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: center;
+}
+
+.flow-bloom {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: min(48vw, 340px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 0 36px rgba(255, 210, 150, 0.34));
+  will-change: transform, opacity;
+}
+
+.flow-bloom-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flow-bloom.is-alive .flow-bloom-svg {
+  animation: flowBloomSpin 14s linear infinite;
+}
+
+.flow-petal {
+  fill: rgba(255, 232, 196, 0.08);
+  stroke: url(#flowBloomStroke);
+}
+
+.flow-bloom-core {
+  fill: rgba(255, 236, 210, 0.28);
+  stroke: rgba(255, 220, 170, 0.75);
+}
+
+@keyframes flowBloomSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flow-frame {
+  position: relative;
+  width: min(100%, 820px);
+  aspect-ratio: 16 / 10;
+  z-index: 2;
+  will-change: transform, opacity;
+  isolation: isolate;
+}
+
+.flow-frame-rim {
+  position: absolute;
+  inset: -1px;
+  border-radius: 4px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 236, 210, 0.55),
+      rgba(210, 150, 90, 0.18) 35%,
+      rgba(255, 220, 170, 0.42) 70%,
+      rgba(160, 100, 55, 0.2)
+    );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  padding: 1.5px;
+  box-shadow:
+    0 0 0 1px rgba(255, 214, 170, 0.18),
+    0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+.flow-frame-caustic {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 80% at 10% 20%,
+      rgba(255, 236, 210, 0.16),
+      transparent 42%
+    ),
+    linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 230, 190, 0.1) 45%,
+      transparent 70%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: flowCaustic 7.5s ease-in-out infinite;
+}
+
+@keyframes flowCaustic {
+  0%,
+  100% {
+    transform: translateX(-4%) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(5%) scale(1.03);
+    opacity: 0.95;
+  }
+}
+
+.flow-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgba(6, 4, 4, 0.72);
+  border-radius: 3px;
+}
+
+.flow-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flow-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.flow-slide-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flow-slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+}
+
+.flow-slide-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 236, 210, 0.12) 48%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+  transform: translateX(-40%);
+  animation: flowSheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes flowSheen {
+  0%,
+  20% {
+    transform: translateX(-45%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateX(55%);
+    opacity: 0;
+  }
+}
+
+.flow-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+  min-height: 5.2em;
+  width: min(100%, 640px);
+  z-index: 2;
+}
+
+.flow-index {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.flow-artist {
+  margin: 0;
+  font-family: "Instrument Serif", "Cormorant Garamond", serif;
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.flow-work {
+  margin: 0;
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.35;
+  opacity: 0.72;
+  max-width: 36em;
+}
+
+.flow-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  z-index: 2;
+}
+
+.flow-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 230, 200, 0.28);
+  cursor: pointer;
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.flow-dot.is-active {
+  background: rgba(255, 220, 170, 0.95);
+  transform: scale(1.25);
+}
+
+.flow-controls {
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.flow-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 214, 170, 0.35);
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 236, 214, 0.88);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+
+.flow-btn:hover,
+.flow-btn:focus-visible {
+  border-color: rgba(255, 220, 180, 0.7);
+  background: rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+
+.flow-stage.is-paused .flow-frame-caustic,
+.flow-stage.is-paused .flow-slide-sheen,
+.flow-stage.is-paused .flow-bloom.is-alive .flow-bloom-svg {
+  animation-play-state: paused;
+}
+
+@media (max-width: 760px) {
+  .flow-frame {
+    width: min(100%, 560px);
+    aspect-ratio: 4 / 5;
+  }
+
+  .flow-bloom {
+    width: min(58vw, 220px);
+  }
+
+  .flow-controls {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-bloom.is-alive .flow-bloom-svg,
+  .flow-frame-caustic,
+  .flow-slide-sheen {
+    animation: none !important;
+  }
+}
+
 .show-cell-frame img,
 .show-cell-poster {
   width: 100%;
