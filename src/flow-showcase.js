@@ -115,20 +115,16 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <div class="flow-scrim flow-scrim-bottom" aria-hidden="true"></div>
         </div>
 
-        <header class="show-title flow-title">
-          <p class="show-kicker">${esc(editionTitle)} ‣ ${esc(pack.year)}</p>
-          <h1 class="show-en">
-            <span class="show-en-top">${esc(title.top)}</span>
-            ${title.rest ? `<span class="show-en-rest">${esc(title.rest)}</span>` : ""}
-          </h1>
-          <p class="show-zh">${esc(pack.zh)}</p>
-          <p class="show-status">${esc(pack.status)}</p>
-        </header>
-
         <div class="flow-meta" aria-live="polite">
+          <p class="flow-kicker">${esc(editionTitle)} ‣ ${esc(pack.year)}</p>
+          <h1 class="flow-award">
+            <span class="flow-award-en">${esc(pack.en)}</span>
+            <span class="flow-award-zh">${esc(pack.zh)}</span>
+          </h1>
+          <p class="flow-status">${esc(pack.status)}</p>
           <p class="flow-index"><span data-flow-index>01</span> / ${pad(list.length)}</p>
-          <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
           <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+          <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
         </div>
 
         <div class="flow-chrome">
