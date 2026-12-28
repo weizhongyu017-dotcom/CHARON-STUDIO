@@ -3140,13 +3140,81 @@ body[data-page="award-show"] {
   width: min(100%, 1480px);
 }
 
-.show-page.is-performance .show-cell.is-clip {
-  grid-column: span 2;
+.show-page.has-clip-stage {
+  gap: 18px;
 }
 
-@media (max-width: 900px) {
-  .show-page.is-performance .show-cell.is-clip {
-    grid-column: span 1;
+.show-clip-stage {
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(140px, 0.55fr);
+  gap: 14px 18px;
+  align-items: end;
+  margin: 0 auto;
+}
+
+.show-clip-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #050505;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 214, 170, 0.55);
+}
+
+.show-clip-stage-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.show-clip-stage .show-clip-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  background: #000;
+}
+
+.show-clip-stage-meta {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 4px;
+  min-width: 0;
+}
+
+.show-clip-stage-label {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.show-clip-stage-artist {
+  margin: 0;
+  font-family: "Instrument Serif", "Cormorant Garamond", serif;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.show-clip-stage-work {
+  margin: 0;
+  font-size: clamp(12px, 1.05vw, 15px);
+  line-height: 1.35;
+  opacity: 0.72;
+}
+
+@media (max-width: 760px) {
+  .show-clip-stage {
+    grid-template-columns: 1fr;
+    width: min(100%, 560px);
+    gap: 10px;
   }
 }
 
@@ -3158,26 +3226,12 @@ body[data-page="award-show"] {
   display: block;
 }
 
-.show-cell.is-playable,
-.show-cell.is-clip {
+.show-cell.is-playable {
   cursor: default;
 }
 
-.show-cell.is-clip .show-cell-frame {
+.show-cell.is-highlight .show-cell-frame {
   box-shadow: inset 0 0 0 1.5px rgba(255, 214, 170, 0.55);
-}
-
-.show-clip-slot {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  opacity: 1;
-  pointer-events: auto;
-  background: #000;
-}
-
-.show-cell.is-clip .show-cell-poster {
-  opacity: 0;
 }
 
 .show-clip-frame {

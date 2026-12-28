@@ -1162,22 +1162,24 @@ function stopShowClip() {
     clearTimeout(showClipTimer);
     showClipTimer = null;
   }
-  const cells = [...document.querySelectorAll(".show-cell.is-clip-playing")];
+  const hosts = [
+    ...document.querySelectorAll(".show-clip-stage.is-clip-playing, .show-cell.is-clip-playing"),
+  ];
   showClipCell = null;
-  cells.forEach((cell) => {
-    cell.classList.remove("is-clip-playing");
-    const slot = cell.querySelector(".show-clip-slot");
+  hosts.forEach((host) => {
+    host.classList.remove("is-clip-playing");
+    const slot = host.querySelector(".show-clip-slot");
     if (slot) slot.innerHTML = "";
   });
 }
 
-function mountShowClip(cell, { loop = true, muted = true } = {}) {
-  if (!cell?.classList.contains("is-clip")) return;
-  const bvid = cell.dataset.clipBvid;
+function mountShowClip(host, { loop = true, muted = true } = {}) {
+  if (!host) return;
+  const bvid = host.dataset.clipBvid;
   if (!bvid) return;
-  const start = Number(cell.dataset.clipStart) || 0;
-  const seconds = Math.max(8, Number(cell.dataset.clipSeconds) || 12);
-  const slot = cell.querySelector(".show-clip-slot");
+  const start = Number(host.dataset.clipStart) || 0;
+  const seconds = Math.max(8, Number(host.dataset.clipSeconds) || 12);
+  const slot = host.querySelector(".show-clip-slot");
   if (!slot) return;
 
   const load = () => {
@@ -1194,12 +1196,12 @@ function mountShowClip(cell, { loop = true, muted = true } = {}) {
     iframe.title = "Performance clip";
     slot.innerHTML = "";
     slot.appendChild(iframe);
-    cell.classList.add("is-clip-playing");
-    showClipCell = cell;
+    host.classList.add("is-clip-playing");
+    showClipCell = host;
     if (!loop) return;
     if (showClipTimer) clearTimeout(showClipTimer);
     showClipTimer = setTimeout(() => {
-      if (!cell.isConnected) return;
+      if (!host.isConnected) return;
       load();
     }, seconds * 1000);
   };
@@ -1212,25 +1214,23 @@ function bindShowClip() {
     unbindShowClip();
     unbindShowClip = null;
   }
-  const cells = [...document.querySelectorAll(".show-page .show-cell.is-clip")];
-  if (!cells.length) return;
+  const stages = [...document.querySelectorAll(".show-page .show-clip-stage")];
+  if (!stages.length) return;
 
-  // Autoplay muted highlight loop so the video change is immediately visible.
-  cells.forEach((cell) => mountShowClip(cell, { loop: true, muted: true }));
+  // Stage is always visible — muted loop so the highlight is obvious on load.
+  stages.forEach((stage) => mountShowClip(stage, { loop: true, muted: true }));
 
   const onEnter = (e) => {
-    const cell = e.currentTarget;
-    // Remount unmuted on hover when browser allows sound after gesture.
-    mountShowClip(cell, { loop: true, muted: false });
+    mountShowClip(e.currentTarget, { loop: true, muted: false });
   };
 
-  cells.forEach((cell) => {
-    cell.addEventListener("pointerenter", onEnter);
+  stages.forEach((stage) => {
+    stage.addEventListener("pointerenter", onEnter);
   });
 
   unbindShowClip = () => {
-    cells.forEach((cell) => {
-      cell.removeEventListener("pointerenter", onEnter);
+    stages.forEach((stage) => {
+      stage.removeEventListener("pointerenter", onEnter);
     });
     stopShowClip();
   };
@@ -1293,6 +1293,7 @@ function fitShowGridToViewport() {
   const page = document.querySelector(".show-page");
   const grid = document.querySelector(".show-grid");
   const title = document.querySelector(".show-title");
+  const stage = document.querySelector(".show-clip-stage");
   if (!page || !grid) return;
 
   const cells = [...grid.querySelectorAll(".show-cell")];
@@ -1305,9 +1306,9 @@ function fitShowGridToViewport() {
   page.dataset.showRows = String(rows);
   page.dataset.showCount = String(count);
 
-  const compact = rows >= 2;
+  const compact = rows >= 2 || Boolean(stage);
   page.classList.toggle("is-compact", compact);
-  page.classList.toggle("is-dense", rows >= 3 || count >= 9);
+  page.classList.toggle("is-dense", rows >= 3 || count >= 9 || Boolean(stage));
 
   const pageStyle = getComputedStyle(page);
   const padTop = parseFloat(pageStyle.paddingTop) || 0;
@@ -1321,9 +1322,10 @@ function fitShowGridToViewport() {
   grid.style.gap = `${gapY}px ${gapX}px`;
 
   const titleH = title ? title.getBoundingClientRect().height : 180;
+  const stageH = stage ? stage.getBoundingClientRect().height + pageGap : 0;
   const availH = Math.max(
     160,
-    window.innerHeight - padTop - padBottom - titleH - pageGap - 6
+    window.innerHeight - padTop - padBottom - titleH - stageH - pageGap - 6
   );
   const availW = Math.max(160, page.clientWidth - padLeft - padRight);
 
@@ -1398,27 +1400,42 @@ function awardShowcaseView(id) {
   document.body.dataset.page = "award-show";
   field.setMode(0.15);
 
+  const highlight = performance
+    ? list.find((item) => item.clip && item.clip.provider === "bilibili")
+    : null;
+  const stage = highlight
+    ? (() => {
+        const clip = highlight.clip;
+        return `
+      <section class="show-clip-stage" data-clip-bvid="${escapeAttr(clip.bvid)}" data-clip-start="${escapeAttr(String(clip.start || 0))}" data-clip-seconds="${escapeAttr(String(clip.seconds || 12))}" aria-label="${escapeAttr(`${highlight.artist} highlight clip`)}">
+        <div class="show-clip-stage-frame">
+          <img class="show-clip-stage-poster" src="${escapeAttr(highlight.cover)}" alt="" loading="eager" />
+          <div class="show-clip-slot" aria-hidden="true"></div>
+        </div>
+        <div class="show-clip-stage-meta">
+          <p class="show-clip-stage-label">Highlight clip</p>
+          <p class="show-clip-stage-artist">${escapeHtml(highlight.artist)}</p>
+          <p class="show-clip-stage-work">${escapeHtml(highlight.work)}</p>
+        </div>
+      </section>`;
+      })()
+    : "";
+
   const cells = list
     .map((item, i) => {
       const preview = getAwardPreview(item.cover);
-      const clip = item.clip && item.clip.provider === "bilibili" ? item.clip : null;
-      const playable = Boolean(preview) && !clip;
-      const hasClip = Boolean(clip);
-      const clipAttrs = hasClip
-        ? ` data-clip-bvid="${escapeAttr(clip.bvid)}" data-clip-start="${escapeAttr(String(clip.start || 0))}" data-clip-seconds="${escapeAttr(String(clip.seconds || 12))}"`
-        : "";
+      const playable = Boolean(preview);
+      const isHighlight = Boolean(highlight && item === highlight);
       return `
-      <figure class="show-cell is-hidden${playable ? " is-playable" : ""}${hasClip ? " is-clip" : ""}" style="--show-i:${i}"${
+      <figure class="show-cell is-hidden${playable ? " is-playable" : ""}${isHighlight ? " is-highlight" : ""}" style="--show-i:${i}"${
         playable ? ` data-preview="${escapeAttr(preview)}"` : ""
-      }${clipAttrs}>
+      }>
         <div class="show-cell-frame">
           <img class="show-cell-poster" src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
           ${
-            hasClip
-              ? `<div class="show-clip-slot" aria-hidden="true"></div>`
-              : playable
-                ? `<span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
-                : ""
+            playable
+              ? `<span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
+              : ""
           }
         </div>
         <figcaption class="show-cell-artist">${escapeHtml(item.artist)}</figcaption>
@@ -1448,7 +1465,7 @@ function awardShowcaseView(id) {
         }
       </div>
     </nav>
-    <main class="show-page${performance ? " is-performance" : ""}" data-show-rows="${rows}" data-show-count="${list.length}">
+    <main class="show-page${performance ? " is-performance" : ""}${highlight ? " has-clip-stage" : ""}" data-show-rows="${rows}" data-show-count="${list.length}">
       <header class="show-title is-hidden">
         <p class="show-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
         <h1 class="show-en">
@@ -1458,6 +1475,7 @@ function awardShowcaseView(id) {
         <p class="show-zh">${escapeHtml(pack.zh)}</p>
         <p class="show-status">${escapeHtml(pack.status)}</p>
       </header>
+      ${stage}
       <section class="show-grid" style="--show-cols:${cols}" aria-label="${escapeAttr(pack.en)} nominees">
         ${cells}
       </section>
