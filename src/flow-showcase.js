@@ -82,7 +82,8 @@ function youtubeEmbedUrl(clip) {
 function bilibiliEmbedUrl(clip) {
   const bvid = encodeURIComponent(clip.bvid || clip.id || "");
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
-  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&autoplay=1&muted=1&danmaku=0&t=${start}&high_quality=1&poster=0`;
+  const page = Math.max(1, Math.floor(Number(clip.page) || 1));
+  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&p=${page}&autoplay=1&muted=1&danmaku=0&t=${start}&high_quality=1&poster=0`;
 }
 
 function clipEmbedUrl(clip) {
@@ -110,12 +111,15 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
       return `
       <article class="flow-slide${hasClip ? " has-clip" : ""}" data-flow-i="${i}" aria-hidden="${i === 0 ? "false" : "true"}"${
         hasClip
-          ? ` data-clip-provider="${esc(provider)}" data-clip-id="${esc(clip.id || clip.bvid || "")}" data-clip-start="${esc(String(clip.start || 0))}" data-clip-seconds="${esc(String(clip.seconds || 9))}"`
+          ? ` data-clip-provider="${esc(provider)}" data-clip-id="${esc(clip.bvid || clip.id || "")}" data-clip-start="${esc(String(clip.start || 0))}" data-clip-seconds="${esc(String(clip.seconds || 10))}"`
           : ""
       }>
         <div class="flow-slide-media">
-          <img class="flow-slide-poster" src="${esc(item.cover)}" alt="${esc(`${item.artist} — ${item.work}`)}" loading="${i < 2 ? "eager" : "lazy"}" draggable="false" />
-          ${hasClip ? `<div class="flow-slide-clip" aria-hidden="true"></div>` : ""}
+          ${
+            hasClip
+              ? `<div class="flow-slide-clip" aria-hidden="true"></div>`
+              : `<img class="flow-slide-poster" src="${esc(item.cover)}" alt="${esc(`${item.artist} — ${item.work}`)}" loading="${i < 2 ? "eager" : "lazy"}" draggable="false" />`
+          }
           <div class="flow-slide-sheen" aria-hidden="true"></div>
           <div class="flow-slide-veil" aria-hidden="true"></div>
         </div>
