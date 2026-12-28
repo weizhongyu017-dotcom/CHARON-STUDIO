@@ -164,15 +164,14 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         </div>
 
         <div class="flow-meta" aria-live="polite">
-          <p class="flow-kicker">${esc(editionTitle)} ‣ ${esc(pack.year)}</p>
-          <h1 class="flow-award">
-            <span class="flow-award-en">${esc(pack.en)}</span>
-            <span class="flow-award-zh">${esc(pack.zh)}</span>
-          </h1>
-          <p class="flow-status">${esc(pack.status)}</p>
-          <p class="flow-index"><span data-flow-index>01</span> / ${pad(list.length)}</p>
-          <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
-          <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+          <div class="flow-meta-left">
+            <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+            <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+          </div>
+          <div class="flow-meta-right">
+            <p class="flow-award-en">${esc(pack.en)}</p>
+            <p class="flow-status">Nominated</p>
+          </div>
         </div>
 
         <div class="flow-chrome">
@@ -192,10 +191,8 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
 function setMeta(root, list, i) {
   const item = list[i];
   if (!item) return;
-  const indexEl = root.querySelector("[data-flow-index]");
   const artistEl = root.querySelector("[data-flow-artist]");
   const workEl = root.querySelector("[data-flow-work]");
-  if (indexEl) indexEl.textContent = pad(i + 1);
   if (artistEl) artistEl.textContent = item.artist;
   if (workEl) workEl.textContent = item.work;
   root.querySelectorAll(".flow-dot").forEach((dot, di) => {
