@@ -3316,17 +3316,46 @@ body[data-page="award-show"] {
 
 .flow-clip-frame {
   position: absolute;
+  /* Oversize in layout (not CSS scale) so the player stays sharp while cropping chrome. */
   top: 50%;
   left: 50%;
-  /* Size the player large in layout pixels so Bilibili picks HD; light crop only. */
-  width: max(100vw, 177.78vh);
-  height: max(100vh, 56.25vw);
-  min-width: 100%;
-  min-height: 100%;
+  width: 118%;
+  height: 118%;
   border: 0;
-  transform: translate(-50%, -50%) scale(1.06);
-  transform-origin: center center;
+  transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+.flow-audio-unlock {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid rgba(255, 230, 200, 0.42);
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.62);
+  color: rgba(255, 236, 214, 0.96);
+  font-family: "Dutch801 Rm BT", "Dutch801 XBd BT", Georgia, serif;
+  font-size: clamp(13px, 1.35vw, 16px);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.flow-stage.needs-audio.is-running .flow-audio-unlock,
+.flow-stage.needs-audio.is-paused .flow-audio-unlock {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.flow-stage:not(.needs-audio) .flow-audio-unlock {
+  display: none;
 }
 
 .flow-slide-veil {
@@ -3335,10 +3364,10 @@ body[data-page="award-show"] {
   z-index: 2;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.18) 0%,
-    transparent 28%,
-    transparent 58%,
-    rgba(0, 0, 0, 0.42) 100%
+    rgba(0, 0, 0, 0.12) 0%,
+    transparent 24%,
+    transparent 62%,
+    rgba(0, 0, 0, 0.34) 100%
   );
   pointer-events: none;
 }
@@ -3350,7 +3379,7 @@ body[data-page="award-show"] {
   background: linear-gradient(
     100deg,
     transparent 30%,
-    rgba(255, 236, 210, 0.08) 48%,
+    rgba(255, 236, 210, 0.04) 48%,
     transparent 62%
   );
   mix-blend-mode: soft-light;

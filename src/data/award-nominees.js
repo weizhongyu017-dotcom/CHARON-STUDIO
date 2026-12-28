@@ -21,6 +21,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV16reYzAEaW",
+          cid: 31879399186,
           start: 42,
           seconds: 10,
           note: "近年代表 MV · 不散的筵席",
@@ -36,6 +37,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV174411N7aG",
+          cid: 96290341,
           start: 48,
           seconds: 10,
           note: "Official video · REALiTi",
@@ -51,6 +53,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1VYYc6LEZ8",
+          cid: 42351002454,
           start: 42,
           seconds: 10,
           note: "华纳音乐国际 · Different Religion",
@@ -66,6 +69,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1zDey61ET4",
+          cid: 41986752943,
           start: 52,
           seconds: 10,
           note: "Official video · Party",
@@ -81,6 +85,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1Xg4i6xE3M",
+          cid: 43371204384,
           start: 40,
           seconds: 10,
           note: "Official video · DEPENDS",
@@ -96,6 +101,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1eXgW6nEkv",
+          cid: 40882997558,
           start: 38,
           seconds: 10,
           note: "Official video · Melatonin",
@@ -111,6 +117,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1un4y1d7SV",
+          cid: 1573800974,
           start: 72,
           seconds: 10,
           note: "Official video · CHIHIRO 4K",
@@ -126,6 +133,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
           start: 48,
           seconds: 10,
           note: "Official video · Coming Up Roses",
@@ -141,6 +149,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
           start: 54,
           seconds: 10,
           note: "Official video · hate that i made you love me",
@@ -156,6 +165,7 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1G8tpzuEvz",
+          cid: 31571641384,
           start: 48,
           seconds: 10,
           note: "单依纯官方 · 《有趣》",

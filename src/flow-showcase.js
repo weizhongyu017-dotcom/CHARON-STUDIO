@@ -61,12 +61,12 @@ function esc(value) {
     .replaceAll("'", "&#39;");
 }
 
-function youtubeEmbedUrl(clip) {
+function youtubeEmbedUrl(clip, { muted = false } = {}) {
   const id = encodeURIComponent(clip.id || "");
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
   const params = new URLSearchParams({
     autoplay: "1",
-    mute: "0",
+    mute: muted ? "1" : "0",
     controls: "0",
     modestbranding: "1",
     playsinline: "1",
@@ -79,17 +79,19 @@ function youtubeEmbedUrl(clip) {
   return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
 }
 
-function bilibiliEmbedUrl(clip) {
+function bilibiliEmbedUrl(clip, { muted = false } = {}) {
   const bvid = encodeURIComponent(clip.bvid || clip.id || "");
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
   const page = Math.max(1, Math.floor(Number(clip.page) || 1));
-  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&p=${page}&autoplay=1&muted=0&danmaku=0&t=${start}&high_quality=1&as_wide=1&poster=0`;
+  const cid = Number(clip.cid) > 0 ? `&cid=${Number(clip.cid)}` : "";
+  const mute = muted ? 1 : 0;
+  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}${cid}&p=${page}&autoplay=1&muted=${mute}&danmaku=0&t=${start}&high_quality=1&as_wide=1&poster=0`;
 }
 
-function clipEmbedUrl(clip) {
+function clipEmbedUrl(clip, opts = {}) {
   if (!clip) return "";
-  if (clip.provider === "bilibili") return bilibiliEmbedUrl(clip);
-  if (clip.provider === "youtube") return youtubeEmbedUrl(clip);
+  if (clip.provider === "bilibili") return bilibiliEmbedUrl(clip, opts);
+  if (clip.provider === "youtube") return youtubeEmbedUrl(clip, opts);
   return "";
 }
 
@@ -167,6 +169,10 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <div class="flow-scrim flow-scrim-bottom" aria-hidden="true"></div>
         </div>
 
+        <button type="button" class="flow-audio-unlock" data-flow-audio-unlock>
+          点击开启声音
+        </button>
+
         <div class="flow-meta" aria-live="polite">
           <div class="flow-meta-left">
             <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
@@ -224,11 +230,13 @@ export function bindFlowShowcase(opts = {}) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let paused = false;
   let index = 0;
+  let audioUnlocked = false;
   const token = ++flowToken;
 
   const field = opts.field;
   field?.setMode?.(1);
   stage.classList.add("is-breathing");
+  stage.classList.add("needs-audio");
 
   const clearSlideClip = (slide) => {
     if (!slide) return;
@@ -244,7 +252,8 @@ export function bindFlowShowcase(opts = {}) {
   const mountSlideClip = (slide, item) => {
     if (!slide || !item?.clip) return;
     const slot = slide.querySelector(".flow-slide-clip");
-    const url = clipEmbedUrl(item.clip);
+    // Browsers block unmuted autoplay until a gesture — start muted, then unlock.
+    const url = clipEmbedUrl(item.clip, { muted: !audioUnlocked });
     if (!slot || !url) return;
     clearSlideClip(slide);
     const iframe = document.createElement("iframe");
@@ -253,7 +262,7 @@ export function bindFlowShowcase(opts = {}) {
     iframe.allow =
       "autoplay; encrypted-media; fullscreen; picture-in-picture; accelerometer; clipboard-write; gyroscope; web-share";
     iframe.allowFullscreen = false;
-    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
     iframe.title = `${item.artist} clip`;
     slot.appendChild(iframe);
     slide.classList.add("is-clip-playing");
@@ -301,8 +310,8 @@ export function bindFlowShowcase(opts = {}) {
     await animateEl(
       frame,
       [
-        { opacity: 0, filter: "blur(4px)", transform: "scale(1.01)" },
-        { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+        { opacity: 0, transform: "scale(1.01)" },
+        { opacity: 1, transform: "scale(1)" },
       ],
       { duration: OPEN_MS, easing: EASE_SOFT, fill: "forwards" }
     );
@@ -503,20 +512,23 @@ export function bindFlowShowcase(opts = {}) {
   };
 
   const unlockAudio = () => {
-    // Browser autoplay policies may block sound until a gesture; remount then.
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    stage.classList.remove("needs-audio");
     mountSlideClip(slides[index], list[index]);
-    stage.removeEventListener("pointerdown", unlockAudio);
-    root.removeEventListener("pointerdown", unlockAudio);
   };
 
+  const audioBtn = root.querySelector("[data-flow-audio-unlock]");
   root.querySelector(".flow-dots")?.addEventListener("click", onGoto);
   stage.addEventListener("pointerdown", unlockAudio, { passive: true });
   root.addEventListener("pointerdown", unlockAudio, { passive: true });
+  audioBtn?.addEventListener("click", unlockAudio);
 
   unbindFlow = () => {
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
     stage.removeEventListener("pointerdown", unlockAudio);
     root.removeEventListener("pointerdown", unlockAudio);
+    audioBtn?.removeEventListener("click", unlockAudio);
     clearAllClips();
     field?.setMode?.(0.15);
   };
