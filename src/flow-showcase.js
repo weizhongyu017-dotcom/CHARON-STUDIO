@@ -103,40 +103,42 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         }
       </div>
     </nav>
-    <main class="show-page is-flow-showcase" data-flow-count="${list.length}">
-      <header class="show-title flow-title">
-        <p class="show-kicker">${esc(editionTitle)} ‣ ${esc(pack.year)}</p>
-        <h1 class="show-en">
-          <span class="show-en-top">${esc(title.top)}</span>
-          ${title.rest ? `<span class="show-en-rest">${esc(title.rest)}</span>` : ""}
-        </h1>
-        <p class="show-zh">${esc(pack.zh)}</p>
-        <p class="show-status">${esc(pack.status)}</p>
-      </header>
-
+    <main class="show-page is-flow-showcase is-fullbleed" data-flow-count="${list.length}">
       <section class="flow-stage" aria-label="${esc(pack.en)} flow showcase">
         <div class="flow-frame" aria-hidden="true">
-          <div class="flow-frame-rim"></div>
-          <div class="flow-frame-caustic" aria-hidden="true"></div>
           <div class="flow-viewport">
             <div class="flow-track">
               ${slides}
             </div>
           </div>
-          <div class="flow-meta" aria-live="polite">
-            <p class="flow-index"><span data-flow-index>01</span> / ${pad(list.length)}</p>
-            <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
-            <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+          <div class="flow-scrim flow-scrim-top" aria-hidden="true"></div>
+          <div class="flow-scrim flow-scrim-bottom" aria-hidden="true"></div>
+        </div>
+
+        <header class="show-title flow-title">
+          <p class="show-kicker">${esc(editionTitle)} ‣ ${esc(pack.year)}</p>
+          <h1 class="show-en">
+            <span class="show-en-top">${esc(title.top)}</span>
+            ${title.rest ? `<span class="show-en-rest">${esc(title.rest)}</span>` : ""}
+          </h1>
+          <p class="show-zh">${esc(pack.zh)}</p>
+          <p class="show-status">${esc(pack.status)}</p>
+        </header>
+
+        <div class="flow-meta" aria-live="polite">
+          <p class="flow-index"><span data-flow-index>01</span> / ${pad(list.length)}</p>
+          <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+          <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+        </div>
+
+        <div class="flow-chrome">
+          <div class="flow-dots" role="tablist" aria-label="Nominees">
+            ${dots}
           </div>
-        </div>
-
-        <div class="flow-dots" role="tablist" aria-label="Nominees">
-          ${dots}
-        </div>
-
-        <div class="flow-controls">
-          <button type="button" class="flow-btn" data-flow-replay>Replay</button>
-          <button type="button" class="flow-btn" data-flow-toggle>Pause</button>
+          <div class="flow-controls">
+            <button type="button" class="flow-btn" data-flow-replay>Replay</button>
+            <button type="button" class="flow-btn" data-flow-toggle>Pause</button>
+          </div>
         </div>
       </section>
     </main>
@@ -234,7 +236,7 @@ export function bindFlowShowcase(opts = {}) {
     await animateEl(
       frame,
       [
-        { opacity: 0, filter: "blur(10px)", transform: "scale(1.015)" },
+        { opacity: 0, filter: "blur(14px)", transform: "scale(1.02)" },
         { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
       ],
       { duration: OPEN_MS, easing: EASE_SOFT, fill: "forwards" }
