@@ -45,7 +45,7 @@ import {
   flowShowcaseMarkup,
   bindFlowShowcase,
   stopFlowShowcase,
-} from "./flow-showcase.js?v=235";
+} from "./flow-showcase.js?v=236";
 
 const app = document.querySelector("#app");
 const field = startField(document.querySelector("#field"));

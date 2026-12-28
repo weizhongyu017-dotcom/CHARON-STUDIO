@@ -10,9 +10,9 @@ const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
 const EASE_CROSS = "cubic-bezier(0.4, 0, 0.2, 1)";
 const DWELL_MS = 3400;
 const CLIP_DWELL_MS = 9000;
-const CROSS_MS = 1100;
-const FADE_OUT_MS = 1400;
-const GAP_MS = 90;
+const CROSS_MS = 620;
+const FADE_OUT_MS = 820;
+const GAP_MS = 40;
 const BREATHE_MS = 2200;
 const OPEN_MS = 1600;
 const CLOSE_MS = 1200;
@@ -508,7 +508,7 @@ export function bindFlowShowcase(opts = {}) {
               { opacity: 0, transform: "translate3d(0, 8px, 0)" },
               { opacity: 1, transform: "translate3d(0, 0, 0)" },
             ],
-            { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards", delay: 90 }
+            { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards", delay: 40 }
           )
         );
       }
@@ -557,8 +557,8 @@ export function bindFlowShowcase(opts = {}) {
     for (let i = index; i < slides.length; i++) {
       if (!(await waitWhilePaused())) return;
       const dwell = dwellForItem(list[i]);
-      const fadeMs = Math.min(FADE_OUT_MS, Math.max(1000, dwell - 1600));
-      const hold = Math.max(800, dwell - fadeMs);
+      const fadeMs = Math.min(FADE_OUT_MS, Math.max(640, dwell - 1200));
+      const hold = Math.max(700, dwell - fadeMs);
       if (!(await wait(hold, token))) return;
       if (!(await waitWhilePaused())) return;
       // Soft dissolve out fully, then dissolve the next one in.
@@ -571,7 +571,7 @@ export function bindFlowShowcase(opts = {}) {
       index = next;
     }
 
-    if (!(await wait(280, token))) return;
+    if (!(await wait(180, token))) return;
     clearAllClips();
     slides.forEach((s) => {
       s.style.opacity = "0";
@@ -583,7 +583,7 @@ export function bindFlowShowcase(opts = {}) {
           { opacity: Number(meta.style.opacity || 1) || 1 },
           { opacity: 0 },
         ],
-        { duration: 700, easing: EASE_SOFT, fill: "forwards" }
+        { duration: 480, easing: EASE_SOFT, fill: "forwards" }
       );
     }
     if (frame) {
@@ -599,10 +599,10 @@ export function bindFlowShowcase(opts = {}) {
       await animateEl(
         reveal,
         [
-          { opacity: 0, transform: "translate3d(-50%, -8px, 0)" },
-          { opacity: 1, transform: "translate3d(-50%, 0, 0)" },
+          { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
         ],
-        { duration: 1400, easing: EASE_SOFT, fill: "forwards" }
+        { duration: 1100, easing: EASE_SOFT, fill: "forwards" }
       );
     }
   };
