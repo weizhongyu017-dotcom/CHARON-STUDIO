@@ -57,8 +57,8 @@ void main() {
   vec2 m = u_mouse * 2.0 - 1.0;
   m.x *= u_res.x / u_res.y;
 
-  // calm base drift + a touch more light-band travel when mode rises
-  float t = u_time * (0.072 + u_mode * 0.048);
+  // calm base drift; mode lifts caustic travel so ripples read as flowing water
+  float t = u_time * (0.072 + u_mode * 0.095);
 
   // deeper domain warp → clearer color islands
   vec2 q = p * 0.78;
@@ -76,9 +76,9 @@ void main() {
   float ember = smoothstep(0.18, 0.72, n) * (0.5 + 0.5 * (1.0 - uv.y));
   float mist = smoothstep(0.36, 0.96, n2 + n * 0.25);
 
-  // traveling caustic / light shaft across the field
-  float shaftPhase = p.x * 0.72 + p.y * 1.05 - t * 0.62 + warp * 0.85;
-  float shaft = pow(1.0 - abs(sin(shaftPhase)), 6.0);
+  // traveling caustic / light shaft across the field (stronger L→R when mode rises)
+  float shaftPhase = p.x * (0.72 + u_mode * 0.35) + p.y * 1.05 - t * (0.62 + u_mode * 0.55) + warp * 0.85;
+  float shaft = pow(1.0 - abs(sin(shaftPhase)), 6.0 - u_mode * 1.5);
   shaft *= smoothstep(0.25, 0.75, n2) * (0.55 + 0.45 * mist);
 
   // soft specular ridge along denser veins
@@ -106,7 +106,7 @@ void main() {
 
   // light: soft red-gold shafts
   vec3 lightTint = mix(c2, c1, 0.35) * 1.1 + vec3(0.05, 0.04, 0.015);
-  col += lightTint * shaft * (0.18 + u_mode * 0.08);
+  col += lightTint * shaft * (0.18 + u_mode * 0.16);
   col += mix(c2, c1, 0.4) * ridge * 0.14;
   col += c2 * bloom * breath * 0.07;
   col += c2 * mist * shaft * 0.05;
@@ -261,7 +261,8 @@ export function startField(canvas) {
       if (reducedMotion.matches || paused) paint(performance.now());
     },
     setMode(next) {
-      mode = next ? 1 : 0;
+      const n = Number(next);
+      mode = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : next ? 1 : 0;
       if (reducedMotion.matches || paused) paint(performance.now());
     },
     destroy() {

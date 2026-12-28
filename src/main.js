@@ -1,4 +1,4 @@
-import { startField } from "./field.js?v=70";
+import { startField } from "./field.js?v=215";
 import {
   HOME_PALETTE,
   paletteFromCoverDeep,
@@ -45,7 +45,7 @@ import {
   flowShowcaseMarkup,
   bindFlowShowcase,
   stopFlowShowcase,
-} from "./flow-showcase.js?v=214";
+} from "./flow-showcase.js?v=215";
 
 const app = document.querySelector("#app");
 const field = startField(document.querySelector("#field"));
@@ -1402,7 +1402,7 @@ function awardShowcaseView(id) {
 
   document.title = `${pack.en} — NOMINATED — CHARON STUDIO`;
   document.body.dataset.page = "award-show";
-  field.setMode(0.15);
+  field.setMode(usesFlowShowcase(pack.id) ? 1 : 0.15);
 
   if (usesFlowShowcase(pack.id)) {
     return flowShowcaseMarkup(pack, {

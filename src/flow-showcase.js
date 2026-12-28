@@ -1,5 +1,5 @@
 /**
- * Water-flow nominee showcase — LTR river → frame enlarge → in-frame captions.
+ * Water-flow nominee showcase — background field ripples → soft fade into frame.
  * Prototype: Record Of The Year only.
  */
 
@@ -9,9 +9,9 @@ const EASE_FLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
 const DWELL_MS = 3400;
 const CROSS_MS = 1200;
-const RIVER_MS = 2400;
-const OPEN_MS = 1800;
-const CLOSE_MS = 1400;
+const BREATHE_MS = 2200;
+const OPEN_MS = 1600;
+const CLOSE_MS = 1200;
 
 let flowToken = 0;
 let unbindFlow = null;
@@ -115,13 +115,6 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
       </header>
 
       <section class="flow-stage" aria-label="${esc(pack.en)} flow showcase">
-        <div class="flow-river is-alive" aria-hidden="true">
-          <div class="flow-river-band"></div>
-          <div class="flow-river-band is-soft"></div>
-          <div class="flow-river-band is-thin"></div>
-          <div class="flow-river-glint"></div>
-        </div>
-
         <div class="flow-frame" aria-hidden="true">
           <div class="flow-frame-rim"></div>
           <div class="flow-frame-caustic" aria-hidden="true"></div>
@@ -182,7 +175,6 @@ export function bindFlowShowcase(opts = {}) {
   if (!root) return null;
 
   const stage = root.querySelector(".flow-stage");
-  const river = root.querySelector(".flow-river");
   const frame = root.querySelector(".flow-frame");
   const meta = root.querySelector(".flow-meta");
   const slides = [...root.querySelectorAll(".flow-slide")];
@@ -198,32 +190,25 @@ export function bindFlowShowcase(opts = {}) {
 
   const field = opts.field;
   field?.setMode?.(1);
+  stage.classList.add("is-breathing");
 
   slides.forEach((slide) => {
     slide.style.opacity = "0";
-    slide.style.transform = "translate3d(-18%, 0, 0) scale(0.96)";
+    slide.style.transform = "translate3d(-12%, 0, 0)";
     slide.style.zIndex = "0";
   });
   if (meta) {
     meta.style.opacity = "0";
-    meta.style.transform = "translate3d(0, 12px, 0)";
+    meta.style.transform = "translate3d(0, 10px, 0)";
   }
   if (frame) {
     frame.style.opacity = "0";
-    frame.style.transform = "scale(0.28)";
+    frame.style.transform = "scale(1)";
     frame.setAttribute("aria-hidden", "true");
-  }
-  if (river) {
-    river.style.opacity = "1";
-    river.classList.add("is-alive");
   }
 
   const openFrame = async () => {
     if (reduced) {
-      if (river) {
-        river.style.opacity = "0";
-        river.classList.remove("is-alive");
-      }
       if (frame) {
         frame.style.opacity = "1";
         frame.style.transform = "none";
@@ -233,50 +218,30 @@ export function bindFlowShowcase(opts = {}) {
         meta.style.opacity = "1";
         meta.style.transform = "none";
       }
+      stage.classList.remove("is-breathing");
       return true;
     }
 
-    // 1) River drifts left → right
-    if (river) {
-      river.classList.add("is-alive", "is-sweeping");
-      await animateEl(
-        river,
-        [
-          { opacity: 0.35, transform: "translate3d(-18%, 0, 0) scaleX(0.72)" },
-          { opacity: 1, transform: "translate3d(0%, 0, 0) scaleX(1)", offset: 0.45 },
-          { opacity: 0.85, transform: "translate3d(12%, 0, 0) scaleX(1.08)" },
-        ],
-        { duration: RIVER_MS, easing: EASE_SOFT, fill: "forwards" }
-      );
-      if (token !== flowToken) return false;
-    }
+    // Let the WebGL field ripples read first, then soft-fade the frame in.
+    field?.setMode?.(1);
+    stage.classList.add("is-breathing");
+    if (!(await wait(BREATHE_MS, token))) return false;
 
-    // 2) Frame enlarges from the river; river softens away
     frame?.setAttribute("aria-hidden", "false");
-    const jobs = [
-      animateEl(
-        frame,
-        [
-          { opacity: 0.15, transform: "scale(0.28)" },
-          { opacity: 1, transform: "scale(1)" },
-        ],
-        { duration: OPEN_MS, easing: EASE_FLOW, fill: "forwards" }
-      ),
-    ];
-    if (river) {
-      jobs.push(
-        animateEl(
-          river,
-          [
-            { opacity: 0.85, transform: "translate3d(12%, 0, 0) scaleX(1.08)" },
-            { opacity: 0, transform: "translate3d(28%, 0, 0) scaleX(1.35)" },
-          ],
-          { duration: OPEN_MS, easing: EASE_SOFT, fill: "forwards" }
-        )
-      );
-    }
-    await Promise.all(jobs);
-    river?.classList.remove("is-alive", "is-sweeping");
+    stage.classList.remove("is-breathing");
+    stage.classList.add("is-revealing");
+
+    await animateEl(
+      frame,
+      [
+        { opacity: 0, filter: "blur(10px)", transform: "scale(1.015)" },
+        { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+      ],
+      { duration: OPEN_MS, easing: EASE_SOFT, fill: "forwards" }
+    );
+
+    stage.classList.remove("is-revealing");
+    field?.setMode?.(0.42);
     return token === flowToken;
   };
 
@@ -286,12 +251,13 @@ export function bindFlowShowcase(opts = {}) {
         frame.style.opacity = "0";
         frame.setAttribute("aria-hidden", "true");
       }
-      if (river) {
-        river.style.opacity = "1";
-        river.classList.add("is-alive");
-      }
+      field?.setMode?.(1);
+      stage.classList.add("is-breathing");
       return true;
     }
+
+    field?.setMode?.(1);
+    stage.classList.add("is-breathing");
     const jobs = [];
     if (meta) {
       jobs.push(
@@ -299,9 +265,9 @@ export function bindFlowShowcase(opts = {}) {
           meta,
           [
             { opacity: 1, transform: "translate3d(0, 0, 0)" },
-            { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+            { opacity: 0, transform: "translate3d(0, 8px, 0)" },
           ],
-          { duration: 500, easing: EASE_SOFT, fill: "forwards" }
+          { duration: 480, easing: EASE_SOFT, fill: "forwards" }
         )
       );
     }
@@ -310,23 +276,10 @@ export function bindFlowShowcase(opts = {}) {
         animateEl(
           frame,
           [
-            { opacity: 1, transform: "scale(1)" },
-            { opacity: 0, transform: "scale(0.42)" },
+            { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+            { opacity: 0, filter: "blur(8px)", transform: "scale(1.01)" },
           ],
           { duration: CLOSE_MS, easing: EASE_SOFT, fill: "forwards" }
-        )
-      );
-    }
-    if (river) {
-      river.classList.add("is-alive");
-      jobs.push(
-        animateEl(
-          river,
-          [
-            { opacity: 0, transform: "translate3d(-10%, 0, 0) scaleX(0.8)" },
-            { opacity: 1, transform: "translate3d(0, 0, 0) scaleX(1)" },
-          ],
-          { duration: CLOSE_MS, easing: EASE_FLOW, fill: "forwards" }
         )
       );
     }
@@ -357,8 +310,8 @@ export function bindFlowShowcase(opts = {}) {
         animateEl(
           slide,
           [
-            { opacity: 0, transform: "translate3d(-22%, 0, 0) scale(0.94)" },
-            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+            { opacity: 0, transform: "translate3d(-14%, 0, 0)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
           ],
           { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
         )
@@ -368,7 +321,7 @@ export function bindFlowShowcase(opts = {}) {
           animateEl(
             meta,
             [
-              { opacity: 0, transform: "translate3d(-8%, 8px, 0)" },
+              { opacity: 0, transform: "translate3d(0, 10px, 0)" },
               { opacity: 1, transform: "translate3d(0, 0, 0)" },
             ],
             { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
@@ -377,7 +330,7 @@ export function bindFlowShowcase(opts = {}) {
       }
     } else {
       slide.style.opacity = "1";
-      slide.style.transform = "translate3d(0, 0, 0) scale(1)";
+      slide.style.transform = "translate3d(0, 0, 0)";
       if (meta) {
         meta.style.opacity = "1";
         meta.style.transform = "translate3d(0, 0, 0)";
@@ -398,8 +351,8 @@ export function bindFlowShowcase(opts = {}) {
     await animateEl(
       slide,
       [
-        { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-        { opacity: 0, transform: "translate3d(24%, 0, 0) scale(0.96)" },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        { opacity: 0, transform: "translate3d(14%, 0, 0)" },
       ],
       { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards" }
     );
@@ -431,7 +384,7 @@ export function bindFlowShowcase(opts = {}) {
       const next = i + 1;
       const exitP = exitSlide(i);
       const enterP = (async () => {
-        if (!(await wait(180, token))) return false;
+        if (!(await wait(160, token))) return false;
         return showSlide(next);
       })();
       const [okExit, okEnter] = await Promise.all([exitP, enterP]);
@@ -447,7 +400,6 @@ export function bindFlowShowcase(opts = {}) {
     stage.classList.remove("is-running");
     stage.classList.add("is-done");
     if (toggleBtn) toggleBtn.textContent = "Play";
-    field?.setMode?.(0);
   };
 
   const onToggle = () => {
@@ -475,14 +427,16 @@ export function bindFlowShowcase(opts = {}) {
     if (!Number.isFinite(i) || i < 0 || i >= slides.length) return;
     paused = true;
     stage.classList.add("is-paused");
+    stage.classList.remove("is-breathing", "is-revealing");
     if (toggleBtn) toggleBtn.textContent = "Play";
     slides.forEach((s, si) => {
       s.style.opacity = si === i ? "1" : "0";
-      s.style.transform = "translate3d(0, 0, 0) scale(1)";
+      s.style.transform = "translate3d(0, 0, 0)";
       s.style.zIndex = si === i ? "2" : "0";
     });
     if (frame) {
       frame.style.opacity = "1";
+      frame.style.filter = "none";
       frame.style.transform = "none";
       frame.setAttribute("aria-hidden", "false");
     }
@@ -490,10 +444,7 @@ export function bindFlowShowcase(opts = {}) {
       meta.style.opacity = "1";
       meta.style.transform = "none";
     }
-    if (river) {
-      river.style.opacity = "0";
-      river.classList.remove("is-alive", "is-sweeping");
-    }
+    field?.setMode?.(0.42);
     index = i;
     setMeta(root, list, i);
   };
@@ -506,13 +457,13 @@ export function bindFlowShowcase(opts = {}) {
     toggleBtn?.removeEventListener("click", onToggle);
     replayBtn?.removeEventListener("click", onReplay);
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
-    field?.setMode?.(0);
+    field?.setMode?.(0.15);
   };
 
   window.setTimeout(() => {
     if (token !== flowToken) return;
     runSequence(0);
-  }, reduced ? 60 : 280);
+  }, reduced ? 40 : 120);
 
   return unbindFlow;
 }

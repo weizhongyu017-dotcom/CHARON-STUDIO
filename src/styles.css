@@ -3218,7 +3218,7 @@ body[data-page="award-show"] {
   }
 }
 
-/* —— Flow showcase (LTR river → frame enlarge → in-frame captions) —— */
+/* —— Flow showcase (field ripples → soft fade → in-frame captions) —— */
 .show-page.is-flow-showcase {
   gap: clamp(18px, 3vh, 28px);
   padding-top: clamp(96px, 11vh, 128px);
@@ -3228,6 +3228,7 @@ body[data-page="award-show"] {
 .show-page.is-flow-showcase .flow-title {
   gap: 8px;
   min-height: 0;
+  transition: opacity 900ms cubic-bezier(0.16, 0.84, 0.22, 1);
 }
 
 .show-page.is-flow-showcase .show-en-top {
@@ -3253,128 +3254,16 @@ body[data-page="award-show"] {
   align-content: center;
 }
 
-.flow-river {
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  width: min(92vw, 880px);
-  height: clamp(56px, 9vh, 88px);
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  pointer-events: none;
-  will-change: transform, opacity;
-  filter: blur(0.2px);
+.flow-stage.is-breathing .flow-dots,
+.flow-stage.is-breathing .flow-controls {
+  opacity: 0.28;
+  transition: opacity 700ms ease;
 }
 
-.flow-river-band {
-  position: absolute;
-  inset: 18% -8%;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 236, 214, 0.08) 8%,
-    rgba(220, 170, 120, 0.42) 28%,
-    rgba(255, 244, 228, 0.72) 48%,
-    rgba(190, 130, 85, 0.38) 72%,
-    rgba(255, 236, 214, 0.1) 90%,
-    transparent 100%
-  );
-  box-shadow:
-    0 0 28px rgba(255, 210, 160, 0.18),
-    inset 0 1px 0 rgba(255, 245, 230, 0.35);
-  opacity: 0.9;
-}
-
-.flow-river-band.is-soft {
-  inset: 0 -12%;
-  opacity: 0.45;
-  filter: blur(10px);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 220, 180, 0.28) 30%,
-    rgba(255, 240, 220, 0.5) 50%,
-    rgba(200, 140, 90, 0.22) 75%,
-    transparent
-  );
-}
-
-.flow-river-band.is-thin {
-  inset: 38% -4%;
-  height: 18%;
-  opacity: 0.7;
-  filter: blur(1px);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 248, 236, 0.85) 40%,
-    rgba(255, 230, 190, 0.35) 70%,
-    transparent
-  );
-}
-
-.flow-river-glint {
-  position: absolute;
-  top: 20%;
-  bottom: 20%;
-  width: 28%;
-  left: -20%;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 250, 240, 0.55),
-    transparent
-  );
-  filter: blur(6px);
-  mix-blend-mode: screen;
-  opacity: 0;
-}
-
-.flow-river.is-alive .flow-river-band {
-  animation: flowRiverDrift 5.5s linear infinite;
-}
-
-.flow-river.is-alive .flow-river-band.is-soft {
-  animation-duration: 7.2s;
-  animation-direction: reverse;
-}
-
-.flow-river.is-alive .flow-river-band.is-thin {
-  animation-duration: 4.2s;
-}
-
-.flow-river.is-alive .flow-river-glint {
-  animation: flowRiverGlint 3.8s ease-in-out infinite;
-}
-
-@keyframes flowRiverDrift {
-  from {
-    background-position: 0% 50%;
-    transform: translate3d(-6%, 0, 0);
-  }
-  to {
-    background-position: 220% 50%;
-    transform: translate3d(6%, 0, 0);
-  }
-}
-
-@keyframes flowRiverGlint {
-  0% {
-    left: -25%;
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  55% {
-    opacity: 0.55;
-  }
-  100% {
-    left: 105%;
-    opacity: 0;
-  }
+.flow-stage:not(.is-breathing) .flow-dots,
+.flow-stage:not(.is-breathing) .flow-controls {
+  opacity: 1;
+  transition: opacity 900ms cubic-bezier(0.16, 0.84, 0.22, 1);
 }
 
 .flow-frame {
@@ -3382,7 +3271,7 @@ body[data-page="award-show"] {
   width: min(100%, 860px);
   aspect-ratio: 16 / 10;
   z-index: 2;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
   isolation: isolate;
   overflow: hidden;
   border-radius: 4px;
@@ -3608,9 +3497,7 @@ body[data-page="award-show"] {
 }
 
 .flow-stage.is-paused .flow-frame-caustic,
-.flow-stage.is-paused .flow-slide-sheen,
-.flow-stage.is-paused .flow-river.is-alive .flow-river-band,
-.flow-stage.is-paused .flow-river.is-alive .flow-river-glint {
+.flow-stage.is-paused .flow-slide-sheen {
   animation-play-state: paused;
 }
 
@@ -3618,11 +3505,6 @@ body[data-page="award-show"] {
   .flow-frame {
     width: min(100%, 560px);
     aspect-ratio: 4 / 5;
-  }
-
-  .flow-river {
-    width: min(94vw, 560px);
-    height: 64px;
   }
 
   .flow-meta {
@@ -3636,8 +3518,6 @@ body[data-page="award-show"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow-river.is-alive .flow-river-band,
-  .flow-river.is-alive .flow-river-glint,
   .flow-frame-caustic,
   .flow-slide-sheen {
     animation: none !important;
