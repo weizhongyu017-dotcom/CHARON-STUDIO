@@ -35,10 +35,10 @@ import {
   AWARD_EDITION,
   SINGLE_AWARDS,
   SPECIAL_AWARDS,
-} from "./data/awards.js?v=210";
+} from "./data/awards.js?v=211";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=210";
-import { getAwardPreview } from "./data/award-previews.js?v=210";
+import { getAwardNominees } from "./data/award-nominees.js?v=211";
+import { getAwardPreview } from "./data/award-previews.js?v=211";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
@@ -1162,45 +1162,49 @@ function stopShowClip() {
     clearTimeout(showClipTimer);
     showClipTimer = null;
   }
-  if (!showClipCell) return;
-  const cell = showClipCell;
+  const cells = [...document.querySelectorAll(".show-cell.is-clip-playing")];
   showClipCell = null;
-  cell.classList.remove("is-clip-playing");
-  const slot = cell.querySelector(".show-clip-slot");
-  if (slot) slot.innerHTML = "";
+  cells.forEach((cell) => {
+    cell.classList.remove("is-clip-playing");
+    const slot = cell.querySelector(".show-clip-slot");
+    if (slot) slot.innerHTML = "";
+  });
 }
 
-function playShowClip(cell) {
+function mountShowClip(cell, { loop = true, muted = true } = {}) {
   if (!cell?.classList.contains("is-clip")) return;
   const bvid = cell.dataset.clipBvid;
   if (!bvid) return;
-  if (showClipCell === cell) return;
-
-  stopShowClip();
-  stopShowPreview();
-
   const start = Number(cell.dataset.clipStart) || 0;
   const seconds = Math.max(8, Number(cell.dataset.clipSeconds) || 12);
   const slot = cell.querySelector(".show-clip-slot");
   if (!slot) return;
 
-  const iframe = document.createElement("iframe");
-  iframe.className = "show-clip-frame";
-  iframe.src = bilibiliClipEmbedUrl({ bvid, start, seconds });
-  iframe.allow =
-    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  iframe.allowFullscreen = true;
-  iframe.scrolling = "no";
-  iframe.frameBorder = "0";
-  iframe.setAttribute("framespacing", "0");
-  iframe.title = "Performance clip";
-  slot.innerHTML = "";
-  slot.appendChild(iframe);
-  cell.classList.add("is-clip-playing");
-  showClipCell = cell;
-  showClipTimer = setTimeout(() => {
-    if (showClipCell === cell) stopShowClip();
-  }, seconds * 1000);
+  const load = () => {
+    const iframe = document.createElement("iframe");
+    iframe.className = "show-clip-frame";
+    iframe.src = bilibiliClipEmbedUrl({ bvid, start, seconds }, { muted });
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.scrolling = "no";
+    iframe.frameBorder = "0";
+    iframe.setAttribute("framespacing", "0");
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    iframe.title = "Performance clip";
+    slot.innerHTML = "";
+    slot.appendChild(iframe);
+    cell.classList.add("is-clip-playing");
+    showClipCell = cell;
+    if (!loop) return;
+    if (showClipTimer) clearTimeout(showClipTimer);
+    showClipTimer = setTimeout(() => {
+      if (!cell.isConnected) return;
+      load();
+    }, seconds * 1000);
+  };
+
+  load();
 }
 
 function bindShowClip() {
@@ -1211,40 +1215,22 @@ function bindShowClip() {
   const cells = [...document.querySelectorAll(".show-page .show-cell.is-clip")];
   if (!cells.length) return;
 
-  let enterTimer = null;
-  const clearEnter = () => {
-    if (enterTimer) {
-      clearTimeout(enterTimer);
-      enterTimer = null;
-    }
-  };
+  // Autoplay muted highlight loop so the video change is immediately visible.
+  cells.forEach((cell) => mountShowClip(cell, { loop: true, muted: true }));
 
   const onEnter = (e) => {
     const cell = e.currentTarget;
-    clearEnter();
-    enterTimer = setTimeout(() => {
-      enterTimer = null;
-      if (!cell.matches(":hover")) return;
-      playShowClip(cell);
-    }, 80);
-  };
-
-  const onLeave = (e) => {
-    const cell = e.currentTarget;
-    clearEnter();
-    if (showClipCell === cell) stopShowClip();
+    // Remount unmuted on hover when browser allows sound after gesture.
+    mountShowClip(cell, { loop: true, muted: false });
   };
 
   cells.forEach((cell) => {
     cell.addEventListener("pointerenter", onEnter);
-    cell.addEventListener("pointerleave", onLeave);
   });
 
   unbindShowClip = () => {
-    clearEnter();
     cells.forEach((cell) => {
       cell.removeEventListener("pointerenter", onEnter);
-      cell.removeEventListener("pointerleave", onLeave);
     });
     stopShowClip();
   };
@@ -1388,10 +1374,11 @@ function fitShowGridToViewport() {
   if (refined !== cover) page.style.setProperty("--show-cover", `${refined}px`);
 }
 
-function bilibiliClipEmbedUrl(clip) {
+function bilibiliClipEmbedUrl(clip, opts = {}) {
   const bvid = encodeURIComponent(clip.bvid || "");
   const start = Math.max(0, Number(clip.start) || 0);
-  return `https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=1&muted=0&danmaku=0&t=${start}&high_quality=1&poster=0`;
+  const muted = opts.muted === false ? 0 : 1;
+  return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&autoplay=1&muted=${muted}&danmaku=0&t=${start}&high_quality=1&poster=0`;
 }
 
 function awardShowcaseView(id) {

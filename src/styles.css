@@ -3140,6 +3140,16 @@ body[data-page="award-show"] {
   width: min(100%, 1480px);
 }
 
+.show-page.is-performance .show-cell.is-clip {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .show-page.is-performance .show-cell.is-clip {
+    grid-column: span 1;
+  }
+}
+
 .show-cell-frame img,
 .show-cell-poster {
   width: 100%;
@@ -3153,21 +3163,20 @@ body[data-page="award-show"] {
   cursor: default;
 }
 
+.show-cell.is-clip .show-cell-frame {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 214, 170, 0.55);
+}
+
 .show-clip-slot {
   position: absolute;
   inset: 0;
   z-index: 2;
-  opacity: 0;
-  pointer-events: none;
+  opacity: 1;
+  pointer-events: auto;
   background: #000;
 }
 
-.show-cell.is-clip-playing .show-clip-slot {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.show-cell.is-clip-playing .show-cell-poster {
+.show-cell.is-clip .show-cell-poster {
   opacity: 0;
 }
 
