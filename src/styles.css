@@ -3305,6 +3305,21 @@ body[data-page="award-show"] {
   background: #050505;
   opacity: 1;
   pointer-events: none;
+  /* Soft-dissolve residual letterbox / player chrome into the field. */
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 92% at 50% 48%,
+    #000 58%,
+    rgba(0, 0, 0, 0.88) 72%,
+    rgba(0, 0, 0, 0.35) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 92% at 50% 48%,
+    #000 58%,
+    rgba(0, 0, 0, 0.88) 72%,
+    rgba(0, 0, 0, 0.35) 88%,
+    transparent 100%
+  );
 }
 
 .flow-slide.has-clip .flow-slide-clip {
@@ -3316,14 +3331,47 @@ body[data-page="award-show"] {
 
 .flow-clip-frame {
   position: absolute;
-  /* Identical cover crop for every clip: fill viewport, no letterbox bars. */
-  top: 50%;
-  left: 50%;
-  width: max(110vw, calc(110vh * 16 / 9));
-  height: max(110vh, calc(110vw * 9 / 16));
+  /*
+    Shared cover crop for every clip.
+    Overscan + slight up/left bias crops Bilibili corner watermark/chrome
+    out of frame without landing half-cut on the logo.
+  */
+  top: 47.5%;
+  left: 48%;
+  width: max(122vw, calc(122vh * 16 / 9));
+  height: max(122vh, calc(122vw * 9 / 16));
   border: 0;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+.flow-slide-edge-soft {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.28) 5%,
+      transparent 14%,
+      transparent 86%,
+      rgba(0, 0, 0, 0.28) 95%,
+      rgba(0, 0, 0, 0.78) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.22) 7%,
+      transparent 16%,
+      transparent 82%,
+      rgba(0, 0, 0, 0.24) 92%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+  box-shadow:
+    inset 0 0 72px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 140px 56px rgba(0, 0, 0, 0.28);
 }
 
 .flow-slide.has-clip .flow-slide-sheen {
@@ -3333,10 +3381,10 @@ body[data-page="award-show"] {
 .flow-slide.has-clip .flow-slide-veil {
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.08) 0%,
-    transparent 22%,
-    transparent 68%,
-    rgba(0, 0, 0, 0.22) 100%
+    rgba(0, 0, 0, 0.1) 0%,
+    transparent 24%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.18) 100%
   );
 }
 
@@ -3470,22 +3518,22 @@ body[data-page="award-show"] {
 
 .flow-scrim-top {
   top: 0;
-  height: clamp(140px, 22vh, 220px);
+  height: clamp(120px, 18vh, 190px);
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.18) 55%,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.14) 58%,
     transparent 100%
   );
 }
 
 .flow-scrim-bottom {
   bottom: 0;
-  height: clamp(160px, 28vh, 280px);
+  height: clamp(140px, 24vh, 240px);
   background: linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.62) 0%,
-    rgba(0, 0, 0, 0.22) 55%,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.16) 58%,
     transparent 100%
   );
 }

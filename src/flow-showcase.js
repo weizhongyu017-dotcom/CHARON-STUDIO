@@ -127,6 +127,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
               ? `<div class="flow-slide-clip" aria-hidden="true"></div>`
               : `<img class="flow-slide-poster" src="${esc(item.cover)}" alt="${esc(`${item.artist} — ${item.work}`)}" loading="${i < 2 ? "eager" : "lazy"}" draggable="false" />`
           }
+          <div class="flow-slide-edge-soft" aria-hidden="true"></div>
           <div class="flow-slide-sheen" aria-hidden="true"></div>
           <div class="flow-slide-veil" aria-hidden="true"></div>
         </div>
