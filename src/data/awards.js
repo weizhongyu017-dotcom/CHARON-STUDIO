@@ -131,8 +131,18 @@ export const SINGLE_AWARDS = [
     id: "best-vocal-single",
     status: "NOMINATED",
   },
-  { zh: "最佳个人表演", en: "Best Single Performance" },
-  { zh: "最佳现场表演", en: "Best Live Performance" },
+  {
+    zh: "最佳个人表演",
+    en: "Best Single Performance",
+    id: "best-single-performance",
+    status: "NOMINATED",
+  },
+  {
+    zh: "最佳现场表演",
+    en: "Best Live Performance",
+    id: "best-live-performance",
+    status: "NOMINATED",
+  },
   {
     zh: "最佳音乐封面",
     en: "Best Music Cover",
