@@ -7,10 +7,12 @@ export const FLOW_SHOWCASE_IDS = new Set(["record-of-the-year"]);
 
 const EASE_FLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
+const EASE_CROSS = "cubic-bezier(0.4, 0, 0.2, 1)";
 const DWELL_MS = 3400;
 const CLIP_DWELL_MS = 9000;
-const CROSS_MS = 1200;
-const FADE_OUT_MS = 2000;
+const CROSS_MS = 1100;
+const FADE_OUT_MS = 1400;
+const GAP_MS = 90;
 const BREATHE_MS = 2200;
 const OPEN_MS = 1600;
 const CLOSE_MS = 1200;
@@ -314,13 +316,29 @@ export function bindFlowShowcase(opts = {}) {
   const fadeSlideOut = async (slide, ms = FADE_OUT_MS) => {
     if (!slide) return false;
     const audio = overlayAudio;
+    const fromOp = Number(slide.style.opacity || 1) || 1;
     const jobs = [
       animateEl(
         slide,
-        [{ opacity: Number(slide.style.opacity || 1) || 1 }, { opacity: 0 }],
-        { duration: ms, easing: EASE_SOFT, fill: "forwards" }
+        [
+          { opacity: fromOp, transform: "translate3d(0, 0, 0)" },
+          { opacity: 0, transform: "translate3d(3.5%, 0, 0)" },
+        ],
+        { duration: ms, easing: EASE_CROSS, fill: "forwards" }
       ),
     ];
+    if (meta) {
+      jobs.push(
+        animateEl(
+          meta,
+          [
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            { opacity: 0, transform: "translate3d(0, 6px, 0)" },
+          ],
+          { duration: Math.min(ms, 900), easing: EASE_SOFT, fill: "forwards" }
+        )
+      );
+    }
     if (audio) {
       jobs.push(
         new Promise((resolve) => {
@@ -332,7 +350,9 @@ export function bindFlowShowcase(opts = {}) {
               return;
             }
             const t = Math.min(1, (now - start) / ms);
-            audio.volume = Math.max(0, from * (1 - t));
+            // Ease audio out a touch earlier so the cut feels finished.
+            const eased = Math.min(1, t * 1.15);
+            audio.volume = Math.max(0, from * (1 - eased));
             if (t < 1) {
               requestAnimationFrame(tick);
             } else {
@@ -466,8 +486,8 @@ export function bindFlowShowcase(opts = {}) {
         animateEl(
           slide,
           [
-            { opacity: 0, transform: "translate3d(-14%, 0, 0)" },
-            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            { opacity: 0, transform: "translate3d(-5%, 0, 0) scale(1.012)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           ],
           { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
         )
@@ -477,10 +497,10 @@ export function bindFlowShowcase(opts = {}) {
           animateEl(
             meta,
             [
-              { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+              { opacity: 0, transform: "translate3d(0, 8px, 0)" },
               { opacity: 1, transform: "translate3d(0, 0, 0)" },
             ],
-            { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
+            { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards", delay: 90 }
           )
         );
       }
@@ -529,16 +549,16 @@ export function bindFlowShowcase(opts = {}) {
     for (let i = index; i < slides.length; i++) {
       if (!(await waitWhilePaused())) return;
       const dwell = dwellForItem(list[i]);
-      const fadeMs = Math.min(FADE_OUT_MS, Math.max(900, dwell - 1200));
-      const hold = Math.max(600, dwell - fadeMs);
+      const fadeMs = Math.min(FADE_OUT_MS, Math.max(1000, dwell - 1600));
+      const hold = Math.max(800, dwell - fadeMs);
       if (!(await wait(hold, token))) return;
       if (!(await waitWhilePaused())) return;
-      // Finish this clip's fade completely before the next video mounts.
+      // Soft dissolve out fully, then dissolve the next one in.
       if (!(await exitSlide(i, { fadeMs }))) return;
       if (i >= slides.length - 1) break;
 
       const next = i + 1;
-      if (!(await wait(180, token))) return;
+      if (!(await wait(GAP_MS, token))) return;
       if (!(await showSlide(next))) return;
       index = next;
     }
