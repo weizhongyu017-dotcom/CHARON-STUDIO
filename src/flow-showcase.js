@@ -10,6 +10,7 @@ const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
 const DWELL_MS = 3400;
 const CLIP_DWELL_MS = 9000;
 const CROSS_MS = 1200;
+const FADE_OUT_MS = 2000;
 const BREATHE_MS = 2200;
 const OPEN_MS = 1600;
 const CLOSE_MS = 1200;
@@ -64,9 +65,10 @@ function esc(value) {
 function youtubeEmbedUrl(clip, { muted = false } = {}) {
   const id = encodeURIComponent(clip.id || "");
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
+  const forceMute = Boolean(clip.muteVideo) || muted;
   const params = new URLSearchParams({
     autoplay: "1",
-    mute: muted ? "1" : "0",
+    mute: forceMute ? "1" : "0",
     controls: "0",
     modestbranding: "1",
     playsinline: "1",
@@ -84,7 +86,8 @@ function bilibiliEmbedUrl(clip, { muted = false } = {}) {
   const start = Math.max(0, Math.floor(Number(clip.start) || 0));
   const page = Math.max(1, Math.floor(Number(clip.page) || 1));
   const cid = Number(clip.cid) > 0 ? `&cid=${Number(clip.cid)}` : "";
-  const mute = muted ? 1 : 0;
+  const forceMute = Boolean(clip.muteVideo) || muted;
+  const mute = forceMute ? 1 : 0;
   return `https://player.bilibili.com/player.html?isOutside=true&bvid=${bvid}${cid}&p=${page}&autoplay=1&muted=${mute}&danmaku=0&t=${start}&high_quality=1&as_wide=1&poster=0`;
 }
 
@@ -231,12 +234,26 @@ export function bindFlowShowcase(opts = {}) {
   let paused = false;
   let index = 0;
   let audioUnlocked = false;
+  let overlayAudio = null;
   const token = ++flowToken;
 
   const field = opts.field;
   field?.setMode?.(1);
   stage.classList.add("is-breathing");
   stage.classList.add("needs-audio");
+
+  const stopOverlayAudio = () => {
+    const audio = overlayAudio;
+    overlayAudio = null;
+    if (!audio) return;
+    try {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    } catch {
+      /* ignore */
+    }
+  };
 
   const clearSlideClip = (slide) => {
     if (!slide) return;
@@ -246,16 +263,41 @@ export function bindFlowShowcase(opts = {}) {
   };
 
   const clearAllClips = () => {
+    stopOverlayAudio();
     slides.forEach(clearSlideClip);
+  };
+
+  const playOverlayAudio = (item) => {
+    stopOverlayAudio();
+    const url = item?.clip?.audioUrl;
+    if (!url || !audioUnlocked) return;
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.src = url;
+    audio.volume = 1;
+    overlayAudio = audio;
+    const start = Math.max(0, Number(item.clip.audioStart) || 0);
+    const onReady = () => {
+      if (overlayAudio !== audio) return;
+      try {
+        if (start > 0) audio.currentTime = start;
+        void audio.play();
+      } catch {
+        /* ignore */
+      }
+    };
+    audio.addEventListener("canplay", onReady, { once: true });
+    audio.load();
   };
 
   const mountSlideClip = (slide, item) => {
     if (!slide || !item?.clip) return;
     const slot = slide.querySelector(".flow-slide-clip");
-    // Browsers block unmuted autoplay until a gesture — start muted, then unlock.
-    const url = clipEmbedUrl(item.clip, { muted: !audioUnlocked });
+    const muteVideo = Boolean(item.clip.muteVideo) || Boolean(item.clip.audioUrl) || !audioUnlocked;
+    const url = clipEmbedUrl(item.clip, { muted: muteVideo });
     if (!slot || !url) return;
     clearSlideClip(slide);
+    stopOverlayAudio();
     const iframe = document.createElement("iframe");
     iframe.className = "flow-clip-frame";
     iframe.src = url;
@@ -266,6 +308,43 @@ export function bindFlowShowcase(opts = {}) {
     iframe.title = `${item.artist} clip`;
     slot.appendChild(iframe);
     slide.classList.add("is-clip-playing");
+    playOverlayAudio(item);
+  };
+
+  const fadeSlideOut = async (slide, ms = FADE_OUT_MS) => {
+    if (!slide) return false;
+    const audio = overlayAudio;
+    const jobs = [
+      animateEl(
+        slide,
+        [{ opacity: Number(slide.style.opacity || 1) || 1 }, { opacity: 0 }],
+        { duration: ms, easing: EASE_SOFT, fill: "forwards" }
+      ),
+    ];
+    if (audio) {
+      jobs.push(
+        new Promise((resolve) => {
+          const from = audio.volume;
+          const start = performance.now();
+          const tick = (now) => {
+            if (overlayAudio !== audio) {
+              resolve(true);
+              return;
+            }
+            const t = Math.min(1, (now - start) / ms);
+            audio.volume = Math.max(0, from * (1 - t));
+            if (t < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              resolve(true);
+            }
+          };
+          requestAnimationFrame(tick);
+        })
+      );
+    }
+    await Promise.all(jobs);
+    return token === flowToken;
   };
 
   slides.forEach((slide) => {
@@ -417,7 +496,7 @@ export function bindFlowShowcase(opts = {}) {
     return token === flowToken;
   };
 
-  const exitSlide = async (i) => {
+  const exitSlide = async (i, { fadeMs = FADE_OUT_MS } = {}) => {
     const slide = slides[i];
     if (!slide) return false;
     if (reduced) {
@@ -426,14 +505,7 @@ export function bindFlowShowcase(opts = {}) {
       return true;
     }
     slide.style.zIndex = "1";
-    await animateEl(
-      slide,
-      [
-        { opacity: 1, transform: "translate3d(0, 0, 0)" },
-        { opacity: 0, transform: "translate3d(14%, 0, 0)" },
-      ],
-      { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards" }
-    );
+    await fadeSlideOut(slide, fadeMs);
     clearSlideClip(slide);
     return token === flowToken;
   };
@@ -456,14 +528,20 @@ export function bindFlowShowcase(opts = {}) {
 
     for (let i = index; i < slides.length; i++) {
       if (!(await waitWhilePaused())) return;
-      if (!(await wait(dwellForItem(list[i]), token))) return;
+      const dwell = dwellForItem(list[i]);
+      const fadeMs = Math.min(FADE_OUT_MS, Math.max(900, dwell - 1200));
+      const hold = Math.max(600, dwell - fadeMs);
+      if (!(await wait(hold, token))) return;
       if (!(await waitWhilePaused())) return;
-      if (i >= slides.length - 1) break;
+      if (i >= slides.length - 1) {
+        if (!(await exitSlide(i, { fadeMs }))) return;
+        break;
+      }
 
       const next = i + 1;
-      const exitP = exitSlide(i);
+      const exitP = exitSlide(i, { fadeMs });
       const enterP = (async () => {
-        if (!(await wait(160, token))) return false;
+        if (!(await wait(Math.min(480, fadeMs * 0.35), token))) return false;
         return showSlide(next);
       })();
       const [okExit, okEnter] = await Promise.all([exitP, enterP]);
@@ -471,7 +549,7 @@ export function bindFlowShowcase(opts = {}) {
       index = next;
     }
 
-    if (!(await wait(900, token))) return;
+    if (!(await wait(400, token))) return;
     clearAllClips();
     slides.forEach((s) => {
       s.style.opacity = "0";

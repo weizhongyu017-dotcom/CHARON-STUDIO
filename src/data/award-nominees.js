@@ -20,11 +20,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/record-of-the-year/ding-shiguang-ai-wo-de-ren.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV16reYzAEaW",
-          cid: 31879399186,
-          start: 42,
+          bvid: "BV1gu411e7KN",
+          cid: 1166176076,
+          start: 98,
           seconds: 10,
-          note: "近年代表 MV · 不散的筵席",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/1b/53/611b53a1-39d7-f5d8-8dfb-aecfd8161b48/mzaf_11116726347302424274.plus.aac.p.m4a",
+          note: "蓝巡回演唱会广州站画面 · 音频《爱我的人》",
         },
       },
       {
