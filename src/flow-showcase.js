@@ -191,6 +191,11 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
             <p class="flow-status">Nominated</p>
           </div>
         </div>
+
+        <div class="flow-winner-reveal" data-flow-winner-reveal aria-live="polite" aria-hidden="true">
+          <p class="flow-winner-kicker">Record Of The Year goes to,</p>
+          <p class="flow-winner-name" data-flow-winner-name></p>
+        </div>
       </section>
     </main>
   `;
@@ -565,14 +570,40 @@ export function bindFlowShowcase(opts = {}) {
       index = next;
     }
 
-    if (!(await wait(400, token))) return;
+    if (!(await wait(280, token))) return;
     clearAllClips();
     slides.forEach((s) => {
       s.style.opacity = "0";
     });
-    if (!(await closeFrame())) return;
-    stage.classList.remove("is-running");
-    stage.classList.add("is-done");
+    if (meta) {
+      await animateEl(
+        meta,
+        [
+          { opacity: Number(meta.style.opacity || 1) || 1 },
+          { opacity: 0 },
+        ],
+        { duration: 700, easing: EASE_SOFT, fill: "forwards" }
+      );
+    }
+    if (frame) {
+      frame.style.opacity = "0";
+      frame.setAttribute("aria-hidden", "true");
+    }
+    field?.setMode?.(0.55);
+    stage.classList.remove("is-running", "is-paused", "needs-audio");
+    stage.classList.add("is-done", "is-winner-hold");
+    const reveal = root.querySelector("[data-flow-winner-reveal]");
+    if (reveal) {
+      reveal.setAttribute("aria-hidden", "false");
+      await animateEl(
+        reveal,
+        [
+          { opacity: 0, transform: "translate3d(-50%, -8px, 0)" },
+          { opacity: 1, transform: "translate3d(-50%, 0, 0)" },
+        ],
+        { duration: 1400, easing: EASE_SOFT, fill: "forwards" }
+      );
+    }
   };
 
   const onGoto = (e) => {

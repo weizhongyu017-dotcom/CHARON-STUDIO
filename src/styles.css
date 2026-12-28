@@ -3316,13 +3316,11 @@ body[data-page="award-show"] {
 
 .flow-clip-frame {
   position: absolute;
-  /* Force a large layout box so Bilibili serves HD, then crop chrome — no CSS upscale. */
+  /* Identical cover crop for every clip: fill viewport, no letterbox bars. */
   top: 50%;
   left: 50%;
-  width: max(112vw, 1920px);
-  height: max(112vh, 1080px);
-  min-width: 1920px;
-  min-height: 1080px;
+  width: max(110vw, calc(110vh * 16 / 9));
+  height: max(110vh, calc(110vw * 9 / 16));
   border: 0;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -3372,6 +3370,48 @@ body[data-page="award-show"] {
 
 .flow-stage:not(.needs-audio) .flow-audio-unlock {
   display: none;
+}
+
+.flow-winner-reveal {
+  position: absolute;
+  left: 50%;
+  top: clamp(18vh, 22vh, 26vh);
+  z-index: 8;
+  width: min(90vw, 920px);
+  margin: 0;
+  transform: translate3d(-50%, 0, 0);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  color: #fff7ea;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+.flow-winner-kicker {
+  margin: 0;
+  font-family: "Dutch801 Rm BT", "Dutch801 XBd BT", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4.2vw, 56px);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+}
+
+.flow-winner-name {
+  margin: 0.55em 0 0;
+  font-family: "Dutch801 Rm BT", "Dutch801 XBd BT", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2.8vw, 38px);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  opacity: 0.92;
+  min-height: 1.2em;
+}
+
+.flow-stage.is-winner-hold .flow-meta,
+.flow-stage.is-winner-hold .flow-audio-unlock,
+.flow-stage.is-winner-hold .flow-frame {
+  opacity: 0 !important;
+  pointer-events: none;
 }
 
 .flow-slide-veil {
