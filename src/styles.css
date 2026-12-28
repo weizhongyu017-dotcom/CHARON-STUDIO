@@ -3240,14 +3240,11 @@ body[data-page="award-show"] {
   display: block;
 }
 
-.flow-stage.is-breathing .flow-chrome,
 .flow-stage.is-breathing .flow-meta {
   opacity: 0.22;
 }
 
-.flow-stage.is-breathing .flow-chrome,
 .flow-stage.is-breathing .flow-meta,
-.flow-stage:not(.is-breathing) .flow-chrome,
 .flow-stage:not(.is-breathing) .flow-meta {
   transition: opacity 900ms cubic-bezier(0.16, 0.84, 0.22, 1);
 }
@@ -3414,10 +3411,10 @@ body[data-page="award-show"] {
   right: clamp(22px, 3.4vw, 56px);
   bottom: clamp(28px, 5.2vh, 58px);
   z-index: 5;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(24px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
   pointer-events: none;
   will-change: transform, opacity;
   font-family: var(--flow-en);
@@ -3429,7 +3426,7 @@ body[data-page="award-show"] {
 .flow-meta-right {
   display: grid;
   gap: 0.12em;
-  max-width: min(46vw, 720px);
+  min-width: 0;
 }
 
 .flow-meta-left {
@@ -3463,21 +3460,14 @@ body[data-page="award-show"] {
   opacity: 0.92;
 }
 
-.flow-chrome {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(96px, 14.5vh, 132px);
-  transform: translateX(-50%);
-  z-index: 5;
-  display: grid;
-  justify-items: center;
-}
-
 .flow-dots {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
   justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+  padding: 0 4px;
 }
 
 .flow-dot {
@@ -3518,15 +3508,14 @@ body[data-page="award-show"]:has(.is-flow-showcase) .bmc-show-nav {
   .flow-meta {
     left: 16px;
     right: 16px;
-    bottom: clamp(78px, 12vh, 110px);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
+    bottom: clamp(22px, 4vh, 36px);
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  .flow-meta-left,
-  .flow-meta-right {
-    max-width: none;
+  .flow-dots {
+    order: 3;
+    justify-self: center;
   }
 
   .flow-meta-right {
@@ -3542,13 +3531,6 @@ body[data-page="award-show"]:has(.is-flow-showcase) .bmc-show-nav {
   .flow-artist,
   .flow-status {
     font-size: clamp(14px, 4vw, 19px);
-  }
-
-  .flow-chrome {
-    left: 50%;
-    right: auto;
-    bottom: 20px;
-    transform: translateX(-50%);
   }
 }
 

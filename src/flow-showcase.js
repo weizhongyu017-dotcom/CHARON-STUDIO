@@ -168,15 +168,12 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
             <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
             <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
           </div>
+          <div class="flow-dots" role="tablist" aria-label="Nominees">
+            ${dots}
+          </div>
           <div class="flow-meta-right">
             <p class="flow-award-en">${esc(pack.en)}</p>
             <p class="flow-status">Nominated</p>
-          </div>
-        </div>
-
-        <div class="flow-chrome">
-          <div class="flow-dots" role="tablist" aria-label="Nominees">
-            ${dots}
           </div>
         </div>
       </section>
