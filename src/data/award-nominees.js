@@ -497,6 +497,13 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Dua Lipa",
         cover: "./src/media/best-single-performance/dua-lipa-training-season.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Dapg66EXQ",
+          start: 118,
+          seconds: 12,
+          note: "chorus peak · Training Season live",
+        },
       },
       {
         artist: "Miley Cyrus",

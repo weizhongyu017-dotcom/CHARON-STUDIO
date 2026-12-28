@@ -35,10 +35,10 @@ import {
   AWARD_EDITION,
   SINGLE_AWARDS,
   SPECIAL_AWARDS,
-} from "./data/awards.js?v=209";
+} from "./data/awards.js?v=210";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=209";
-import { getAwardPreview } from "./data/award-previews.js?v=209";
+import { getAwardNominees } from "./data/award-nominees.js?v=210";
+import { getAwardPreview } from "./data/award-previews.js?v=210";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 
 const app = document.querySelector("#app");
@@ -1153,6 +1153,103 @@ function bindShowPreview() {
   };
 }
 
+let showClipCell = null;
+let showClipTimer = null;
+let unbindShowClip = null;
+
+function stopShowClip() {
+  if (showClipTimer) {
+    clearTimeout(showClipTimer);
+    showClipTimer = null;
+  }
+  if (!showClipCell) return;
+  const cell = showClipCell;
+  showClipCell = null;
+  cell.classList.remove("is-clip-playing");
+  const slot = cell.querySelector(".show-clip-slot");
+  if (slot) slot.innerHTML = "";
+}
+
+function playShowClip(cell) {
+  if (!cell?.classList.contains("is-clip")) return;
+  const bvid = cell.dataset.clipBvid;
+  if (!bvid) return;
+  if (showClipCell === cell) return;
+
+  stopShowClip();
+  stopShowPreview();
+
+  const start = Number(cell.dataset.clipStart) || 0;
+  const seconds = Math.max(8, Number(cell.dataset.clipSeconds) || 12);
+  const slot = cell.querySelector(".show-clip-slot");
+  if (!slot) return;
+
+  const iframe = document.createElement("iframe");
+  iframe.className = "show-clip-frame";
+  iframe.src = bilibiliClipEmbedUrl({ bvid, start, seconds });
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.scrolling = "no";
+  iframe.frameBorder = "0";
+  iframe.setAttribute("framespacing", "0");
+  iframe.title = "Performance clip";
+  slot.innerHTML = "";
+  slot.appendChild(iframe);
+  cell.classList.add("is-clip-playing");
+  showClipCell = cell;
+  showClipTimer = setTimeout(() => {
+    if (showClipCell === cell) stopShowClip();
+  }, seconds * 1000);
+}
+
+function bindShowClip() {
+  if (typeof unbindShowClip === "function") {
+    unbindShowClip();
+    unbindShowClip = null;
+  }
+  const cells = [...document.querySelectorAll(".show-page .show-cell.is-clip")];
+  if (!cells.length) return;
+
+  let enterTimer = null;
+  const clearEnter = () => {
+    if (enterTimer) {
+      clearTimeout(enterTimer);
+      enterTimer = null;
+    }
+  };
+
+  const onEnter = (e) => {
+    const cell = e.currentTarget;
+    clearEnter();
+    enterTimer = setTimeout(() => {
+      enterTimer = null;
+      if (!cell.matches(":hover")) return;
+      playShowClip(cell);
+    }, 80);
+  };
+
+  const onLeave = (e) => {
+    const cell = e.currentTarget;
+    clearEnter();
+    if (showClipCell === cell) stopShowClip();
+  };
+
+  cells.forEach((cell) => {
+    cell.addEventListener("pointerenter", onEnter);
+    cell.addEventListener("pointerleave", onLeave);
+  });
+
+  unbindShowClip = () => {
+    clearEnter();
+    cells.forEach((cell) => {
+      cell.removeEventListener("pointerenter", onEnter);
+      cell.removeEventListener("pointerleave", onLeave);
+    });
+    stopShowClip();
+  };
+}
+
 function bindAwardShowcaseNav() {
   if (typeof unbindAwardShowNav === "function") {
     unbindAwardShowNav();
@@ -1172,9 +1269,26 @@ function bindAwardShowcaseNav() {
   unbindAwardShowNav = () => window.removeEventListener("keydown", onKey);
 }
 
-function showGridLayout(count) {
+function isPerformanceAward(id) {
+  return id === "best-single-performance" || id === "best-live-performance";
+}
+
+function showGridLayout(count, opts = {}) {
   const n = Math.max(1, count | 0);
   const w = window.innerWidth;
+  const landscape = Boolean(opts.landscape);
+  if (landscape) {
+    if (w <= 560) {
+      const cols = 1;
+      return { cols, rows: n };
+    }
+    if (w <= 900) {
+      const cols = Math.min(2, n);
+      return { cols, rows: Math.ceil(n / cols) };
+    }
+    const cols = Math.min(3, n);
+    return { cols, rows: Math.ceil(n / cols) };
+  }
   if (w <= 560) {
     const cols = Math.min(2, n);
     return { cols, rows: Math.ceil(n / cols) };
@@ -1199,7 +1313,8 @@ function fitShowGridToViewport() {
   const count = cells.length;
   if (!count) return;
 
-  const { cols, rows } = showGridLayout(count);
+  const landscape = page.classList.contains("is-performance");
+  const { cols, rows } = showGridLayout(count, { landscape });
   grid.style.setProperty("--show-cols", String(cols));
   page.dataset.showRows = String(rows);
   page.dataset.showCount = String(count);
@@ -1215,8 +1330,8 @@ function fitShowGridToViewport() {
   const padRight = parseFloat(pageStyle.paddingRight) || 0;
   const pageGap = parseFloat(pageStyle.rowGap || pageStyle.gap) || 48;
 
-  const gapX = compact ? 28 : 48;
-  const gapY = compact ? 22 : 36;
+  const gapX = landscape ? (compact ? 18 : 24) : compact ? 28 : 48;
+  const gapY = landscape ? (compact ? 16 : 22) : compact ? 22 : 36;
   grid.style.gap = `${gapY}px ${gapX}px`;
 
   const titleH = title ? title.getBoundingClientRect().height : 180;
@@ -1227,11 +1342,25 @@ function fitShowGridToViewport() {
   const availW = Math.max(160, page.clientWidth - padLeft - padRight);
 
   const maxByW = (availW - (cols - 1) * gapX) / cols;
-  const caption = compact ? 58 : 72;
-  const maxByH = (availH - (rows - 1) * gapY) / rows - caption;
-  const preferredMax = count <= 3 ? 400 : count <= 5 ? 300 : count <= 6 ? 240 : 220;
+  const caption = landscape ? (compact ? 48 : 56) : compact ? 58 : 72;
+  const frameRatio = landscape ? 9 / 16 : 1;
+  const maxByH =
+    ((availH - (rows - 1) * gapY) / rows - caption) / frameRatio;
+  const preferredMax = landscape
+    ? count <= 4
+      ? 520
+      : count <= 6
+        ? 420
+        : 360
+    : count <= 3
+      ? 400
+      : count <= 5
+        ? 300
+        : count <= 6
+          ? 240
+          : 220;
   const cover = Math.max(
-    96,
+    landscape ? 160 : 96,
     Math.floor(Math.min(maxByW, maxByH, preferredMax))
   );
 
@@ -1242,20 +1371,27 @@ function fitShowGridToViewport() {
   if (!sample) return;
   const frame = sample.querySelector(".show-cell-frame");
   const measuredCaption = Math.max(
-    44,
-    sample.getBoundingClientRect().height - (frame?.getBoundingClientRect().height || cover)
+    40,
+    sample.getBoundingClientRect().height -
+      (frame?.getBoundingClientRect().height || cover * frameRatio)
   );
   const refined = Math.max(
-    96,
+    landscape ? 160 : 96,
     Math.floor(
       Math.min(
         maxByW,
-        (availH - (rows - 1) * gapY) / rows - measuredCaption,
+        ((availH - (rows - 1) * gapY) / rows - measuredCaption) / frameRatio,
         preferredMax
       )
     )
   );
   if (refined !== cover) page.style.setProperty("--show-cover", `${refined}px`);
+}
+
+function bilibiliClipEmbedUrl(clip) {
+  const bvid = encodeURIComponent(clip.bvid || "");
+  const start = Math.max(0, Number(clip.start) || 0);
+  return `https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=1&muted=0&danmaku=0&t=${start}&high_quality=1&poster=0`;
 }
 
 function awardShowcaseView(id) {
@@ -1268,7 +1404,8 @@ function awardShowcaseView(id) {
   const next = packs[idx + 1];
   const title = splitAwardEnTitle(pack.en);
   const list = pack.nominees;
-  const { cols, rows } = showGridLayout(list.length);
+  const performance = isPerformanceAward(pack.id);
+  const { cols, rows } = showGridLayout(list.length, { landscape: performance });
 
   document.title = `${pack.en} — NOMINATED — CHARON STUDIO`;
   document.body.dataset.page = "award-show";
@@ -1277,19 +1414,24 @@ function awardShowcaseView(id) {
   const cells = list
     .map((item, i) => {
       const preview = getAwardPreview(item.cover);
-      const playable = Boolean(preview);
+      const clip = item.clip && item.clip.provider === "bilibili" ? item.clip : null;
+      const playable = Boolean(preview) && !clip;
+      const hasClip = Boolean(clip);
+      const clipAttrs = hasClip
+        ? ` data-clip-bvid="${escapeAttr(clip.bvid)}" data-clip-start="${escapeAttr(String(clip.start || 0))}" data-clip-seconds="${escapeAttr(String(clip.seconds || 12))}"`
+        : "";
       return `
-      <figure class="show-cell is-hidden${playable ? " is-playable" : ""}" style="--show-i:${i}"${
-        playable
-          ? ` data-preview="${escapeAttr(preview)}"`
-          : ""
-      }>
+      <figure class="show-cell is-hidden${playable ? " is-playable" : ""}${hasClip ? " is-clip" : ""}" style="--show-i:${i}"${
+        playable ? ` data-preview="${escapeAttr(preview)}"` : ""
+      }${clipAttrs}>
         <div class="show-cell-frame">
-          <img src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
+          <img class="show-cell-poster" src="${escapeAttr(item.cover)}" alt="${escapeAttr(`${item.artist} — ${item.work}`)}" loading="lazy" />
           ${
-            playable
-              ? `<span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
-              : ""
+            hasClip
+              ? `<div class="show-clip-slot" aria-hidden="true"></div>`
+              : playable
+                ? `<span class="show-cell-wave" aria-hidden="true"><i></i><i></i><i></i></span>`
+                : ""
           }
         </div>
         <figcaption class="show-cell-artist">${escapeHtml(item.artist)}</figcaption>
@@ -1319,7 +1461,7 @@ function awardShowcaseView(id) {
         }
       </div>
     </nav>
-    <main class="show-page" data-show-rows="${rows}" data-show-count="${list.length}">
+    <main class="show-page${performance ? " is-performance" : ""}" data-show-rows="${rows}" data-show-count="${list.length}">
       <header class="show-title is-hidden">
         <p class="show-kicker">${escapeHtml(AWARD_EDITION.title)} ‣ ${pack.year}</p>
         <h1 class="show-en">
@@ -3267,6 +3409,7 @@ async function render() {
     app.innerHTML = html;
     bindAwardShowcaseNav();
     bindShowPreview();
+    bindShowClip();
     fitShowGridToViewport();
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
@@ -3318,9 +3461,14 @@ async function render() {
 
 window.addEventListener("hashchange", () => {
   stopShowPreview();
+  stopShowClip();
   if (typeof unbindShowPreview === "function") {
     unbindShowPreview();
     unbindShowPreview = null;
+  }
+  if (typeof unbindShowClip === "function") {
+    unbindShowClip();
+    unbindShowClip = null;
   }
   render();
 });
