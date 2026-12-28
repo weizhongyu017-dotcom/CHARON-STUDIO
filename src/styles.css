@@ -14,7 +14,7 @@
   --serif-display: "Cormorant Garamond", "Instrument Serif", "Noto Serif SC", Georgia, serif;
   --script: "Great Vibes", "Cormorant Garamond", cursive;
   --sans: Satoshi, "Noto Sans SC", Helvetica, sans-serif;
-  --flow-en: "Dutch801 XBd BT", "Dutch 801 Extra Bold BT", "Times New Roman", Times, serif;
+  --flow-en: "Dutch801 Rm BT", "Dutch 801 Roman BT", "Dutch 801 Bold BT", "Times New Roman", Times, serif;
 }
 
 * {
@@ -3446,10 +3446,10 @@ body[data-page="award-show"] {
 .flow-award-en {
   margin: 0;
   font-family: var(--flow-en);
-  font-weight: 400;
-  font-size: clamp(28px, 3.55vw, 54px);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  font-size: clamp(24px, 2.9vw, 42px);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
 }
 
 .flow-artist,
@@ -3457,10 +3457,10 @@ body[data-page="award-show"] {
   margin: 0;
   font-family: var(--flow-en);
   font-weight: 400;
-  font-size: clamp(16px, 1.7vw, 26px);
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  opacity: 0.96;
+  font-size: clamp(14px, 1.35vw, 20px);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  opacity: 0.92;
 }
 
 .flow-chrome {
@@ -3563,12 +3563,12 @@ body[data-page="award-show"]:has(.is-flow-showcase) .bmc-show-nav {
 
   .flow-work,
   .flow-award-en {
-    font-size: clamp(24px, 7vw, 34px);
+    font-size: clamp(20px, 5.8vw, 28px);
   }
 
   .flow-artist,
   .flow-status {
-    font-size: clamp(15px, 4.2vw, 20px);
+    font-size: clamp(13px, 3.6vw, 17px);
   }
 
   .flow-chrome {
