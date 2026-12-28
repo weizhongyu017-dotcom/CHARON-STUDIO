@@ -178,10 +178,6 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <div class="flow-dots" role="tablist" aria-label="Nominees">
             ${dots}
           </div>
-          <div class="flow-controls">
-            <button type="button" class="flow-btn" data-flow-replay>Replay</button>
-            <button type="button" class="flow-btn" data-flow-toggle>Pause</button>
-          </div>
         </div>
       </section>
     </main>
@@ -221,8 +217,6 @@ export function bindFlowShowcase(opts = {}) {
   const frame = root.querySelector(".flow-frame");
   const meta = root.querySelector(".flow-meta");
   const slides = [...root.querySelectorAll(".flow-slide")];
-  const toggleBtn = root.querySelector("[data-flow-toggle]");
-  const replayBtn = root.querySelector("[data-flow-replay]");
   const list = opts.nominees || [];
   if (!stage || !slides.length || !list.length) return null;
 
@@ -444,8 +438,8 @@ export function bindFlowShowcase(opts = {}) {
   const runSequence = async (startAt = 0) => {
     index = startAt;
     stage.classList.add("is-running");
-    stage.classList.remove("is-done");
-    if (toggleBtn) toggleBtn.textContent = "Pause";
+    stage.classList.remove("is-done", "is-paused");
+    paused = false;
 
     if (!(await openFrame())) return;
     if (!(await showSlide(index))) return;
@@ -475,25 +469,6 @@ export function bindFlowShowcase(opts = {}) {
     if (!(await closeFrame())) return;
     stage.classList.remove("is-running");
     stage.classList.add("is-done");
-    if (toggleBtn) toggleBtn.textContent = "Play";
-  };
-
-  const onToggle = () => {
-    if (stage.classList.contains("is-done")) {
-      paused = false;
-      runSequence(0);
-      return;
-    }
-    paused = !paused;
-    stage.classList.toggle("is-paused", paused);
-    if (toggleBtn) toggleBtn.textContent = paused ? "Play" : "Pause";
-  };
-
-  const onReplay = () => {
-    paused = false;
-    stage.classList.remove("is-paused", "is-done");
-    stopFlowShowcase();
-    bindFlowShowcase(opts);
   };
 
   const onGoto = (e) => {
@@ -503,8 +478,7 @@ export function bindFlowShowcase(opts = {}) {
     if (!Number.isFinite(i) || i < 0 || i >= slides.length) return;
     paused = true;
     stage.classList.add("is-paused");
-    stage.classList.remove("is-breathing", "is-revealing");
-    if (toggleBtn) toggleBtn.textContent = "Play";
+    stage.classList.remove("is-breathing", "is-revealing", "is-done");
     clearAllClips();
     slides.forEach((s, si) => {
       s.style.opacity = si === i ? "1" : "0";
@@ -527,13 +501,9 @@ export function bindFlowShowcase(opts = {}) {
     mountSlideClip(slides[i], list[i]);
   };
 
-  toggleBtn?.addEventListener("click", onToggle);
-  replayBtn?.addEventListener("click", onReplay);
   root.querySelector(".flow-dots")?.addEventListener("click", onGoto);
 
   unbindFlow = () => {
-    toggleBtn?.removeEventListener("click", onToggle);
-    replayBtn?.removeEventListener("click", onReplay);
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
     clearAllClips();
     field?.setMode?.(0.15);

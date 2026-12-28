@@ -3447,7 +3447,7 @@ body[data-page="award-show"] {
   margin: 0;
   font-family: var(--flow-en);
   font-weight: 700;
-  font-size: clamp(24px, 2.9vw, 42px);
+  font-size: clamp(28px, 3.4vw, 48px);
   line-height: 1.08;
   letter-spacing: 0.02em;
 }
@@ -3457,7 +3457,7 @@ body[data-page="award-show"] {
   margin: 0;
   font-family: var(--flow-en);
   font-weight: 400;
-  font-size: clamp(14px, 1.35vw, 20px);
+  font-size: clamp(16px, 1.55vw, 23px);
   line-height: 1.2;
   letter-spacing: 0.03em;
   opacity: 0.92;
@@ -3466,24 +3466,23 @@ body[data-page="award-show"] {
 .flow-chrome {
   position: absolute;
   left: 50%;
-  bottom: clamp(92px, 14vh, 128px);
+  bottom: clamp(96px, 14.5vh, 132px);
   transform: translateX(-50%);
   z-index: 5;
   display: grid;
-  gap: 10px;
   justify-items: center;
 }
 
 .flow-dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
+  gap: 10px;
+  justify-content: center;
 }
 
 .flow-dot {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -3495,32 +3494,6 @@ body[data-page="award-show"] {
 .flow-dot.is-active {
   background: rgba(255, 220, 170, 0.95);
   transform: scale(1.25);
-}
-
-.flow-controls {
-  display: flex;
-  gap: 8px;
-}
-
-.flow-btn {
-  appearance: none;
-  border: 1px solid rgba(255, 214, 170, 0.28);
-  background: rgba(0, 0, 0, 0.28);
-  color: rgba(255, 236, 214, 0.82);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 7px 12px;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: border-color 200ms ease, background 200ms ease;
-}
-
-.flow-btn:hover,
-.flow-btn:focus-visible {
-  border-color: rgba(255, 220, 180, 0.7);
-  background: rgba(0, 0, 0, 0.45);
-  outline: none;
 }
 
 .flow-stage.is-paused .flow-slide-sheen {
@@ -3563,24 +3536,19 @@ body[data-page="award-show"]:has(.is-flow-showcase) .bmc-show-nav {
 
   .flow-work,
   .flow-award-en {
-    font-size: clamp(20px, 5.8vw, 28px);
+    font-size: clamp(22px, 6.4vw, 32px);
   }
 
   .flow-artist,
   .flow-status {
-    font-size: clamp(13px, 3.6vw, 17px);
+    font-size: clamp(14px, 4vw, 19px);
   }
 
   .flow-chrome {
     left: 50%;
     right: auto;
-    bottom: 16px;
+    bottom: 20px;
     transform: translateX(-50%);
-  }
-
-  .flow-dots,
-  .flow-controls {
-    justify-content: center;
   }
 }
 
