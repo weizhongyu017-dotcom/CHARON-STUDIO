@@ -697,7 +697,7 @@ export const AWARD_NOMINEES = {
 
       },
       {
-        artist: "Charlie Puth / 宇多田光",
+        artist: "Charlie Puth",
         work: "Home (feat. Hikaru Utada)",
         kind: "artist",
         kindZh: "歌手",
