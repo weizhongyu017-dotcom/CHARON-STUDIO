@@ -687,12 +687,12 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1rT421r7f6",
           cid: 1604093359,
-          start: 48,
+          start: 118,
           seconds: 10,
           muteVideo: true,
           audioUrl:
             "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/8f/0b/348f0bd4-a75c-201b-27ca-4a3aa641dda1/mzaf_5583667530561934225.plus.aac.p.m4a",
-          note: "Tough Official MV画面 · 音频 Henry, come on",
+          note: "Tough Official MV · mid section · 音频 Henry, come on",
         },
 
       },
@@ -725,9 +725,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1Mq4y1s74J",
           cid: 361175810,
-          start: 40,
+          start: 45,
           seconds: 10,
-          note: "could cry just thinkin about you · EN sub full",
+          note: "could cry just thinkin about you · EN sub · +5s",
         },
 
       },
