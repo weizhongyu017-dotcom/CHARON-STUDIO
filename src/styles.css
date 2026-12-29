@@ -3404,28 +3404,55 @@ body[data-page="award-show"] {
   z-index: 6;
   transform: translate(-50%, -50%);
   margin: 0;
-  padding: 0.7rem 1.15rem;
+  padding: 0.85rem 1.35rem 0.9rem;
   border: 1px solid rgba(255, 230, 200, 0.42);
   border-radius: 999px;
   background: rgba(8, 8, 10, 0.62);
   color: rgba(255, 236, 214, 0.96);
   font-family: "Dutch801 Rm BT", "Dutch801 XBd BT", Georgia, serif;
-  font-size: clamp(13px, 1.35vw, 16px);
   letter-spacing: 0.04em;
   cursor: pointer;
   backdrop-filter: blur(6px);
+  display: grid;
+  justify-items: center;
+  gap: 0.18em;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 280ms ease;
+  transition: opacity 280ms ease, transform 280ms ease, background 220ms ease;
 }
 
-.flow-stage.needs-audio.is-running .flow-audio-unlock,
-.flow-stage.needs-audio.is-paused .flow-audio-unlock {
+.flow-enter-zh {
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.flow-enter-en {
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  line-height: 1.2;
+}
+
+.flow-enter-en:empty {
+  display: none;
+}
+
+.flow-stage.needs-audio:not(.is-running):not(.is-done) .flow-audio-unlock {
   opacity: 1;
   pointer-events: auto;
 }
 
-.flow-stage:not(.needs-audio) .flow-audio-unlock {
+.flow-stage.needs-audio:not(.is-running):not(.is-done) .flow-audio-unlock:hover {
+  background: rgba(12, 12, 16, 0.78);
+  transform: translate(-50%, -50%) scale(1.02);
+}
+
+.flow-stage:not(.needs-audio) .flow-audio-unlock,
+.flow-stage.is-running .flow-audio-unlock,
+.flow-stage.is-done .flow-audio-unlock {
   display: none;
 }
 

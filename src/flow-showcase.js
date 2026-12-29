@@ -200,7 +200,8 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         </div>
 
         <button type="button" class="flow-audio-unlock" data-flow-audio-unlock>
-          点击开启声音
+          <span class="flow-enter-zh">${esc(pack.zh || pack.en || "Enter")}</span>
+          <span class="flow-enter-en">${esc(pack.en || "")}</span>
         </button>
 
         <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}" aria-live="polite">
@@ -658,6 +659,7 @@ export function bindFlowShowcase(opts = {}) {
   };
 
   const onGoto = (e) => {
+    if (!audioUnlocked) return;
     const btn = e.target.closest("[data-flow-goto]");
     if (!btn) return;
     const i = Number(btn.dataset.flowGoto);
@@ -687,32 +689,23 @@ export function bindFlowShowcase(opts = {}) {
     mountSlideClip(slides[i], list[i]);
   };
 
-  const unlockAudio = () => {
+  const startShowcase = () => {
     if (audioUnlocked) return;
     audioUnlocked = true;
-    stage.classList.remove("needs-audio");
-    mountSlideClip(slides[index], list[index]);
+    stage.classList.remove("needs-audio", "is-breathing");
+    void runSequence(0);
   };
 
   const audioBtn = root.querySelector("[data-flow-audio-unlock]");
   root.querySelector(".flow-dots")?.addEventListener("click", onGoto);
-  stage.addEventListener("pointerdown", unlockAudio, { passive: true });
-  root.addEventListener("pointerdown", unlockAudio, { passive: true });
-  audioBtn?.addEventListener("click", unlockAudio);
+  audioBtn?.addEventListener("click", startShowcase);
 
   unbindFlow = () => {
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
-    stage.removeEventListener("pointerdown", unlockAudio);
-    root.removeEventListener("pointerdown", unlockAudio);
-    audioBtn?.removeEventListener("click", unlockAudio);
+    audioBtn?.removeEventListener("click", startShowcase);
     clearAllClips();
     field?.setMode?.(0.15);
   };
-
-  window.setTimeout(() => {
-    if (token !== flowToken) return;
-    runSequence(0);
-  }, reduced ? 40 : 120);
 
   return unbindFlow;
 }
