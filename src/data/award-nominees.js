@@ -192,6 +192,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "XG",
         cover: "./src/media/album-of-the-year/xg-the-core.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Xg4i6xE3M",
+          cid: 43371204384,
+          start: 40,
+          seconds: 10,
+          note: "album rep · DEPENDS",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -200,6 +209,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Li Ronghao",
         cover: "./src/media/album-of-the-year/li-ronghao-maque.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1dJ411v7ax",
+          cid: 134533761,
+          start: 48,
+          seconds: 10,
+          note: "album rep · 《麻雀》官方 MV",
+        },
+
       },
       {
         artist: "RAYE",
@@ -208,6 +226,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "RAYE",
         cover: "./src/media/album-of-the-year/raye-this-music-may-contain-hope.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1W9W3z7EB8",
+          cid: 32485474966,
+          start: 45,
+          seconds: 10,
+          note: "album rep · WHERE IS MY HUSBAND!",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -216,6 +243,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Troye Sivan",
         cover: "./src/media/album-of-the-year/troye-sivan-shes-the-best.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1zDey61ET4",
+          cid: 41986752943,
+          start: 52,
+          seconds: 10,
+          note: "album rep · Party",
+        },
+
       },
       {
         artist: "丁世光",
@@ -224,6 +260,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ding Shiguang",
         cover: "./src/media/album-of-the-year/ding-shiguang-beimian-shi-wo.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1v1421b7vd",
+          cid: 1615486976,
+          start: 55,
+          seconds: 10,
+          note: "album rep · 《月食》",
+        },
+
       },
       {
         artist: "单依纯",
@@ -232,6 +277,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Shan Yichun",
         cover: "./src/media/album-of-the-year/shan-yichun-chunmeimei.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eEB8BKE8D",
+          cid: 34917125311,
+          start: 47,
+          seconds: 10,
+          note: "auto · 【单依纯《纯妹妹》】MV",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -240,6 +294,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Harry Styles",
         cover: "./src/media/album-of-the-year/harry-styles-kiss-all-the-time.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "album rep · Coming Up Roses",
+        },
+
       },
       {
         artist: "Charlie Puth",
@@ -248,6 +311,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Charlie Puth",
         cover: "./src/media/album-of-the-year/charlie-puth-whatevers-clever.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV19dNMzyE4v",
+          cid: 36587769613,
+          start: 48,
+          seconds: 10,
+          note: "album rep · Home (feat. Hikaru Utada)",
+        },
+
       },
       {
         artist: "Ariana Grande",
@@ -256,6 +328,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ariana Grande",
         cover: "./src/media/album-of-the-year/ariana-grande-petal.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "album rep · hate that",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -264,6 +345,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Miley Cyrus",
         cover: "./src/media/album-of-the-year/miley-cyrus-bass-persuades.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1VYYc6LEZ8",
+          cid: 42351002454,
+          start: 42,
+          seconds: 10,
+          note: "album rep · Different Religion",
+        },
+
       },
     ],
   },
@@ -283,6 +373,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/song-of-the-year/ariana-grande-hate-that.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "Official video",
+        },
+
       },
       {
         artist: "窦靖童",
@@ -291,6 +390,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Dou Jingtong",
         cover: "./src/media/song-of-the-year/dou-jingtong-diantai-qingge.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1XqbH6tE6j",
+          cid: 41597338617,
+          start: 49,
+          seconds: 10,
+          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+        },
+
       },
       {
         artist: "单依纯",
@@ -299,6 +407,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/song-of-the-year/shan-yichun-duoshao-de-guangyin.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1n91AYYEPj",
+          cid: 26436371197,
+          start: 49,
+          seconds: 10,
+          note: "auto · 在百万录音棚听 单依纯《多少的光阴》【能将那懵懂再救起 哪怕在阴影里丢了最初的自己〉",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -307,6 +424,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/song-of-the-year/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "Official video · Coming Up Roses",
+        },
+
       },
       {
         artist: "徐佳莹",
@@ -315,6 +441,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Xu Jiaying",
         cover: "./src/media/song-of-the-year/lala-hsu-daoci-weizhi.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1NNwEzSE6R",
+          cid: 36738371268,
+          start: 44,
+          seconds: 10,
+          note: "auto · 【4K Hi-Res】到此为止-徐佳莹",
+        },
+
       },
       {
         artist: "丁世光",
@@ -323,6 +458,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/song-of-the-year/ding-shiguang-wuming-huaxiang.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "rep fallback · 无名花香 (Untold Blossom)",
+        },
+
       },
       {
         artist: "Taylor Swift",
@@ -331,6 +475,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Taylor Swift",
         cover: "./src/media/song-of-the-year/taylor-swift-seven.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1RS421R7np",
+          cid: 1615794561,
+          start: 42,
+          seconds: 10,
+          note: "auto · 「民俗·七｜百万级装备试听」seven - Taylor Swift",
+        },
+
       },
       {
         artist: "Adele",
@@ -339,6 +492,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Adele",
         cover: "./src/media/song-of-the-year/adele-love-is-a-game.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1AX4y127cu",
+          cid: 1114834204,
+          start: 48,
+          seconds: 10,
+          note: "Love Is A Game",
+        },
+
       },
       {
         artist: "Charlie Puth / 宇多田光",
@@ -347,6 +509,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Charlie Puth",
         cover: "./src/media/song-of-the-year/charlie-puth-home.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV19dNMzyE4v",
+          cid: 36587769613,
+          start: 48,
+          seconds: 10,
+          note: "Home lyric / MV",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -355,6 +526,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/song-of-the-year/miley-cyrus-redlights.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1TVxN6FEhv",
+          cid: 43164634104,
+          start: 44,
+          seconds: 10,
+          note: "auto · 7429 REDLIGHTS-Miley Cyrus",
+        },
+
       },
     ],
   },
@@ -374,6 +554,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Ariana Grande",
         cover: "./src/media/artist-of-the-year/ariana-grande-hate-that.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "Official video",
+        },
+
       },
       {
         artist: "单依纯",
@@ -382,6 +571,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Shan Yichun",
         cover: "./src/media/artist-of-the-year/shan-yichun-duoshao-de-guangyin.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1n91AYYEPj",
+          cid: 26436371197,
+          start: 49,
+          seconds: 10,
+          note: "auto · 在百万录音棚听 单依纯《多少的光阴》【能将那懵懂再救起 哪怕在阴影里丢了最初的自己〉",
+        },
+
       },
       {
         artist: "丁世光",
@@ -390,6 +588,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Ding Shiguang",
         cover: "./src/media/artist-of-the-year/ding-shiguang-wuming-huaxiang.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "rep fallback · 无名花香 (Untold Blossom)",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -398,6 +605,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Harry Styles",
         cover: "./src/media/artist-of-the-year/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "Official video · Coming Up Roses",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -406,6 +622,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Li Ronghao",
         cover: "./src/media/artist-of-the-year/li-ronghao-wo-ai-ni.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Uw4m1e7fw",
+          cid: 1602055772,
+          start: 70,
+          seconds: 10,
+          note: "auto · 《我爱你》李荣浩“表达却从来不会因为字少而单薄”",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -414,6 +639,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Miley Cyrus",
         cover: "./src/media/artist-of-the-year/miley-cyrus-redlights.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1TVxN6FEhv",
+          cid: 43164634104,
+          start: 44,
+          seconds: 10,
+          note: "auto · 7429 REDLIGHTS-Miley Cyrus",
+        },
+
       },
       {
         artist: "Taylor Swift",
@@ -422,6 +656,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Taylor Swift",
         cover: "./src/media/artist-of-the-year/taylor-swift-seven.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1RS421R7np",
+          cid: 1615794561,
+          start: 42,
+          seconds: 10,
+          note: "auto · 「民俗·七｜百万级装备试听」seven - Taylor Swift",
+        },
+
       },
       {
         artist: "Lana Del Rey",
@@ -430,6 +673,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Lana Del Rey",
         cover: "./src/media/artist-of-the-year/lana-del-rey-henry-come-on.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1K2d2YWE2z",
+          cid: 29350037914,
+          start: 62,
+          seconds: 10,
+          note: "auto · 「打雷新单」Henry, come on - Lana Del Rey",
+        },
+
       },
       {
         artist: "Charlie Puth / 宇多田光",
@@ -438,6 +690,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Charlie Puth",
         cover: "./src/media/artist-of-the-year/charlie-puth-home.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV19dNMzyE4v",
+          cid: 36587769613,
+          start: 48,
+          seconds: 10,
+          note: "Home lyric / MV",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -446,6 +707,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Troye Sivan",
         cover: "./src/media/artist-of-the-year/troye-sivan-could-cry.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1zDey61ET4",
+          cid: 41986752943,
+          start: 52,
+          seconds: 10,
+          note: "rep fallback · could cry just thinkin about you (Full Version)",
+        },
+
       },
     ],
   },
@@ -465,6 +735,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Carly Rae Jepsen",
         cover: "./src/media/best-new-artist/carly-rae-jepsen-never-let.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1KKaP6qEqz",
+          cid: 42156690614,
+          start: 64,
+          seconds: 10,
+          note: "auto · 「蹲妹 Day and Night」Never Let a Good Thing Die - C",
+        },
+
       },
       {
         artist: "Charlie Jeer",
@@ -473,6 +752,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Charlie Jeer",
         cover: "./src/media/best-new-artist/charlie-jeer-complications.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1imdLYHEcb",
+          cid: 29340731974,
+          start: 44,
+          seconds: 10,
+          note: "auto · Her Eyes - Charlie Jeer",
+        },
+
       },
       {
         artist: "丁世光",
@@ -481,6 +769,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-new-artist/ding-shiguang-yueshi.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "rep fallback · 月食 (The Weeping Woman)",
+        },
+
       },
       {
         artist: "Kehlani",
@@ -489,6 +786,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Kehlani",
         cover: "./src/media/best-new-artist/kehlani-unlearn.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1uo3T6qESo",
+          cid: 40283475166,
+          start: 51,
+          seconds: 10,
+          note: "auto · Kehlani-Unlearn",
+        },
+
       },
       {
         artist: "Bad Bunny",
@@ -497,6 +803,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Bad Bunny",
         cover: "./src/media/best-new-artist/bad-bunny-dtmf.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1dSVZz3ERg",
+          cid: 29894050203,
+          start: 47,
+          seconds: 10,
+          note: "auto · 【Bad Bunny】如果时间注定流逝，至少让照片定格，珍惜当下，此刻即永恒 | DtMF",
+        },
+
       },
       {
         artist: "XG",
@@ -505,6 +820,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "XG",
         cover: "./src/media/best-new-artist/xg-depends.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Xg4i6xE3M",
+          cid: 43371204384,
+          start: 40,
+          seconds: 10,
+          note: "Official video · DEPENDS",
+        },
+
       },
       {
         artist: "Ravyn Lenae",
@@ -513,6 +837,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Ravyn Lenae",
         cover: "./src/media/best-new-artist/ravyn-lenae-saturday-night.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hH7q6vEMM",
+          cid: 39416367117,
+          start: 43,
+          seconds: 10,
+          note: "auto · Ravyn Lenae - Saturday Nigh 歌词MV",
+        },
+
       },
       {
         artist: "Zach Bryan / Lana Del Rey",
@@ -521,6 +854,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Zach Bryan",
         cover: "./src/media/best-new-artist/zach-bryan-lies.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1iB4p6fEiU",
+          cid: 43415700474,
+          start: 41,
+          seconds: 10,
+          note: "auto · Lies - Lana Del Rey/Zach Bryan (cover）对我说谎吧",
+        },
+
       },
       {
         artist: "Holly Humberstone",
@@ -529,6 +871,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "Holly Humberstone",
         cover: "./src/media/best-new-artist/holly-humberstone-white-noise.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV17F411R7SX",
+          cid: 1183220652,
+          start: 40,
+          seconds: 10,
+          note: "artist live rep",
+        },
+
       },
       {
         artist: "ADÉLA",
@@ -537,6 +888,15 @@ export const AWARD_NOMINEES = {
         kindZh: "歌手",
         sortKey: "ADÉLA",
         cover: "./src/media/best-new-artist/adela-im-the-man.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1aFxxzzEP1",
+          cid: 32834653757,
+          start: 35,
+          seconds: 10,
+          note: "artist rep · SexOnTheBeat MTV Push",
+        },
+
       },
     ],
   },
@@ -556,6 +916,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Adele",
         cover: "./src/media/best-single-performance/adele-rolling-in-the-deep.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV17z421i7TM",
+          cid: 1639769292,
+          start: 5983,
+          seconds: 10,
+          note: "Munich Arena · Rolling in the Deep",
+        },
+
       },
       {
         artist: "Ariana Grande",
@@ -564,6 +933,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-single-performance/ariana-grande-thank-u-next.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4yczUEqd",
+          cid: 44384714821,
+          start: 1680,
+          seconds: 10,
+          note: "Eternal Sunshine Tour film · thank u, next",
+        },
+
       },
       {
         artist: "Chace 朱一涵",
@@ -572,6 +950,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Chace",
         cover: "./src/media/best-single-performance/chace-anti-people-pleaser.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BwtUzWEEc",
+          cid: 31566138764,
+          start: 40,
+          seconds: 10,
+          note: "Anti-People Pleaser live / performance",
+        },
+
       },
       {
         artist: "Dua Lipa",
@@ -595,6 +982,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-single-performance/miley-cyrus-walk-of-flame.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1h2e36gEUw",
+          cid: 41986099249,
+          start: 45,
+          seconds: 10,
+          note: "Bass Persuades album rep · title track",
+        },
+
       },
       {
         artist: "Olivia Dean",
@@ -603,6 +999,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Olivia Dean",
         cover: "./src/media/best-single-performance/olivia-dean-man-i-need.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Fj2kBvEc9",
+          cid: 34595276674,
+          start: 35,
+          seconds: 10,
+          note: "Man I Need",
+        },
+
       },
       {
         artist: "单依纯",
@@ -611,6 +1016,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-single-performance/shan-yichun-lingyizhong-daan.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1z7sV6vE8c",
+          cid: 43605888945,
+          start: 40,
+          seconds: 10,
+          note: "纯妹妹2.0 · 另一种答案",
+        },
+
       },
       {
         artist: "孙燕姿",
@@ -619,6 +1033,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Sun Yanzi",
         cover: "./src/media/best-single-performance/stefanie-sun-tianheihei.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eS4y117oo",
+          cid: 567250032,
+          start: 6750,
+          seconds: 10,
+          note: "飞跃红磡 · 天黑黑",
+        },
+
       },
       {
         artist: "The Weeknd",
@@ -627,6 +1050,16 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "The Weeknd",
         cover: "./src/media/best-single-performance/the-weeknd-hong-kong.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1G6nf6kE4Q",
+          cid: 43387062407,
+          page: 5,
+          start: 40,
+          seconds: 10,
+          note: "AHTD Hong Kong · Hong Kong / Call Out My Name",
+        },
+
       },
       {
         artist: "赵雷",
@@ -635,6 +1068,15 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Zhao Lei",
         cover: "./src/media/best-single-performance/zhao-lei-wo-jide.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1cqYR6GEcJ",
+          cid: 41833005766,
+          start: 40,
+          seconds: 10,
+          note: "鸟巢 · 我记得",
+        },
+
       },
     ],
   },
@@ -654,6 +1096,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-live-performance/ariana-grande-eternal-sunshine-tour.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4yczUEqd",
+          cid: 44384714821,
+          start: 90,
+          seconds: 10,
+          note: "Eternal Sunshine Tour concert film",
+        },
+
       },
       {
         artist: "Bad Bunny",
@@ -662,6 +1113,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Bad Bunny",
         cover: "./src/media/best-live-performance/bad-bunny-super-bowl-2026.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1CzcPzKEbX",
+          cid: 35925066053,
+          start: 120,
+          seconds: 10,
+          note: "Super Bowl 2026 Halftime",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -670,6 +1130,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Harry Styles",
         cover: "./src/media/best-live-performance/harry-styles-one-night.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1xdNuzeEQx",
+          cid: 36555131556,
+          start: 48,
+          seconds: 10,
+          note: "Coming Up Roses · One Night album era",
+        },
+
       },
       {
         artist: "JORDANN",
@@ -678,6 +1147,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "JORDANN",
         cover: "./src/media/best-live-performance/jordann-sound-therapy.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Ew4m1v7Jo",
+          cid: 1578801221,
+          start: 45,
+          seconds: 10,
+          note: "上海场中国巡演 · Dehors",
+        },
+
       },
       {
         artist: "Justin Bieber",
@@ -686,6 +1164,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Justin Bieber",
         cover: "./src/media/best-live-performance/justin-bieber-coachella.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1vpDdBkEE6",
+          cid: 37455397534,
+          start: 40,
+          seconds: 10,
+          note: "Coachella 2026 live",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -694,6 +1181,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-live-performance/li-ronghao-heima.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1AaDmBeEa3",
+          cid: 37430758174,
+          start: 80,
+          seconds: 10,
+          note: "黑马巡演 · 开场/黑马",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -702,6 +1198,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-live-performance/miley-cyrus-bass-persuades-live.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1h2e36gEUw",
+          cid: 41986099249,
+          start: 40,
+          seconds: 10,
+          note: "Bass Persuades · title track",
+        },
+
       },
       {
         artist: "单依纯",
@@ -710,6 +1215,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-live-performance/shan-yichun-chunmeimei-2.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV16VxJ6xEbZ",
+          cid: 43218176864,
+          start: 30,
+          seconds: 10,
+          note: "纯妹妹2.0 无锡 Day1",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -718,6 +1232,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-live-performance/troye-sivan-apple-music-hall.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1vnxB6YE7z",
+          cid: 43189863297,
+          start: 90,
+          seconds: 10,
+          note: "Apple Music Live 2026",
+        },
+
       },
       {
         artist: "赵雷",
@@ -726,6 +1249,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Zhao Lei",
         cover: "./src/media/best-live-performance/zhao-lei-meiyou-xinhao.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1wnCqziEBx",
+          cid: 44316886789,
+          start: 30,
+          seconds: 10,
+          note: "鸟巢 · 没有信号",
+        },
+
       },
     ],
   },
@@ -745,6 +1277,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-music-cover/ariana-grande-petal.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "album rep · hate that",
+        },
+
       },
       {
         artist: "Charli xcx",
@@ -753,6 +1294,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Charli xcx",
         cover: "./src/media/best-music-cover/charli-xcx-music-fashion-film.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1nW41187kY",
+          cid: 28501779,
+          start: 40,
+          seconds: 10,
+          note: "cover/album era rep · Boom Clap",
+        },
+
       },
       {
         artist: "Gracie Abrams",
@@ -761,6 +1311,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Gracie Abrams",
         cover: "./src/media/best-music-cover/gracie-abrams-dfh-deluxe.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV14c5i6JEZ4",
+          cid: 38348587348,
+          start: 39,
+          seconds: 10,
+          note: "rep fallback · Daughter from Hell (Deluxe)",
+        },
+
       },
       {
         artist: "Lana Del Rey",
@@ -769,6 +1328,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Lana Del Rey",
         cover: "./src/media/best-music-cover/lana-del-rey-white-feather.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1ayZaBRESs",
+          cid: 25966484285,
+          start: 52,
+          seconds: 10,
+          note: "auto · 【官方MV中英双字】新单首发！Lana Del Rey打雷white feather hawk ",
+        },
+
       },
       {
         artist: "林忆莲",
@@ -777,6 +1345,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Lin Yilian",
         cover: "./src/media/best-music-cover/sandy-lam-huanjue-dongwu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1PHSGznE1m",
+          cid: 44781406551,
+          start: 61,
+          seconds: 10,
+          note: "auto · ——幻觉动物【林忆莲】《回响：终章》2026巡回演唱会-广州站 2026.12.19 【4K杜比",
+        },
+
       },
       {
         artist: "Olivia Rodrigo",
@@ -785,6 +1362,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Olivia Rodrigo",
         cover: "./src/media/best-music-cover/olivia-rodrigo-you-seem-pretty-sad.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1vRjk6WESs",
+          cid: 39254229154,
+          start: 90,
+          seconds: 10,
+          note: "auto · Olivia Rodrigo - you seem pretty sad for a girl ",
+        },
+
       },
       {
         artist: "RAYE",
@@ -793,6 +1379,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "RAYE",
         cover: "./src/media/best-music-cover/raye-nightingale-lane.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1bCA4zUEoa",
+          cid: 36338337379,
+          start: 60,
+          seconds: 10,
+          note: "auto · 【CLV翻译】Raye最痛的心碎  Nightingale Lane.  - RAYE",
+        },
+
       },
       {
         artist: "Ravyn Lenae",
@@ -801,6 +1396,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ravyn Lenae",
         cover: "./src/media/best-music-cover/ravyn-lenae-blue-island.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1dmub6KE6s",
+          cid: 40678067601,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【另類R&B/Rap/Hip-hop】Ravyn Lenae最新LP專輯《Blue Island",
+        },
+
       },
       {
         artist: "徐佳莹",
@@ -809,6 +1413,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Xu Jiaying",
         cover: "./src/media/best-music-cover/lala-hsu-xinlixue.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1jW411u75R",
+          cid: 35142471,
+          start: 90,
+          seconds: 10,
+          note: "auto · 徐佳莹 - 心里学 全专MV 1080P",
+        },
+
       },
       {
         artist: "Zach Bryan",
@@ -817,6 +1430,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Zach Bryan",
         cover: "./src/media/best-music-cover/zach-bryan-young-manhood.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1iB4p6fEiU",
+          cid: 43415700474,
+          start: 45,
+          seconds: 10,
+          note: "album rep · Lies (feat. Lana Del Rey)",
+        },
+
       },
     ],
   },
@@ -836,6 +1458,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Adele",
         cover: "./src/media/best-vocal-single/adele-to-be-loved.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV181Shz2EB7",
+          cid: 44749753480,
+          start: 74,
+          seconds: 10,
+          note: "auto · 阿呆《To Be Loved》她坐在米色沙发上，把心事唱给镜头！超清MV｜Adele 阿黛尔 t",
+        },
+
       },
       {
         artist: "Charlie Puth / 宇多田光",
@@ -844,6 +1475,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Charlie Puth",
         cover: "./src/media/best-vocal-single/charlie-puth-home.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV19dNMzyE4v",
+          cid: 36587769613,
+          start: 48,
+          seconds: 10,
+          note: "Home lyric / MV",
+        },
+
       },
       {
         artist: "丁世光",
@@ -852,6 +1492,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-vocal-single/ding-shiguang-lingyue.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hxS3zZEiq",
+          cid: 44776687590,
+          start: 55,
+          seconds: 10,
+          note: "auto · 丁世光--凌月--自制自用MV",
+        },
+
       },
       {
         artist: "窦靖童",
@@ -860,6 +1509,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Dou Jingtong",
         cover: "./src/media/best-vocal-single/dou-jingtong-diantai-qingge.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1XqbH6tE6j",
+          cid: 41597338617,
+          start: 49,
+          seconds: 10,
+          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -868,6 +1526,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/best-vocal-single/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "Official video · Coming Up Roses",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -876,6 +1543,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-vocal-single/miley-cyrus-orbit.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1FJ411x7bZ",
+          cid: 137521423,
+          start: 46,
+          seconds: 10,
+          note: "auto · 【官方MV】Miley Cyrus - Wrecking Ball (Director's Cu",
+        },
+
       },
       {
         artist: "Olivia Rodrigo",
@@ -884,6 +1560,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Olivia Rodrigo",
         cover: "./src/media/best-vocal-single/olivia-rodrigo-stupid-song.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1FExY68EEn",
+          cid: 43601233377,
+          start: 41,
+          seconds: 10,
+          note: "auto · Olivia Rodrigo - Stupid Song (Lyrics)",
+        },
+
       },
       {
         artist: "秦昊Jeff",
@@ -892,6 +1577,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Qin Hao",
         cover: "./src/media/best-vocal-single/qin-hao-xichuang-de-yu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1MM41197FH",
+          cid: 1315795470,
+          start: 48,
+          seconds: 10,
+          note: "auto · 【54】【27】西窗的雨——好妹妹",
+        },
+
       },
       {
         artist: "RAYE / Hans Zimmer",
@@ -900,6 +1594,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "RAYE",
         cover: "./src/media/best-vocal-single/raye-click-clack-symphony.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1x9SJzrE6D",
+          cid: 44803165331,
+          start: 78,
+          seconds: 10,
+          note: "auto · Click Clack Symphony 2026 Royal",
+        },
+
       },
       {
         artist: "单依纯",
@@ -908,6 +1611,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-vocal-single/shan-yichun-duoshao-de-guangyin.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1n91AYYEPj",
+          cid: 26436371197,
+          start: 49,
+          seconds: 10,
+          note: "auto · 在百万录音棚听 单依纯《多少的光阴》【能将那懵懂再救起 哪怕在阴影里丢了最初的自己〉",
+        },
+
       },
     ],
   },
@@ -927,6 +1639,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-intro-single/ariana-grande-kiss-me.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1TY2wzHEdg",
+          cid: 44866211561,
+          start: 35,
+          seconds: 10,
+          note: "auto · Ariana Grande - kiss me 首唱",
+        },
+
       },
       {
         artist: "窦靖童",
@@ -935,6 +1656,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Dou Jingtong",
         cover: "./src/media/best-intro-single/dou-jingtong-diantai-qingge.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1XqbH6tE6j",
+          cid: 41597338617,
+          start: 49,
+          seconds: 10,
+          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+        },
+
       },
       {
         artist: "Drake",
@@ -943,6 +1673,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Drake",
         cover: "./src/media/best-intro-single/drake-passionfruit.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Nh4y1Z7RW",
+          cid: 1147072963,
+          start: 60,
+          seconds: 10,
+          note: "auto · 百万级装备试听Passionfruit - Drake【Hi-Res】",
+        },
+
       },
       {
         artist: "Grimes",
@@ -951,6 +1690,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Grimes",
         cover: "./src/media/best-intro-single/grimes-realiti.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV174411N7aG",
+          cid: 96290341,
+          start: 48,
+          seconds: 10,
+          note: "Official video · REALiTi",
+        },
+
       },
       {
         artist: "Holly Humberstone",
@@ -959,6 +1707,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Holly Humberstone",
         cover: "./src/media/best-intro-single/holly-humberstone-to-love-somebody.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV13wSgzxEei",
+          cid: 44766726903,
+          start: 0,
+          seconds: 10,
+          note: "auto · Just fall in love.  THEO&RHETTOFFSET EP.14 PART ",
+        },
+
       },
       {
         artist: "Kehlani",
@@ -967,6 +1724,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Kehlani",
         cover: "./src/media/best-intro-single/kehlani-folded.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1WDyrBvEdA",
+          cid: 33467794131,
+          start: 53,
+          seconds: 10,
+          note: "auto · Kehlani - Folded (2000's Y2K R&B Remix)",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -975,6 +1741,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-intro-single/li-ronghao-wo-ai-ni.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Uw4m1e7fw",
+          cid: 1602055772,
+          start: 70,
+          seconds: 10,
+          note: "auto · 《我爱你》李荣浩“表达却从来不会因为字少而单薄”",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -983,6 +1758,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-intro-single/miley-cyrus-snow.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Ed4y1H7uN",
+          cid: 995762345,
+          start: 40,
+          seconds: 10,
+          note: "auto · 百万级装备听《Flowers》- Miley Cyrus【Hi-Res】",
+        },
+
       },
       {
         artist: "Ravyn Lenae",
@@ -991,6 +1775,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ravyn Lenae",
         cover: "./src/media/best-intro-single/ravyn-lenae-saturday-night.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hH7q6vEMM",
+          cid: 39416367117,
+          start: 43,
+          seconds: 10,
+          note: "auto · Ravyn Lenae - Saturday Nigh 歌词MV",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -999,6 +1792,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-intro-single/troye-sivan-canada-dry.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1dL411N7mQ",
+          cid: 542789514,
+          start: 40,
+          seconds: 10,
+          note: "auto · 【Troye Sivan】Strawberries & Cigarettes 戳爷～草莓烟🍓 M",
+        },
+
       },
     ],
   },
@@ -1018,6 +1820,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Adele",
         cover: "./src/media/best-outro-single/adele-love-is-a-game.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1AX4y127cu",
+          cid: 1114834204,
+          start: 48,
+          seconds: 10,
+          note: "Love Is A Game",
+        },
+
       },
       {
         artist: "Ariana Grande",
@@ -1026,6 +1837,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-outro-single/ariana-grande-oh-well.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1rYGw6rEsi",
+          cid: 40472609055,
+          start: 39,
+          seconds: 10,
+          note: "auto · Ariana Grande - Oh Well [𝐇𝐢-𝐑𝐞𝐬]",
+        },
+
       },
       {
         artist: "丁世光",
@@ -1034,6 +1854,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-outro-single/ding-shiguang-lingyue.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hxS3zZEiq",
+          cid: 44776687590,
+          start: 55,
+          seconds: 10,
+          note: "auto · 丁世光--凌月--自制自用MV",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -1042,6 +1871,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/best-outro-single/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "Official video · Coming Up Roses",
+        },
+
       },
       {
         artist: "Justin Bieber",
@@ -1050,6 +1888,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Justin Bieber",
         cover: "./src/media/best-outro-single/justin-bieber-i-do.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1VJ411L7Mu",
+          cid: 140510471,
+          start: 46,
+          seconds: 10,
+          note: "auto · 【Justin Bieber】《Yummy》官方中字版MV上线",
+        },
+
       },
       {
         artist: "Lorde",
@@ -1058,6 +1905,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Lorde",
         cover: "./src/media/best-outro-single/lorde-david.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1vLnq6JExV",
+          cid: 42921495923,
+          start: 52,
+          seconds: 10,
+          note: "auto · [4K60帧/Hi-Res] 洛德《David》Lorde 大卫 奥斯汀城市极限音乐节2026 ",
+        },
+
       },
       {
         artist: "RAYE / Hans Zimmer",
@@ -1066,6 +1922,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "RAYE",
         cover: "./src/media/best-outro-single/raye-click-clack-symphony.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1x9SJzrE6D",
+          cid: 44803165331,
+          start: 78,
+          seconds: 10,
+          note: "auto · Click Clack Symphony 2026 Royal",
+        },
+
       },
       {
         artist: "孙燕姿",
@@ -1074,6 +1939,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Stefanie Sun",
         cover: "./src/media/best-outro-single/stefanie-sun-tianheihe.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1MQseeYEqs",
+          cid: 25988760454,
+          start: 48,
+          seconds: 10,
+          note: "auto · 【4K修复】孙燕姿 - 天黑黑 MV [Hires无损音质] 爷青回！",
+        },
+
       },
       {
         artist: "Taylor Swift",
@@ -1082,6 +1956,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Taylor Swift",
         cover: "./src/media/best-outro-single/taylor-swift-seven.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1RS421R7np",
+          cid: 1615794561,
+          start: 42,
+          seconds: 10,
+          note: "auto · 「民俗·七｜百万级装备试听」seven - Taylor Swift",
+        },
+
       },
       {
         artist: "赵雷",
@@ -1090,6 +1973,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Zhao Lei",
         cover: "./src/media/best-outro-single/zhao-lei-wo-jide.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Je4y1G7bx",
+          cid: 959213482,
+          start: 65,
+          seconds: 10,
+          note: "auto · 在百万豪装录音棚大声听赵雷《我记得》【Hi-res】",
+        },
+
       },
     ],
   },
@@ -1109,6 +2001,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Kehlani",
         cover: "./src/media/best-pop-vocal-album/kehlani-kehlani.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1QDoDBzEZW",
+          cid: 37806801540,
+          start: 90,
+          seconds: 10,
+          note: "auto · 凯兰妮 (Kehlani) 2026同名新专【Kehlani】R&B 17首双语字幕HiRes",
+        },
+
       },
       {
         artist: "RAYE",
@@ -1117,6 +2018,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "RAYE",
         cover: "./src/media/best-pop-vocal-album/raye-this-music-may-contain-hope.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV14ZaH6REZJ",
+          cid: 42308931192,
+          start: 35,
+          seconds: 10,
+          note: "auto · 【存档】RAYE THIS MUSIC MAY CONTAIN HOPE. CD",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1125,6 +2035,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-pop-vocal-album/shan-yichun-chunmeimei.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eEB8BKE8D",
+          cid: 34917125311,
+          start: 47,
+          seconds: 10,
+          note: "auto · 【单依纯《纯妹妹》】MV",
+        },
+
       },
     ],
   },
@@ -1144,6 +2063,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-arranged-album/ariana-grande-petal.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "album rep · hate that",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -1152,6 +2080,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Harry Styles",
         cover: "./src/media/best-arranged-album/harry-styles-kiss-all-the-time.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "album rep · Coming Up Roses",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -1160,6 +2097,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-arranged-album/miley-cyrus-bass-persuades.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1VYYc6LEZ8",
+          cid: 42351002454,
+          start: 42,
+          seconds: 10,
+          note: "album rep · Different Religion",
+        },
+
       },
     ],
   },
@@ -1179,6 +2125,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-lyrical-album/ariana-grande-petal.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "album rep · hate that",
+        },
+
       },
       {
         artist: "丁世光",
@@ -1187,6 +2142,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-lyrical-album/ding-shiguang-shenjingzhi.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1vbyuB8EuC",
+          cid: 34147402227,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【神级音质修复】R&B新时代神专 丁世光2017年神专《神经志》索尼DSEE 96000Hz 极",
+        },
+
       },
       {
         artist: "RAYE",
@@ -1195,6 +2159,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "RAYE",
         cover: "./src/media/best-lyrical-album/raye-this-music-may-contain-hope.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV14ZaH6REZJ",
+          cid: 42308931192,
+          start: 35,
+          seconds: 10,
+          note: "auto · 【存档】RAYE THIS MUSIC MAY CONTAIN HOPE. CD",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1203,6 +2176,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-lyrical-album/shan-yichun-chunmeimei.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eEB8BKE8D",
+          cid: 34917125311,
+          start: 47,
+          seconds: 10,
+          note: "auto · 【单依纯《纯妹妹》】MV",
+        },
+
       },
       {
         artist: "Taylor Swift",
@@ -1211,6 +2193,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Taylor Swift",
         cover: "./src/media/best-lyrical-album/taylor-swift-folklore.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1k4U9B5EbV",
+          cid: 34260258637,
+          start: 52,
+          seconds: 10,
+          note: "auto · 【4K Hi-Res】Sparks Fly-Taylor Swift",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -1219,6 +2210,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-lyrical-album/troye-sivan-shes-the-best.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1zDey61ET4",
+          cid: 41986752943,
+          start: 52,
+          seconds: 10,
+          note: "rep fallback · She's the Best",
+        },
+
       },
     ],
   },
@@ -1238,6 +2238,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Chen Li",
         cover: "./src/media/best-chinese-album/chen-li-xiaomeng-daban.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1A7411a737",
+          cid: 149081674,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【陈粒】小梦大半",
+        },
+
       },
       {
         artist: "丁世光",
@@ -1246,6 +2255,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-chinese-album/ding-shiguang-beimian-shi-wo.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【顶级音质 HIRES无损】丁世光-背面是我 The Hidden Tracks 全专辑 （10",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -1254,6 +2272,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-chinese-album/li-ronghao-maque.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1rb9EB9EyT",
+          cid: 37156292987,
+          start: 50,
+          seconds: 10,
+          note: "auto · 【4K修复】麻雀-李荣浩【Hi-Res无损音质】",
+        },
+
       },
       {
         artist: "毛不易",
@@ -1262,6 +2289,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Mao Buyi",
         cover: "./src/media/best-chinese-album/mao-buyi-maoxian-jingshen.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Zf8GzxErG",
+          cid: 31320310548,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【4K】0727毛不易2025冒险精神巡回演唱会北京收官场",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1270,6 +2306,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-chinese-album/shan-yichun-chunmeimei.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eEB8BKE8D",
+          cid: 34917125311,
+          start: 47,
+          seconds: 10,
+          note: "auto · 【单依纯《纯妹妹》】MV",
+        },
+
       },
       {
         artist: "徐佳莹",
@@ -1278,6 +2323,15 @@ export const AWARD_NOMINEES = {
         kindZh: "专辑",
         sortKey: "Xu Jiaying",
         cover: "./src/media/best-chinese-album/lala-hsu-xinlixue.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1jW411u75R",
+          cid: 35142471,
+          start: 90,
+          seconds: 10,
+          note: "auto · 徐佳莹 - 心里学 全专MV 1080P",
+        },
+
       },
     ],
   },
@@ -1297,6 +2351,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Charli xcx",
         cover: "./src/media/best-dance-single/charli-xcx-dying-for-you.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1aVsq6xEWD",
+          cid: 43761927545,
+          start: 36,
+          seconds: 10,
+          note: "auto · Dying for You - Charli xcx",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -1305,6 +2368,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/best-dance-single/harry-styles-dance-no-more.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1V9sEzxEJr",
+          cid: 33350684550,
+          start: 41,
+          seconds: 10,
+          note: "auto · TYSM《Normal No More》百万豪装录音棚大声听",
+        },
+
       },
       {
         artist: "JENNIE",
@@ -1313,6 +2385,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "JENNIE",
         cover: "./src/media/best-dance-single/jennie-mantra.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV14P2oY8EMJ",
+          cid: 26298221316,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【4K镜面】JENNIE - Mantra 练习室 直拍 分段循环 画放大 替音轨 调色♡扒舞专",
+        },
+
       },
       {
         artist: "Jessie Ware",
@@ -1321,6 +2402,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Jessie Ware",
         cover: "./src/media/best-dance-single/jessie-ware-ride.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1JKCLziEGb",
+          cid: 44328486510,
+          start: 8,
+          seconds: 10,
+          note: "auto · RIDE OR KICKASS trailer",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -1329,6 +2419,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-dance-single/miley-cyrus-bass-persuades.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1VYYc6LEZ8",
+          cid: 42351002454,
+          start: 42,
+          seconds: 10,
+          note: "album rep · Different Religion",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1337,6 +2436,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-dance-single/shan-yichun-chunmeimei.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1G8tpzuEvz",
+          cid: 31571641384,
+          start: 48,
+          seconds: 10,
+          note: "rep fallback · 纯妹妹 (2025版)",
+        },
+
       },
       {
         artist: "Tate McRae",
@@ -1345,6 +2453,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tate McRae",
         cover: "./src/media/best-dance-single/tate-mcrae-housewife.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1WPxb6WEUq",
+          cid: 43244062538,
+          start: 44,
+          seconds: 10,
+          note: "auto · Tate McRae - Housewife |Golfydance Fitness",
+        },
+
       },
       {
         artist: "Tinashe",
@@ -1353,6 +2470,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tinashe",
         cover: "./src/media/best-dance-single/tinashe-melatonin.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eXgW6nEkv",
+          cid: 40882997558,
+          start: 38,
+          seconds: 10,
+          note: "Official video · Melatonin",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -1361,6 +2487,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-dance-single/troye-sivan-canada-dry.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1dL411N7mQ",
+          cid: 542789514,
+          start: 40,
+          seconds: 10,
+          note: "auto · 【Troye Sivan】Strawberries & Cigarettes 戳爷～草莓烟🍓 M",
+        },
+
       },
       {
         artist: "XG",
@@ -1369,6 +2504,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "XG",
         cover: "./src/media/best-dance-single/xg-depends.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Xg4i6xE3M",
+          cid: 43371204384,
+          start: 40,
+          seconds: 10,
+          note: "Official video · DEPENDS",
+        },
+
       },
     ],
   },
@@ -1388,6 +2532,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-memory-single/ariana-grande-pov.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1kx421D73r",
+          cid: 26703563866,
+          start: 40,
+          seconds: 10,
+          note: "auto · 「日推歌单||欧美|抒情|荡漾」《POV》- Ariana Grande",
+        },
+
       },
       {
         artist: "丁世光",
@@ -1396,6 +2549,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-memory-single/ding-shiguang-wuming-huaxiang.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "rep fallback · 无名花香 (Untold Blossom)",
+        },
+
       },
       {
         artist: "窦靖童",
@@ -1404,6 +2566,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Dou Jingtong",
         cover: "./src/media/best-memory-single/dou-jingtong-diantai-qingge.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1XqbH6tE6j",
+          cid: 41597338617,
+          start: 49,
+          seconds: 10,
+          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -1412,6 +2583,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/best-memory-single/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "Official video · Coming Up Roses",
+        },
+
       },
       {
         artist: "Justin Bieber",
@@ -1420,6 +2600,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Justin Bieber",
         cover: "./src/media/best-memory-single/justin-bieber-i-do.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1VJ411L7Mu",
+          cid: 140510471,
+          start: 46,
+          seconds: 10,
+          note: "auto · 【Justin Bieber】《Yummy》官方中字版MV上线",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -1428,6 +2617,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-memory-single/li-ronghao-erduo.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1TXXkBaEr9",
+          cid: 37130800459,
+          start: 51,
+          seconds: 10,
+          note: "auto · 【4K Hi-Res】李荣浩《耳朵》👂左右耳朵👂，也埋怨着最近少一个人好寂寞... ...",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -1436,6 +2634,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-memory-single/miley-cyrus-redlights.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1TVxN6FEhv",
+          cid: 43164634104,
+          start: 44,
+          seconds: 10,
+          note: "auto · 7429 REDLIGHTS-Miley Cyrus",
+        },
+
       },
       {
         artist: "Taylor Swift",
@@ -1444,6 +2651,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Taylor Swift",
         cover: "./src/media/best-memory-single/taylor-swift-seven.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1RS421R7np",
+          cid: 1615794561,
+          start: 42,
+          seconds: 10,
+          note: "auto · 「民俗·七｜百万级装备试听」seven - Taylor Swift",
+        },
+
       },
       {
         artist: "徐佳莹",
@@ -1452,6 +2668,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Xu Jiaying",
         cover: "./src/media/best-memory-single/lala-hsu-daoci-weizhi.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1NNwEzSE6R",
+          cid: 36738371268,
+          start: 44,
+          seconds: 10,
+          note: "auto · 【4K Hi-Res】到此为止-徐佳莹",
+        },
+
       },
       {
         artist: "袁娅维TIA RAY",
@@ -1460,6 +2685,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Yuan Yawei",
         cover: "./src/media/best-memory-single/tia-ray-luxing-zhong-wangji.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1qGxi6cEoD",
+          cid: 43186915188,
+          start: 47,
+          seconds: 10,
+          note: "auto · 淡淡的忧伤“忘记你的旅行，真是远的可以，就算走的安安静静都没关系”《旅行中忘记》-袁娅维TIA ",
+        },
+
       },
     ],
   },
@@ -1479,6 +2713,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Alessia Cara",
         cover: "./src/media/best-rnb-single/alessia-cara-subside.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1EZs16tEdL",
+          cid: 43699341544,
+          start: 43,
+          seconds: 10,
+          note: "auto · 『Hi-Res MV』Alessia Cara - Make It To Christmas",
+        },
+
       },
       {
         artist: "Ariana Grande",
@@ -1487,6 +2730,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-rnb-single/ariana-grande-never-get-over-me.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV12hBDBmEDN",
+          cid: 34966539196,
+          start: 41,
+          seconds: 10,
+          note: "auto · 【𝐇𝐢-𝐑𝐞𝐬无损音质】｜《Santa Tell Me》-Ariana Grande-Don't",
+        },
+
       },
       {
         artist: "丁世光 / MOE.莫维蒂",
@@ -1495,6 +2747,17 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-rnb-single/ding-shiguang-ai-wo-de-ren.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1gu411e7KN",
+          cid: 1166176076,
+          start: 98,
+          seconds: 10,
+          muteVideo: true,
+          audioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/1b/53/611b53a1-39d7-f5d8-8dfb-aecfd8161b48/mzaf_11116726347302424274.plus.aac.p.m4a",
+          note: "蓝巡回演唱会广州站画面 · 音频《爱我的人》",
+        },
+
       },
       {
         artist: "JayDon",
@@ -1503,6 +2766,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Jaydon",
         cover: "./src/media/best-rnb-single/jaydon-separated.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1WxdgBrEaN",
+          cid: 38185142167,
+          start: 90,
+          seconds: 10,
+          note: "auto · [Separated]双人合作解密恐怖游戏实况",
+        },
+
       },
       {
         artist: "Kehlani",
@@ -1511,6 +2783,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Kehlani",
         cover: "./src/media/best-rnb-single/kehlani-unlearn.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1uo3T6qESo",
+          cid: 40283475166,
+          start: 51,
+          seconds: 10,
+          note: "auto · Kehlani-Unlearn",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1519,6 +2800,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-rnb-single/shan-yichun-konger.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1C1Kq6ZEc4",
+          cid: 40082407475,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【单依纯《空耳》+《还你茉莉》】纯妹妹2.0巡回演唱会官摄",
+        },
+
       },
       {
         artist: "陶喆",
@@ -1527,6 +2817,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tao Zhe",
         cover: "./src/media/best-rnb-single/david-tao-qianyan-wanyu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1dP5jzRE5i",
+          cid: 29483468360,
+          start: 55,
+          seconds: 10,
+          note: "auto · 陶喆 STUPID POP SONGS｜《千言万语》A Thousand Words",
+        },
+
       },
       {
         artist: "The Weeknd",
@@ -1535,6 +2834,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "The Weeknd",
         cover: "./src/media/best-rnb-single/the-weeknd-as-you-are.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1va4y1t7TT",
+          cid: 170454751,
+          start: 54,
+          seconds: 10,
+          note: "auto · The Weeknd - As You Are - The Theorist Piano Cov",
+        },
+
       },
       {
         artist: "Tinashe",
@@ -1543,6 +2851,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tinashe",
         cover: "./src/media/best-rnb-single/tinashe-id-rather-be-alone.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eXgW6nEkv",
+          cid: 40882997558,
+          start: 38,
+          seconds: 10,
+          note: "rep fallback · I'd Rather Be Alone",
+        },
+
       },
       {
         artist: "叶喜儿",
@@ -1551,6 +2868,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ye Xier",
         cover: "./src/media/best-rnb-single/ye-xier-liangjie-beiwanglu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hG4y117Dc",
+          cid: 950061378,
+          start: 40,
+          seconds: 10,
+          note: "《谅解备忘录》",
+        },
+
       },
     ],
   },
@@ -1570,6 +2896,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-chinese-single/ding-shiguang-wuming-huaxiang.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "rep fallback · 无名花香 (Untold Blossom)",
+        },
+
       },
       {
         artist: "窦靖童",
@@ -1578,6 +2913,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Dou Jingtong",
         cover: "./src/media/best-chinese-single/dou-jingtong-diantai-qingge.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1XqbH6tE6j",
+          cid: 41597338617,
+          start: 49,
+          seconds: 10,
+          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -1586,6 +2930,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-chinese-single/li-ronghao-wo-ai-ni.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Uw4m1e7fw",
+          cid: 1602055772,
+          start: 70,
+          seconds: 10,
+          note: "auto · 《我爱你》李荣浩“表达却从来不会因为字少而单薄”",
+        },
+
       },
       {
         artist: "林忆莲",
@@ -1594,6 +2947,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Lin Yilian",
         cover: "./src/media/best-chinese-single/sandy-lam-huanjue-dongwu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1PHSGznE1m",
+          cid: 44781406551,
+          start: 61,
+          seconds: 10,
+          note: "auto · ——幻觉动物【林忆莲】《回响：终章》2026巡回演唱会-广州站 2026.12.19 【4K杜比",
+        },
+
       },
       {
         artist: "浦玉",
@@ -1602,6 +2964,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Pu Yu",
         cover: "./src/media/best-chinese-single/puyu-kuwei-xin-haoduo.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV162yAB9Ej4",
+          cid: 34139409381,
+          start: 49,
+          seconds: 10,
+          note: "auto · “你的心枯萎好多好多 我要把你救活”《苦味心好多》-浦玉",
+        },
+
       },
       {
         artist: "秦昊Jeff",
@@ -1610,6 +2981,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Qin Hao",
         cover: "./src/media/best-chinese-single/qin-hao-xichuang-de-yu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1MM41197FH",
+          cid: 1315795470,
+          start: 48,
+          seconds: 10,
+          note: "auto · 【54】【27】西窗的雨——好妹妹",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1618,6 +2998,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-chinese-single/shan-yichun-duoshao-de-guangyin.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1n91AYYEPj",
+          cid: 26436371197,
+          start: 49,
+          seconds: 10,
+          note: "auto · 在百万录音棚听 单依纯《多少的光阴》【能将那懵懂再救起 哪怕在阴影里丢了最初的自己〉",
+        },
+
       },
       {
         artist: "陶喆",
@@ -1626,6 +3015,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tao Zhe",
         cover: "./src/media/best-chinese-single/david-tao-pei-ni.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1aG5jzJE7g",
+          cid: 29483271811,
+          start: 60,
+          seconds: 10,
+          note: "auto · 陶喆 STUPID POP SONGS｜《陪你》Forever Penny",
+        },
+
       },
       {
         artist: "徐佳莹",
@@ -1634,6 +3032,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Xu Jiaying",
         cover: "./src/media/best-chinese-single/lala-hsu-daoci-weizhi.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1NNwEzSE6R",
+          cid: 36738371268,
+          start: 44,
+          seconds: 10,
+          note: "auto · 【4K Hi-Res】到此为止-徐佳莹",
+        },
+
       },
       {
         artist: "袁娅维TIA RAY",
@@ -1642,6 +3049,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Yuan Yawei",
         cover: "./src/media/best-chinese-single/tia-ray-luxing-zhong-wangji.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1qGxi6cEoD",
+          cid: 43186915188,
+          start: 47,
+          seconds: 10,
+          note: "auto · 淡淡的忧伤“忘记你的旅行，真是远的可以，就算走的安安静静都没关系”《旅行中忘记》-袁娅维TIA ",
+        },
+
       },
     ],
   },
@@ -1662,6 +3078,15 @@ export const AWARD_NOMINEES = {
         sortKey: "Ariana Grande",
         cover:
           "./src/media/best-vernal-single/ariana-grande-we-cant-be-friends-acoustic.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "rep fallback · we can't be friends (wait for your love) (acoustic",
+        },
+
       },
       {
         artist: "Billie Eilish",
@@ -1670,6 +3095,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Billie Eilish",
         cover: "./src/media/best-vernal-single/billie-eilish-chihiro.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1un4y1d7SV",
+          cid: 1573800974,
+          start: 112,
+          seconds: 10,
+          note: "Official video · CHIHIRO",
+        },
+
       },
       {
         artist: "Charlie Puth / 宇多田光",
@@ -1678,6 +3112,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Charlie Puth",
         cover: "./src/media/best-vernal-single/charlie-puth-home.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV19dNMzyE4v",
+          cid: 36587769613,
+          start: 48,
+          seconds: 10,
+          note: "Home lyric / MV",
+        },
+
       },
       {
         artist: "丁世光",
@@ -1686,6 +3129,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-vernal-single/ding-shiguang-wuming-huaxiang.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Q4CaYoEAQ",
+          cid: 27531806639,
+          start: 90,
+          seconds: 10,
+          note: "rep fallback · 无名花香 (Untold Blossom)",
+        },
+
       },
       {
         artist: "任素汐 / 毛不易",
@@ -1694,6 +3146,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ren Suxi",
         cover: "./src/media/best-vernal-single/ren-suxi-mao-buyi-bielai-wuyang.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1kmjN6YEZE",
+          cid: 39142164461,
+          start: 50,
+          seconds: 10,
+          note: "auto · 任素汐发布独唱版《别来无恙》唱给童年的自己，勾起我们多少回忆",
+        },
+
       },
       {
         artist: "George Benson",
@@ -1703,6 +3164,15 @@ export const AWARD_NOMINEES = {
         sortKey: "George Benson",
         cover:
           "./src/media/best-vernal-single/george-benson-reason-for-breathing.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1ry4y1K7rw",
+          cid: 367235565,
+          start: 58,
+          seconds: 10,
+          note: "auto · Reason for Breathing--George Benson",
+        },
+
       },
       {
         artist: "Harry Styles",
@@ -1711,6 +3181,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Harry Styles",
         cover: "./src/media/best-vernal-single/harry-styles-coming-up-roses.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1BfxK67E3X",
+          cid: 43086253447,
+          start: 48,
+          seconds: 10,
+          note: "Official video · Coming Up Roses",
+        },
+
       },
       {
         artist: "RAYE",
@@ -1719,6 +3198,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "RAYE",
         cover: "./src/media/best-vernal-single/raye-nightingale-lane.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1bCA4zUEoa",
+          cid: 36338337379,
+          start: 60,
+          seconds: 10,
+          note: "auto · 【CLV翻译】Raye最痛的心碎  Nightingale Lane.  - RAYE",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1727,6 +3215,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-vernal-single/shan-yichun-duoshao-de-guangyin.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1n91AYYEPj",
+          cid: 26436371197,
+          start: 49,
+          seconds: 10,
+          note: "auto · 在百万录音棚听 单依纯《多少的光阴》【能将那懵懂再救起 哪怕在阴影里丢了最初的自己〉",
+        },
+
       },
       {
         artist: "徐佳莹",
@@ -1735,6 +3232,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Xu Jiaying",
         cover: "./src/media/best-vernal-single/lala-hsu-daoci-weizhi.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1NNwEzSE6R",
+          cid: 36738371268,
+          start: 44,
+          seconds: 10,
+          note: "auto · 【4K Hi-Res】到此为止-徐佳莹",
+        },
+
       },
     ],
   },
@@ -1754,6 +3260,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-estival-single/ariana-grande-hate-that.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1diVf6fEvX",
+          cid: 38789251334,
+          start: 54,
+          seconds: 10,
+          note: "Official video",
+        },
+
       },
       {
         artist: "Billie Eilish",
@@ -1762,6 +3277,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Billie Eilish",
         cover: "./src/media/best-estival-single/billie-eilish-birds-of-a-feather.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1sFyjBYEX7",
+          cid: 34097728642,
+          start: 42,
+          seconds: 10,
+          note: "auto · Billie Eilish-BIRDS OF A FEATHER【I'll love you t",
+        },
+
       },
       {
         artist: "Charlie Puth / Coco Jones",
@@ -1770,6 +3294,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Charlie Puth",
         cover: "./src/media/best-estival-single/charlie-puth-sideways.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1o797BGExf",
+          cid: 37147446083,
+          start: 47,
+          seconds: 10,
+          note: "auto · 「断眉新专」 Sideways (feat. Coco Jones) - Charlie Put",
+        },
+
       },
       {
         artist: "窦靖童",
@@ -1778,6 +3311,15 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Dou Jingtong",
         cover: "./src/media/best-estival-single/dou-jingtong-diantai-qingge.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1XqbH6tE6j",
+          cid: 41597338617,
+          start: 49,
+          seconds: 10,
+          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+        },
+
       },
       {
         artist: "方大同",
@@ -1786,6 +3328,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Fang Datong",
         cover: "./src/media/best-estival-single/khalil-fong-cai-ershisan.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1UKpMenENE",
+          cid: 25749032670,
+          start: 45,
+          seconds: 10,
+          note: "auto · 方大同《才二十三》百万豪装录音棚大声听【Hi-res】",
+        },
+
       },
       {
         artist: "Gracie Abrams",
@@ -1794,6 +3345,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Gracie Abrams",
         cover: "./src/media/best-estival-single/gracie-abrams-hit-the-wall.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV14c5i6JEZ4",
+          cid: 38348587348,
+          start: 39,
+          seconds: 10,
+          note: "auto · 「瓜西新单」Hit the Wall - Gracie Abrams 格蕾丝·艾布拉姆斯",
+        },
+
       },
       {
         artist: "李荣浩",
@@ -1802,6 +3362,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-estival-single/li-ronghao-wo-ai-ni.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Uw4m1e7fw",
+          cid: 1602055772,
+          start: 70,
+          seconds: 10,
+          note: "auto · 《我爱你》李荣浩“表达却从来不会因为字少而单薄”",
+        },
+
       },
       {
         artist: "Olivia Rodrigo",
@@ -1810,6 +3379,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Olivia Rodrigo",
         cover: "./src/media/best-estival-single/olivia-rodrigo-stupid-song.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1FExY68EEn",
+          cid: 43601233377,
+          start: 41,
+          seconds: 10,
+          note: "auto · Olivia Rodrigo - Stupid Song (Lyrics)",
+        },
+
       },
       {
         artist: "祁紫檀",
@@ -1818,6 +3396,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Qi Zitan",
         cover: "./src/media/best-estival-single/qi-zitan-dear-friend.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV19V4y1i7PG",
+          cid: 1221452505,
+          start: 57,
+          seconds: 10,
+          note: "auto · “世界的绮丽在我们眼前绽开，你我就是绮丽，眼睛是万花筒” Playlist｜《Dear Frie",
+        },
+
       },
       {
         artist: "单依纯",
@@ -1826,6 +3413,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-estival-single/shan-yichun-konger.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1C1Kq6ZEc4",
+          cid: 40082407475,
+          start: 90,
+          seconds: 10,
+          note: "auto · 【单依纯《空耳》+《还你茉莉》】纯妹妹2.0巡回演唱会官摄",
+        },
+
       },
     ],
   },
@@ -1846,6 +3442,15 @@ export const AWARD_NOMINEES = {
         sortKey: "Ariana Grande",
         cover:
           "./src/media/best-autumnal-single/ariana-grande-never-get-over-me.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV12hBDBmEDN",
+          cid: 34966539196,
+          start: 41,
+          seconds: 10,
+          note: "auto · 【𝐇𝐢-𝐑𝐞𝐬无损音质】｜《Santa Tell Me》-Ariana Grande-Don't",
+        },
+
       },
       {
         artist: "Charli xcx",
@@ -1854,6 +3459,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Charli xcx",
         cover: "./src/media/best-autumnal-single/charli-xcx-camera.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1voUWzwE5X",
+          cid: 44608851472,
+          start: 90,
+          seconds: 10,
+          note: "auto · Charli xcx最新现场表演「Camera + Wall of Sound + House」",
+        },
+
       },
       {
         artist: "丁世光",
@@ -1862,6 +3476,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-autumnal-single/ding-shiguang-lingyue.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hxS3zZEiq",
+          cid: 44776687590,
+          start: 55,
+          seconds: 10,
+          note: "auto · 丁世光--凌月--自制自用MV",
+        },
+
       },
       {
         artist: "Gracie Abrams",
@@ -1870,6 +3493,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Gracie Abrams",
         cover: "./src/media/best-autumnal-single/gracie-abrams-the-knife.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1spKB6YEd6",
+          cid: 40089553178,
+          start: 42,
+          seconds: 10,
+          note: "auto · 【歌词精读】The Knife - Gracie Abrams",
+        },
+
       },
       {
         artist: "Justin Bieber",
@@ -1878,6 +3510,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Justin Bieber",
         cover: "./src/media/best-autumnal-single/justin-bieber-i-do.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1VJ411L7Mu",
+          cid: 140510471,
+          start: 46,
+          seconds: 10,
+          note: "auto · 【Justin Bieber】《Yummy》官方中字版MV上线",
+        },
+
       },
       {
         artist: "Miley Cyrus",
@@ -1886,6 +3527,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-autumnal-single/miley-cyrus-redlights.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1TVxN6FEhv",
+          cid: 43164634104,
+          start: 44,
+          seconds: 10,
+          note: "auto · 7429 REDLIGHTS-Miley Cyrus",
+        },
+
       },
       {
         artist: "秦昊Jeff",
@@ -1894,6 +3544,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Qin Hao",
         cover: "./src/media/best-autumnal-single/qin-hao-xichuang-de-yu.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1MM41197FH",
+          cid: 1315795470,
+          start: 48,
+          seconds: 10,
+          note: "auto · 【54】【27】西窗的雨——好妹妹",
+        },
+
       },
       {
         artist: "Taylor Swift",
@@ -1902,6 +3561,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Taylor Swift",
         cover: "./src/media/best-autumnal-single/taylor-swift-seven.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1RS421R7np",
+          cid: 1615794561,
+          start: 42,
+          seconds: 10,
+          note: "auto · 「民俗·七｜百万级装备试听」seven - Taylor Swift",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -1910,6 +3578,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-autumnal-single/troye-sivan-could-cry.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1zDey61ET4",
+          cid: 41986752943,
+          start: 52,
+          seconds: 10,
+          note: "rep fallback · could cry just thinkin about you (Full Version)",
+        },
+
       },
       {
         artist: "王菲",
@@ -1918,6 +3595,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Wang Fei",
         cover: "./src/media/best-autumnal-single/faye-wong-chenai.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV15mUhzHEbn",
+          cid: 44554128367,
+          start: 56,
+          seconds: 10,
+          note: "auto · 王菲《尘埃》百万豪装录音棚大声听",
+        },
+
       },
     ],
   },
@@ -1937,6 +3623,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Adele",
         cover: "./src/media/best-hibernal-single/adele-love-is-a-game.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1AX4y127cu",
+          cid: 1114834204,
+          start: 48,
+          seconds: 10,
+          note: "Love Is A Game",
+        },
+
       },
       {
         artist: "丁世光 / MOE.莫维蒂",
@@ -1945,6 +3640,17 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-hibernal-single/ding-shiguang-ai-wo-de-ren.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1gu411e7KN",
+          cid: 1166176076,
+          start: 98,
+          seconds: 10,
+          muteVideo: true,
+          audioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/1b/53/611b53a1-39d7-f5d8-8dfb-aecfd8161b48/mzaf_11116726347302424274.plus.aac.p.m4a",
+          note: "蓝巡回演唱会广州站画面 · 音频《爱我的人》",
+        },
+
       },
       {
         artist: "Ravyn Lenae",
@@ -1953,6 +3659,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ravyn Lenae",
         cover: "./src/media/best-hibernal-single/ravyn-lenae-saturday-night.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1hH7q6vEMM",
+          cid: 39416367117,
+          start: 43,
+          seconds: 10,
+          note: "auto · Ravyn Lenae - Saturday Nigh 歌词MV",
+        },
+
       },
       {
         artist: "Tate McRae",
@@ -1961,6 +3676,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tate McRae",
         cover: "./src/media/best-hibernal-single/tate-mcrae-housewife.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1WPxb6WEUq",
+          cid: 43244062538,
+          start: 44,
+          seconds: 10,
+          note: "auto · Tate McRae - Housewife |Golfydance Fitness",
+        },
+
       },
       {
         artist: "陶喆",
@@ -1969,6 +3693,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tao Zhe",
         cover: "./src/media/best-hibernal-single/david-tao-pei-ni.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1aG5jzJE7g",
+          cid: 29483271811,
+          start: 60,
+          seconds: 10,
+          note: "auto · 陶喆 STUPID POP SONGS｜《陪你》Forever Penny",
+        },
+
       },
       {
         artist: "Tinashe",
@@ -1977,6 +3710,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tinashe",
         cover: "./src/media/best-hibernal-single/tinashe-id-rather-be-alone.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1eXgW6nEkv",
+          cid: 40882997558,
+          start: 38,
+          seconds: 10,
+          note: "rep fallback · I'd Rather Be Alone",
+        },
+
       },
       {
         artist: "Troye Sivan",
@@ -1985,6 +3727,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-hibernal-single/troye-sivan-embarrassingly.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV147411P7NL",
+          cid: 154407606,
+          start: 50,
+          seconds: 10,
+          note: "auto · 【Troye Sivan】Heaven 现场中字 仿佛我追随本心也是罪过",
+        },
+
       },
       {
         artist: "XG",
@@ -1993,6 +3744,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "XG",
         cover: "./src/media/best-hibernal-single/xg-depends.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1Xg4i6xE3M",
+          cid: 43371204384,
+          start: 40,
+          seconds: 10,
+          note: "Official video · DEPENDS",
+        },
+
       },
       {
         artist: "袁娅维TIA RAY",
@@ -2001,6 +3761,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Yuan Yawei",
         cover: "./src/media/best-hibernal-single/tia-ray-luxing-zhong-wangji.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1qGxi6cEoD",
+          cid: 43186915188,
+          start: 47,
+          seconds: 10,
+          note: "auto · 淡淡的忧伤“忘记你的旅行，真是远的可以，就算走的安安静静都没关系”《旅行中忘记》-袁娅维TIA ",
+        },
+
       },
       {
         artist: "Zach Bryan / Lana Del Rey",
@@ -2009,6 +3778,15 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Zach Bryan",
         cover: "./src/media/best-hibernal-single/zach-bryan-lies.jpg",
+        clip: {
+          provider: "bilibili",
+          bvid: "BV1iB4p6fEiU",
+          cid: 43415700474,
+          start: 41,
+          seconds: 10,
+          note: "auto · Lies - Lana Del Rey/Zach Bryan (cover）对我说谎吧",
+        },
+
       },
     ],
   },

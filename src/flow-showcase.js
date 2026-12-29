@@ -1,9 +1,33 @@
 /**
  * Water-flow nominee showcase — background field ripples → soft fade into frame.
- * Prototype: Record Of The Year only.
+ * Used by every Sonic Luminous Award category with clip-backed nominees.
  */
 
-export const FLOW_SHOWCASE_IDS = new Set(["record-of-the-year"]);
+export const FLOW_SHOWCASE_IDS = new Set([
+  "record-of-the-year",
+  "album-of-the-year",
+  "song-of-the-year",
+  "artist-of-the-year",
+  "best-new-artist",
+  "best-pop-vocal-album",
+  "best-arranged-album",
+  "best-lyrical-album",
+  "best-chinese-album",
+  "best-dance-single",
+  "best-memory-single",
+  "best-rnb-single",
+  "best-chinese-single",
+  "best-intro-single",
+  "best-outro-single",
+  "best-vernal-single",
+  "best-estival-single",
+  "best-autumnal-single",
+  "best-hibernal-single",
+  "best-vocal-single",
+  "best-single-performance",
+  "best-live-performance",
+  "best-music-cover",
+]);
 
 const EASE_FLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
@@ -194,7 +218,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         </div>
 
         <div class="flow-winner-reveal" data-flow-winner-reveal aria-live="polite" aria-hidden="true">
-          <p class="flow-winner-kicker">Record Of The Year goes to,</p>
+          <p class="flow-winner-kicker">${esc(pack.en)} goes to,</p>
           <p class="flow-winner-name" data-flow-winner-name></p>
         </div>
       </section>
