@@ -204,7 +204,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <span class="flow-enter-en">${esc(pack.en || "")}</span>
         </button>
 
-        <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}" aria-live="polite">
+        <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}${pack.id === "artist-of-the-year" ? " is-artist-name" : ""}" aria-live="polite">
           <div class="flow-meta-left">
             ${
               pack.id === "album-of-the-year" && list[0]?.cover
@@ -212,8 +212,14 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
                 : ""
             }
             <div class="flow-meta-copy">
-              <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
-              <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+              <p class="flow-work" data-flow-work>${esc(
+                pack.id === "artist-of-the-year"
+                  ? list[0]?.artist || ""
+                  : list[0]?.work || ""
+              )}</p>
+              <p class="flow-artist" data-flow-artist${pack.id === "artist-of-the-year" ? " hidden" : ""}>${esc(
+                pack.id === "artist-of-the-year" ? "" : list[0]?.artist || ""
+              )}</p>
             </div>
           </div>
           <div class="flow-dots" role="tablist" aria-label="Nominees">
@@ -237,11 +243,24 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
 function setMeta(root, list, i) {
   const item = list[i];
   if (!item) return;
+  const meta = root.querySelector(".flow-meta");
+  const artistOnly = meta?.classList.contains("is-artist-name");
   const artistEl = root.querySelector("[data-flow-artist]");
   const workEl = root.querySelector("[data-flow-work]");
   const coverEl = root.querySelector("[data-flow-cover]");
-  if (artistEl) artistEl.textContent = item.artist;
-  if (workEl) workEl.textContent = item.work;
+  if (artistOnly) {
+    if (workEl) workEl.textContent = item.artist || "";
+    if (artistEl) {
+      artistEl.textContent = "";
+      artistEl.hidden = true;
+    }
+  } else {
+    if (artistEl) {
+      artistEl.hidden = false;
+      artistEl.textContent = item.artist || "";
+    }
+    if (workEl) workEl.textContent = item.work || "";
+  }
   if (coverEl) {
     if (item.cover) {
       coverEl.src = item.cover;
