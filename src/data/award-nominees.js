@@ -826,10 +826,7 @@ export const AWARD_NOMINEES = {
           cid: 35924414310,
           start: 16,
           seconds: 10,
-          muteVideo: true,
-          audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/ad/eb/28adeb53-5969-35a0-e136-28767f0d6144/mzaf_15250745364174301370.plus.aac.p.m4a",
-          note: "Super Bowl · 0:16画面 + DtMF 预览音轨",
+          note: "Super Bowl halftime · 0:16",
         },
 
       },
