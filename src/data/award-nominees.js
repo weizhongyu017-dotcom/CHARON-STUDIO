@@ -865,7 +865,7 @@ export const AWARD_NOMINEES = {
 
       },
       {
-        artist: "Zach Bryan / Lana Del Rey",
+        artist: "Zach Bryan",
         work: "Lies (feat. Lana Del Rey)",
         kind: "artist",
         kindZh: "歌手",
@@ -3792,7 +3792,7 @@ export const AWARD_NOMINEES = {
 
       },
       {
-        artist: "Zach Bryan / Lana Del Rey",
+        artist: "Zach Bryan",
         work: "Lies (feat. Lana Del Rey)",
         kind: "single",
         kindZh: "单曲",
