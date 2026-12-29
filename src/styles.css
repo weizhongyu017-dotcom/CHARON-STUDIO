@@ -3580,13 +3580,13 @@ body[data-page="award-show"] {
 }
 
 .flow-meta-cover {
-  width: clamp(64px, 7.2vw, 104px);
-  height: clamp(64px, 7.2vw, 104px);
+  width: clamp(132px, 15vw, 220px);
+  height: clamp(132px, 15vw, 220px);
   object-fit: cover;
   object-position: center;
   flex: 0 0 auto;
   border-radius: 2px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
   background: rgba(0, 0, 0, 0.35);
 }
 

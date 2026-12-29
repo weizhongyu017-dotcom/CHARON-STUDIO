@@ -262,11 +262,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/album-of-the-year/ding-shiguang-beimian-shi-wo.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1Rt411z7gY",
-          cid: 69262474,
-          start: 58,
+          bvid: "BV1v1421b7vd",
+          cid: 1615486976,
+          start: 118,
           seconds: 10,
-          note: "album rep · 《月食》官方 MV / 录音室",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/43/13/c143138f-3f43-58a5-a1b3-195760322b58/mzaf_2727601105198917838.plus.aac.p.m4a",
+          note: "album rep · 《月食》录音室音源 · 非叙事官方MV",
         },
 
       },
@@ -298,9 +301,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1G5zuBGEhK",
           cid: 35572550772,
-          start: 178,
+          start: 192,
           seconds: 10,
-          note: "album rep · Aperture Official MV · climax",
+          note: "album rep · Aperture Official MV · final chorus climax",
         },
 
       },

@@ -34,9 +34,9 @@ const EASE_SOFT = "cubic-bezier(0.16, 0.84, 0.22, 1)";
 const EASE_CROSS = "cubic-bezier(0.4, 0, 0.2, 1)";
 const DWELL_MS = 3400;
 const CLIP_DWELL_MS = 9000;
-const CROSS_MS = 620;
-const FADE_OUT_MS = 820;
-const GAP_MS = 40;
+const CROSS_MS = 260;
+const FADE_OUT_MS = 280;
+const GAP_MS = 0;
 const BREATHE_MS = 2200;
 const OPEN_MS = 1600;
 const CLOSE_MS = 1200;
@@ -362,7 +362,7 @@ export function bindFlowShowcase(opts = {}) {
     playOverlayAudio(item);
   };
 
-  const fadeSlideOut = async (slide, ms = FADE_OUT_MS) => {
+  const fadeSlideOut = async (slide, ms = FADE_OUT_MS, { fadeMeta = true } = {}) => {
     if (!slide) return false;
     const audio = overlayAudio;
     const fromOp = Number(slide.style.opacity || 1) || 1;
@@ -371,12 +371,12 @@ export function bindFlowShowcase(opts = {}) {
         slide,
         [
           { opacity: fromOp, transform: "translate3d(0, 0, 0)" },
-          { opacity: 0, transform: "translate3d(3.5%, 0, 0)" },
+          { opacity: 0, transform: "translate3d(2%, 0, 0)" },
         ],
         { duration: ms, easing: EASE_CROSS, fill: "forwards" }
       ),
     ];
-    if (meta) {
+    if (meta && fadeMeta) {
       jobs.push(
         animateEl(
           meta,
@@ -512,7 +512,7 @@ export function bindFlowShowcase(opts = {}) {
     return token === flowToken;
   };
 
-  const showSlide = async (i, { entering = true } = {}) => {
+  const showSlide = async (i, { entering = true, animateMeta = true } = {}) => {
     const slide = slides[i];
     if (!slide) return false;
     setMeta(root, list, i);
@@ -535,13 +535,13 @@ export function bindFlowShowcase(opts = {}) {
         animateEl(
           slide,
           [
-            { opacity: 0, transform: "translate3d(-5%, 0, 0) scale(1.012)" },
+            { opacity: 0, transform: "translate3d(-3%, 0, 0) scale(1.008)" },
             { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           ],
           { duration: CROSS_MS, easing: EASE_FLOW, fill: "forwards" }
         )
       );
-      if (meta) {
+      if (meta && animateMeta) {
         jobs.push(
           animateEl(
             meta,
@@ -549,9 +549,12 @@ export function bindFlowShowcase(opts = {}) {
               { opacity: 0, transform: "translate3d(0, 8px, 0)" },
               { opacity: 1, transform: "translate3d(0, 0, 0)" },
             ],
-            { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards", delay: 40 }
+            { duration: CROSS_MS, easing: EASE_SOFT, fill: "forwards" }
           )
         );
+      } else if (meta) {
+        meta.style.opacity = "1";
+        meta.style.transform = "translate3d(0, 0, 0)";
       }
     } else {
       slide.style.opacity = "1";
@@ -565,7 +568,7 @@ export function bindFlowShowcase(opts = {}) {
     return token === flowToken;
   };
 
-  const exitSlide = async (i, { fadeMs = FADE_OUT_MS } = {}) => {
+  const exitSlide = async (i, { fadeMs = FADE_OUT_MS, fadeMeta = true } = {}) => {
     const slide = slides[i];
     if (!slide) return false;
     if (reduced) {
@@ -574,7 +577,7 @@ export function bindFlowShowcase(opts = {}) {
       return true;
     }
     slide.style.zIndex = "1";
-    await fadeSlideOut(slide, fadeMs);
+    await fadeSlideOut(slide, fadeMs, { fadeMeta });
     clearSlideClip(slide);
     return token === flowToken;
   };
@@ -598,17 +601,21 @@ export function bindFlowShowcase(opts = {}) {
     for (let i = index; i < slides.length; i++) {
       if (!(await waitWhilePaused())) return;
       const dwell = dwellForItem(list[i]);
-      const fadeMs = Math.min(FADE_OUT_MS, Math.max(640, dwell - 1200));
+      const fadeMs = FADE_OUT_MS;
       const hold = Math.max(700, dwell - fadeMs);
       if (!(await wait(hold, token))) return;
       if (!(await waitWhilePaused())) return;
-      // Soft dissolve out fully, then dissolve the next one in.
-      if (!(await exitSlide(i, { fadeMs }))) return;
-      if (i >= slides.length - 1) break;
+      if (i >= slides.length - 1) {
+        if (!(await exitSlide(i, { fadeMs, fadeMeta: true }))) return;
+        break;
+      }
 
+      // Overlap exit/enter so nominee handoffs have no black gap.
       const next = i + 1;
-      if (!(await wait(GAP_MS, token))) return;
-      if (!(await showSlide(next))) return;
+      const leaving = exitSlide(i, { fadeMs, fadeMeta: false });
+      const entering = showSlide(next, { entering: true, animateMeta: false });
+      const [leftOk, enteredOk] = await Promise.all([leaving, entering]);
+      if (!leftOk || !enteredOk) return;
       index = next;
     }
 
