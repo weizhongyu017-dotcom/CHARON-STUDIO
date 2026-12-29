@@ -298,9 +298,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1G5zuBGEhK",
           cid: 35572550772,
-          start: 72,
+          start: 178,
           seconds: 10,
-          note: "album rep · Aperture Official MV",
+          note: "album rep · Aperture Official MV · climax",
         },
 
       },

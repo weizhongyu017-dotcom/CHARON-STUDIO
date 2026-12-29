@@ -203,10 +203,17 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           点击开启声音
         </button>
 
-        <div class="flow-meta" aria-live="polite">
+        <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}" aria-live="polite">
           <div class="flow-meta-left">
-            <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
-            <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+            ${
+              pack.id === "album-of-the-year" && list[0]?.cover
+                ? `<img class="flow-meta-cover" data-flow-cover src="${esc(list[0].cover)}" alt="" draggable="false" />`
+                : ""
+            }
+            <div class="flow-meta-copy">
+              <p class="flow-work" data-flow-work>${esc(list[0]?.work || "")}</p>
+              <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+            </div>
           </div>
           <div class="flow-dots" role="tablist" aria-label="Nominees">
             ${dots}
@@ -231,8 +238,18 @@ function setMeta(root, list, i) {
   if (!item) return;
   const artistEl = root.querySelector("[data-flow-artist]");
   const workEl = root.querySelector("[data-flow-work]");
+  const coverEl = root.querySelector("[data-flow-cover]");
   if (artistEl) artistEl.textContent = item.artist;
   if (workEl) workEl.textContent = item.work;
+  if (coverEl) {
+    if (item.cover) {
+      coverEl.src = item.cover;
+      coverEl.hidden = false;
+    } else {
+      coverEl.removeAttribute("src");
+      coverEl.hidden = true;
+    }
+  }
   root.querySelectorAll(".flow-dot").forEach((dot, di) => {
     dot.classList.toggle("is-active", di === i);
   });

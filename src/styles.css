@@ -3572,6 +3572,34 @@ body[data-page="award-show"] {
   text-align: left;
 }
 
+.flow-meta.has-covers .flow-meta-left {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 1.4vw, 20px);
+  justify-items: unset;
+}
+
+.flow-meta-cover {
+  width: clamp(64px, 7.2vw, 104px);
+  height: clamp(64px, 7.2vw, 104px);
+  object-fit: cover;
+  object-position: center;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.flow-meta-cover[hidden] {
+  display: none;
+}
+
+.flow-meta-copy {
+  display: grid;
+  gap: var(--flow-line-gap);
+  min-width: 0;
+}
+
 .flow-meta-right {
   justify-items: end;
   text-align: right;
