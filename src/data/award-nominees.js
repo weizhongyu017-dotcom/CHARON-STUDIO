@@ -266,7 +266,7 @@ export const AWARD_NOMINEES = {
           cid: 1171496389,
           start: 4904,
           seconds: 10,
-          note: "album rep · 蓝巡演深圳场 · 《不散的筵席》开头",
+          note: "album rep · 蓝巡演深圳 · 《不散的筵席》开头 01:21:44",
         },
 
       },
