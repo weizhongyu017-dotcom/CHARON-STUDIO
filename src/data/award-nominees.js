@@ -2023,11 +2023,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-pop-vocal-album/kehlani-kehlani.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1QDoDBzEZW",
-          cid: 37806801540,
-          start: 90,
+          bvid: "BV14XBMBYEUX",
+          cid: 34933772167,
+          start: 48,
           seconds: 10,
-          note: "auto · 凯兰妮 (Kehlani) 2026同名新专【Kehlani】R&B 17首双语字幕HiRes",
+          note: "Folded · A COLORS SHOW",
         },
 
       },
@@ -2040,11 +2040,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-pop-vocal-album/raye-this-music-may-contain-hope.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV14ZaH6REZJ",
-          cid: 42308931192,
-          start: 35,
+          bvid: "BV1VDWMz9EjQ",
+          cid: 32475578383,
+          start: 48,
           seconds: 10,
-          note: "auto · 【存档】RAYE THIS MUSIC MAY CONTAIN HOPE. CD",
+          note: "album rep · WHERE IS MY HUSBAND! Official MV",
         },
 
       },
@@ -2057,11 +2057,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-pop-vocal-album/shan-yichun-chunmeimei.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1eEB8BKE8D",
-          cid: 34917125311,
-          start: 47,
+          bvid: "BV13h5i6oEEJ",
+          cid: 38345444647,
+          start: 165,
           seconds: 10,
-          note: "auto · 【单依纯《纯妹妹》】MV",
+          note: "《珠玉》官方MV · 02:45",
         },
 
       },
