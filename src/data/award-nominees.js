@@ -751,11 +751,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/carly-rae-jepsen-never-let.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1KKaP6qEqz",
-          cid: 42156690614,
-          start: 64,
+          bvid: "BV1qa411a7jn",
+          cid: 713195659,
+          start: 48,
           seconds: 10,
-          note: "auto · 「蹲妹 Day and Night」Never Let a Good Thing Die - C",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/ca/4f/91ca4fd4-bf2b-b07e-b40f-e0bac6e467c1/mzaf_9792217712896142000.plus.aac.p.m4a",
+          note: "Western Wind Official MV画面 · 音频 Never Let a Good Thing Die",
         },
 
       },
@@ -785,11 +788,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/ding-shiguang-yueshi.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1Q4CaYoEAQ",
-          cid: 27531806639,
-          start: 90,
+          bvid: "BV1oF411r7RH",
+          cid: 1249749886,
+          start: 28,
           seconds: 10,
-          note: "rep fallback · 月食 (The Weeping Woman)",
+          note: "蓝巡演北京收官 · 《瘦子》纯享",
         },
 
       },
@@ -802,11 +805,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/kehlani-unlearn.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1uo3T6qESo",
-          cid: 40283475166,
-          start: 51,
+          bvid: "BV1J1iSBaEgS",
+          cid: 35256337452,
+          start: 42,
           seconds: 10,
-          note: "auto · Kehlani-Unlearn",
+          note: "Folded · Spotify Live Room",
         },
 
       },
@@ -819,11 +822,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/bad-bunny-dtmf.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1dSVZz3ERg",
-          cid: 29894050203,
-          start: 47,
+          bvid: "BV1pscTzVEn7",
+          cid: 35924414310,
+          start: 16,
           seconds: 10,
-          note: "auto · 【Bad Bunny】如果时间注定流逝，至少让照片定格，珍惜当下，此刻即永恒 | DtMF",
+          note: "Super Bowl halftime · 0:16",
         },
 
       },
@@ -853,11 +856,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/ravyn-lenae-saturday-night.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1hH7q6vEMM",
-          cid: 39416367117,
-          start: 43,
+          bvid: "BV1447q6wE5T",
+          cid: 39416498712,
+          start: 45,
           seconds: 10,
-          note: "auto · Ravyn Lenae - Saturday Nigh 歌词MV",
+          note: "Saturday Night · alt R&B clip",
         },
 
       },
@@ -870,11 +873,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/zach-bryan-lies.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1iB4p6fEiU",
-          cid: 43415700474,
-          start: 41,
+          bvid: "BV1rT421r7f6",
+          cid: 1604093359,
+          start: 118,
           seconds: 10,
-          note: "auto · Lies - Lana Del Rey/Zach Bryan (cover）对我说谎吧",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/e2/a4/91e2a43b-9724-fd7f-94ed-52ec2c3897a2/mzaf_12439316399550841263.plus.aac.p.m4a",
+          note: "Tough Official MV画面 · 音频 Lies",
         },
 
       },
@@ -904,11 +910,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-new-artist/adela-im-the-man.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1aFxxzzEP1",
-          cid: 32834653757,
-          start: 35,
+          bvid: "BV1Fya86qEGW",
+          cid: 43015733766,
+          start: 67,
           seconds: 10,
-          note: "artist rep · SexOnTheBeat MTV Push",
+          note: "Ain't in LA bilingual MV · 1:07",
         },
 
       },
