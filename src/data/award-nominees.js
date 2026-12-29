@@ -516,10 +516,10 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1khPXz2E1c",
           cid: 36594257198,
-          start: 88,
+          start: 100,
           seconds: 10,
           frameFit: "face",
-          note: "Home Official Chinese-sub MV · face-safe crop",
+          note: "Home Official Chinese-sub MV · after 1:40",
         },
 
       },
