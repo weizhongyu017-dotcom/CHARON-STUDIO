@@ -499,9 +499,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1xS4y1j7pU",
           cid: 481534851,
-          start: 312,
+          start: 285,
           seconds: 10,
-          note: "Love Is A Game · Griffith live · late climax",
+          note: "Love Is A Game · Griffith live · 04:45",
         },
 
       },
