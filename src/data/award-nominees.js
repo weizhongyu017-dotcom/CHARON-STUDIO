@@ -914,7 +914,7 @@ export const AWARD_NOMINEES = {
           cid: 43015733766,
           start: 67,
           seconds: 10,
-          note: "Ain't in LA bilingual MV · 1:07",
+          note: "Ain't in LA bilingual MV · 01:07",
         },
 
       },
