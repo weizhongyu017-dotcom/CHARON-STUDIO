@@ -37,7 +37,7 @@ import {
   SPECIAL_AWARDS,
 } from "./data/awards.js?v=211";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=250";
+import { getAwardNominees } from "./data/award-nominees.js?v=251";
 import { getAwardPreview } from "./data/award-previews.js?v=211";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 import {
@@ -45,7 +45,7 @@ import {
   flowShowcaseMarkup,
   bindFlowShowcase,
   stopFlowShowcase,
-} from "./flow-showcase.js?v=250";
+} from "./flow-showcase.js?v=251";
 
 const app = document.querySelector("#app");
 const field = startField(document.querySelector("#field"));
