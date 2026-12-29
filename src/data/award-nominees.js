@@ -262,14 +262,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/album-of-the-year/ding-shiguang-beimian-shi-wo.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1v1421b7vd",
-          cid: 1615486976,
-          start: 118,
+          bvid: "BV1Ns4y1C7rf",
+          cid: 1171496389,
+          start: 4904,
           seconds: 10,
-          muteVideo: true,
-          audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/43/13/c143138f-3f43-58a5-a1b3-195760322b58/mzaf_2727601105198917838.plus.aac.p.m4a",
-          note: "album rep · 《月食》录音室音源 · 非叙事官方MV",
+          note: "album rep · 蓝巡演深圳场 · 《不散的筵席》开头",
         },
 
       },
