@@ -3345,6 +3345,14 @@ body[data-page="award-show"] {
   pointer-events: none;
 }
 
+/* Softer crop when faces sit high in frame (e.g. Home MV two-shot). */
+.flow-clip-frame.is-face-safe {
+  top: 50%;
+  left: 50%;
+  width: max(118vw, calc(118vh * 16 / 9));
+  height: max(118vh, calc(118vw * 9 / 16));
+}
+
 .flow-slide-edge-soft {
   position: absolute;
   inset: 0;

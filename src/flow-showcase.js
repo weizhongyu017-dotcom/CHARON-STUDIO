@@ -348,7 +348,9 @@ export function bindFlowShowcase(opts = {}) {
     clearSlideClip(slide);
     stopOverlayAudio();
     const iframe = document.createElement("iframe");
-    iframe.className = "flow-clip-frame";
+    const frameFit = String(item.clip.frameFit || "").toLowerCase();
+    iframe.className =
+      frameFit === "face" ? "flow-clip-frame is-face-safe" : "flow-clip-frame";
     iframe.width = 1920;
     iframe.height = 1080;
     iframe.src = url;
