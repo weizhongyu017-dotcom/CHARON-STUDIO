@@ -204,14 +204,20 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <span class="flow-enter-en">${esc(pack.en || "")}</span>
         </button>
 
-        <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}${
+        <div class="flow-meta${
+          pack.id === "album-of-the-year" || pack.id === "best-pop-vocal-album"
+            ? " has-covers"
+            : ""
+        }${
           pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
             ? " is-artist-name"
             : ""
         }" aria-live="polite">
           <div class="flow-meta-left">
             ${
-              pack.id === "album-of-the-year" && list[0]?.cover
+              (pack.id === "album-of-the-year" ||
+                pack.id === "best-pop-vocal-album") &&
+              list[0]?.cover
                 ? `<img class="flow-meta-cover" data-flow-cover src="${esc(list[0].cover)}" alt="" draggable="false" />`
                 : ""
             }
