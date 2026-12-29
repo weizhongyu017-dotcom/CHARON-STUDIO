@@ -205,7 +205,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         </button>
 
         <div class="flow-meta${
-          pack.id === "album-of-the-year" || pack.id === "best-pop-vocal-album"
+          pack.id === "album-of-the-year" || pack.id === "best-pop-vocal-album" || pack.id === "best-arranged-album" || pack.id === "best-lyrical-album" || pack.id === "best-chinese-album"
             ? " has-covers"
             : ""
         }${
@@ -215,8 +215,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         }" aria-live="polite">
           <div class="flow-meta-left">
             ${
-              (pack.id === "album-of-the-year" ||
-                pack.id === "best-pop-vocal-album") &&
+              (pack.id === "album-of-the-year" || pack.id === "best-pop-vocal-album" || pack.id === "best-arranged-album" || pack.id === "best-lyrical-album" || pack.id === "best-chinese-album") &&
               list[0]?.cover
                 ? `<img class="flow-meta-cover" data-flow-cover src="${esc(list[0].cover)}" alt="" draggable="false" />`
                 : ""
