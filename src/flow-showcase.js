@@ -204,7 +204,11 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <span class="flow-enter-en">${esc(pack.en || "")}</span>
         </button>
 
-        <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}${pack.id === "artist-of-the-year" ? " is-artist-name" : ""}" aria-live="polite">
+        <div class="flow-meta${pack.id === "album-of-the-year" ? " has-covers" : ""}${
+          pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
+            ? " is-artist-name"
+            : ""
+        }" aria-live="polite">
           <div class="flow-meta-left">
             ${
               pack.id === "album-of-the-year" && list[0]?.cover
@@ -213,12 +217,18 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
             }
             <div class="flow-meta-copy">
               <p class="flow-work" data-flow-work>${esc(
-                pack.id === "artist-of-the-year"
+                pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
                   ? list[0]?.artist || ""
                   : list[0]?.work || ""
               )}</p>
-              <p class="flow-artist" data-flow-artist${pack.id === "artist-of-the-year" ? " hidden" : ""}>${esc(
-                pack.id === "artist-of-the-year" ? "" : list[0]?.artist || ""
+              <p class="flow-artist" data-flow-artist${
+                pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
+                  ? " hidden"
+                  : ""
+              }>${esc(
+                pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
+                  ? ""
+                  : list[0]?.artist || ""
               )}</p>
             </div>
           </div>

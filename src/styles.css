@@ -3630,6 +3630,10 @@ body[data-page="award-show"] {
   display: none;
 }
 
+.flow-meta.is-artist-name .flow-artist {
+  display: none;
+}
+
 .flow-meta-copy {
   display: grid;
   gap: var(--flow-line-gap);
