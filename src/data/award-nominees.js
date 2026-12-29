@@ -394,7 +394,7 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1q8Ve6oEKA",
           cid: 38707857074,
-          start: 95,
+          start: 80,
           seconds: 10,
           note: "歌手2026 · 《电台情歌》",
         },
