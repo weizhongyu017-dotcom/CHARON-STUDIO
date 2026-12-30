@@ -2574,11 +2574,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-memory-single/ding-shiguang-wuming-huaxiang.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1Q4CaYoEAQ",
-          cid: 27531806639,
-          start: 90,
+          bvid: "BV1Ns4y1C7rf",
+          cid: 1171496389,
+          start: 4154,
           seconds: 10,
-          note: "rep fallback · 无名花香 (Untold Blossom)",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/07/98/740798ab-2c07-7c38-7e7b-696f8db2ddeb/mzaf_1950888324614922537.plus.aac.p.m4a",
+          note: "蓝巡演深圳《月食》画面 · 音频《无名花香》",
         },
 
       },
@@ -2591,11 +2594,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-memory-single/dou-jingtong-diantai-qingge.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1XqbH6tE6j",
-          cid: 41597338617,
-          start: 49,
+          bvid: "BV1q8Ve6oEKA",
+          cid: 38707857074,
+          start: 80,
           seconds: 10,
-          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+          note: "歌手2026 · 《电台情歌》",
         },
 
       },
@@ -2662,11 +2665,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-memory-single/miley-cyrus-redlights.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1TVxN6FEhv",
-          cid: 43164634104,
-          start: 44,
+          bvid: "BV1ggJe6AEa1",
+          cid: 42814538423,
+          start: 1495,
           seconds: 10,
-          note: "auto · 7429 REDLIGHTS-Miley Cyrus",
+          note: "Hollywood Bowl · Bass Persuades @ 24:55",
         },
 
       },
@@ -2679,11 +2682,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-memory-single/taylor-swift-seven.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1RS421R7np",
-          cid: 1615794561,
-          start: 42,
+          bvid: "BV1Pa411E7RC",
+          cid: 727981156,
+          start: 48,
           seconds: 10,
-          note: "auto · 「民俗·七｜百万级装备试听」seven - Taylor Swift",
+          note: "seven · folklore classic clip",
         },
 
       },
@@ -2696,11 +2699,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-memory-single/lala-hsu-daoci-weizhi.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1NNwEzSE6R",
-          cid: 36738371268,
-          start: 44,
+          bvid: "BV1ghmfYCEus",
+          cid: 25696672530,
+          start: 78,
           seconds: 10,
-          note: "auto · 【4K Hi-Res】到此为止-徐佳莹",
+          note: "综艺首秀 · 《到此为止》",
         },
 
       },
