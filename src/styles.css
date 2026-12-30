@@ -3692,17 +3692,6 @@ body[data-page="award-show"] {
   text-align: right;
 }
 
-.flow-meta.is-performance-meta .flow-meta-left {
-  visibility: hidden;
-}
-
-.flow-meta.is-performance-meta .flow-meta-right {
-  display: grid;
-  gap: var(--flow-line-gap);
-  justify-items: end;
-  text-align: right;
-}
-
 .flow-work,
 .flow-award-en {
   margin: 0;

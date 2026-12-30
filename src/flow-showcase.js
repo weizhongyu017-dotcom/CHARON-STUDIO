@@ -249,15 +249,20 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
                 ? `<img class="flow-meta-cover" data-flow-cover src="${esc(list[0].cover)}" alt="" draggable="false" />`
                 : ""
             }
-            ${
-              PERFORMANCE_META_IDS.has(pack.id)
-                ? ""
-                : `<div class="flow-meta-copy">
-              <p class="flow-work" data-flow-work>${esc(
-                pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
-                  ? list[0]?.artist || ""
-                  : list[0]?.work || ""
-              )}</p>
+            <div class="flow-meta-copy">
+              ${
+                PERFORMANCE_META_IDS.has(pack.id)
+                  ? (() => {
+                      const split = splitPerformanceWork(list[0]?.work);
+                      return `<p class="flow-work" data-flow-work>${esc(split.show)}</p>
+              <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+              <p class="flow-venue" data-flow-venue>${esc(split.venue)}</p>`;
+                    })()
+                  : `<p class="flow-work" data-flow-work>${esc(
+                      pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
+                        ? list[0]?.artist || ""
+                        : list[0]?.work || ""
+                    )}</p>
               <p class="flow-artist" data-flow-artist${
                 pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
                   ? " hidden"
@@ -266,25 +271,16 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
                 pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
                   ? ""
                   : list[0]?.artist || ""
-              )}</p>
-            </div>`
-            }
+              )}</p>`
+              }
+            </div>
           </div>
           <div class="flow-dots" role="tablist" aria-label="Nominees">
             ${dots}
           </div>
           <div class="flow-meta-right">
-            ${
-              PERFORMANCE_META_IDS.has(pack.id)
-                ? (() => {
-                    const split = splitPerformanceWork(list[0]?.work);
-                    return `<p class="flow-work" data-flow-work>${esc(split.show)}</p>
-            <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
-            <p class="flow-venue" data-flow-venue>${esc(split.venue)}</p>`;
-                  })()
-                : `<p class="flow-award-en">${esc(pack.en)}</p>
-            <p class="flow-status">Nominated</p>`
-            }
+            <p class="flow-award-en">${esc(pack.en)}</p>
+            <p class="flow-status">Nominated</p>
           </div>
         </div>
 
