@@ -384,12 +384,21 @@ export function bindFlowShowcase(opts = {}) {
             t = Math.max(0, dur - fromEnd);
           }
         }
-        if (t > 0) audio.currentTime = t;
-        void audio.play();
+        audio.currentTime = Math.max(0, t);
+        void audio.play().then(() => {
+          if (overlayAudio === audio && Math.abs((audio.currentTime || 0) - t) > 0.35) {
+            try {
+              audio.currentTime = t;
+            } catch {
+              /* ignore */
+            }
+          }
+        });
       } catch {
         /* ignore */
       }
     };
+    audio.addEventListener("loadedmetadata", onReady, { once: true });
     audio.addEventListener("canplay", onReady, { once: true });
     audio.load();
   };
@@ -411,6 +420,29 @@ export function bindFlowShowcase(opts = {}) {
       img.draggable = false;
       slot.appendChild(img);
       slide.classList.add("is-clip-playing", "has-cover-only");
+      // Prefer a hidden video bed for true song-start audio when a bvid is provided.
+      if (item.clip.bvid && audioUnlocked) {
+        const audioClip = {
+          ...item.clip,
+          start: Number.isFinite(Number(item.clip.audioVideoStart))
+            ? Number(item.clip.audioVideoStart)
+            : Number(item.clip.start) || 0,
+        };
+        const url = clipEmbedUrl(audioClip, { muted: false });
+        if (url) {
+          const iframe = document.createElement("iframe");
+          iframe.className = "flow-clip-audio-only";
+          iframe.width = 2;
+          iframe.height = 2;
+          iframe.src = url;
+          iframe.allow =
+            "autoplay; encrypted-media; fullscreen; picture-in-picture; accelerometer; clipboard-write; gyroscope; web-share";
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          iframe.title = `${item.artist} audio`;
+          slot.appendChild(iframe);
+          return;
+        }
+      }
       playOverlayAudio(item);
       return;
     }
