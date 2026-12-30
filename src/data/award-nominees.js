@@ -1987,10 +1987,10 @@ export const AWARD_NOMINEES = {
           seconds: 60,
           coverOnly: true,
           audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/9c/9a/2a9c9ac9-2595-b450-2365-9bb1c8313d6e/mzaf_9939371780563851192.plus.aac.p.m4a",
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/8c/8f/858c8fce-e3b2-13a4-bbd0-64c545646d0f/mzaf_15470746708084722861.plus.aac.p.m4a",
           audioStart: 0,
           audioFromEnd: 60,
-          note: "封面居中 · 音乐曲尾约60秒",
+          note: "封面居中 · 孙燕姿《天黑黑》Live 曲尾",
         },
 
       },

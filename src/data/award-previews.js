@@ -145,7 +145,7 @@ export const AWARD_PREVIEWS = {
   "./src/media/best-outro-single/justin-bieber-i-do.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/d5/03/d9d5035c-3a21-0cb5-9d31-b1f167530d3d/mzaf_9991751831414616609.plus.aac.p.m4a",
   "./src/media/best-outro-single/lorde-david.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/e2/97/c3e2978e-467f-9ee9-4476-ed613b8c0f62/mzaf_8117521666101713017.plus.aac.p.m4a",
   "./src/media/best-outro-single/raye-click-clack-symphony.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/39/61/413961ee-def9-785d-142f-85c117a2aa82/mzaf_17854222635151302774.plus.aac.p.m4a",
-  "./src/media/best-outro-single/stefanie-sun-tianheihe.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/9c/9a/2a9c9ac9-2595-b450-2365-9bb1c8313d6e/mzaf_9939371780563851192.plus.aac.p.m4a",
+  "./src/media/best-outro-single/stefanie-sun-tianheihe.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/8c/8f/858c8fce-e3b2-13a4-bbd0-64c545646d0f/mzaf_15470746708084722861.plus.aac.p.m4a",
   "./src/media/best-outro-single/taylor-swift-seven.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/df/0a/26df0aca-3475-c97a-452e-2164338dcace/mzaf_17436346109438666488.plus.aac.p.m4a",
   "./src/media/best-outro-single/zhao-lei-wo-jide.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/95/0a/b6950a72-059c-ad0b-4ad2-19454d958c93/mzaf_6246882010523452323.plus.aac.p.m4a",
   "./src/media/best-pop-vocal-album/kehlani-kehlani.jpg": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/94/30/94943096-2055-c6da-9fc3-de44e75ede77/mzaf_11853248075325904345.plus.aac.p.m4a",
