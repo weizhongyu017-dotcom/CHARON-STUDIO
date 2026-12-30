@@ -1005,11 +1005,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-single-performance/miley-cyrus-walk-of-flame.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1ggJe6AEa1",
-          cid: 42814538423,
-          start: 2038,
+          bvid: "BV1kjJz6YEmy",
+          cid: 42831842978,
+          start: 2040,
           seconds: 60,
-          note: "Hollywood Bowl · 33:58 · 1min",
+          note: "Hollywood Ball 首场饭拍 · 34:00 · 1min",
         },
 
       },
