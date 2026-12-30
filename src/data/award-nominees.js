@@ -1357,9 +1357,9 @@ export const AWARD_NOMINEES = {
           seconds: 30,
           coverOnly: true,
           audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/3c/2c/fc3c2c43-0935-eaba-8e43-9fa9197ec745/mzaf_17667989461795434793.plus.aac.p.m4a",
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/eb/83/82eb83af-3460-9d5d-c04c-d70d67c485e3/mzaf_7621092949346402910.plus.aac.p.m4a",
           audioStart: 0,
-          note: "封面居中 · 专辑代表音频",
+          note: "封面居中 · Music, Fashion, Film · Rock Music",
         },
 
       },
