@@ -2742,7 +2742,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Alessia Cara",
         cover: "./src/media/best-rnb-single/alessia-cara-subside.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1EZs16tEdL",
           cid: 43699341544,
@@ -2762,7 +2762,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-rnb-single/ariana-grande-never-get-over-me.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1vdMf6EE4M",
           cid: 40581399699,
@@ -2780,7 +2780,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-rnb-single/ding-shiguang-ai-wo-de-ren.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1gu411e7KN",
           cid: 1166176076,
@@ -2801,7 +2801,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Jaydon",
         cover: "./src/media/best-rnb-single/jaydon-separated.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1vnHKzUER2",
           cid: 32823447213,
@@ -2821,7 +2821,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Kehlani",
         cover: "./src/media/best-rnb-single/kehlani-unlearn.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1Z1Hj6wEFy",
           cid: 42452256257,
@@ -2855,7 +2855,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tao Zhe",
         cover: "./src/media/best-rnb-single/david-tao-qianyan-wanyu.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1HsV7zTE5C",
           cid: 29761736056,
@@ -2872,7 +2872,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "The Weeknd",
         cover: "./src/media/best-rnb-single/the-weeknd-as-you-are.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1K1nR6XEJX",
           cid: 43552869429,
@@ -2892,7 +2892,7 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tinashe",
         cover: "./src/media/best-rnb-single/tinashe-id-rather-be-alone.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1DcJz6CExY",
           cid: 42831839514,
@@ -2909,16 +2909,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ye Xier",
         cover: "./src/media/best-rnb-single/ye-xier-liangjie-beiwanglu.jpg",
-                clip: {
+        clip: {
           provider: "bilibili",
           bvid: "BV1au4y1o77k",
           cid: 1166127558,
           start: 40,
           seconds: 10,
-          muteVideo: true,
-          audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/2a/41/2e2a41cb-c5cf-a045-4c45-d85f752686f0/mzaf_12257637359585290235.plus.aac.p.m4a",
-          note: "谅解备忘录现场画面 · 音频原曲",
+          note: "谅解备忘录现场 · 原曲音频",
         },
 
       },
