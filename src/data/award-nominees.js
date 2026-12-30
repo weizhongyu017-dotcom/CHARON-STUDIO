@@ -936,6 +936,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Adele",
         cover: "./src/media/best-single-performance/adele-rolling-in-the-deep.jpg",
+        venue: "Adele Arena",
+        city: "Munich",
         clip: {
           provider: "bilibili",
           bvid: "BV1UCiVeqEBy",
@@ -953,6 +955,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-single-performance/ariana-grande-thank-u-next.jpg",
+        venue: "The Eternal Sunshine Tour",
+        city: "London",
         clip: {
           provider: "bilibili",
           bvid: "BV1cvCCznEkX",
@@ -970,6 +974,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Chace",
         cover: "./src/media/best-single-performance/chace-anti-people-pleaser.jpg",
+        venue: "K11 Garage",
+        city: "Shanghai",
         clip: {
           provider: "bilibili",
           bvid: "BV1J9qSY6Ecr",
@@ -987,6 +993,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Dua Lipa",
         cover: "./src/media/best-single-performance/dua-lipa-training-season.jpg",
+        venue: "Royal Albert Hall",
+        city: "London",
         clip: {
           provider: "bilibili",
           bvid: "BV1Dapg66EXQ",
@@ -1003,6 +1011,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-single-performance/miley-cyrus-walk-of-flame.jpg",
+        venue: "Hollywood Ball",
+        city: "Los Angeles",
         clip: {
           provider: "bilibili",
           bvid: "BV1kjJz6YEmy",
@@ -1020,6 +1030,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Olivia Dean",
         cover: "./src/media/best-single-performance/olivia-dean-man-i-need.jpg",
+        venue: "Brit Awards",
+        city: "Manchester",
         clip: {
           provider: "bilibili",
           bvid: "BV1e9AqzQE8n",
@@ -1037,6 +1049,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-single-performance/shan-yichun-lingyizhong-daan.jpg",
+        venue: "无锡奥体中心",
+        city: "无锡",
         clip: {
           provider: "bilibili",
           bvid: "BV1CMx96oESf",
@@ -1054,6 +1068,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Sun Yanzi",
         cover: "./src/media/best-single-performance/stefanie-sun-tianheihei.jpg",
+        venue: "Hong Kong Coliseum",
+        city: "Hong Kong",
         clip: {
           provider: "bilibili",
           bvid: "BV1pA411x7PN",
@@ -1071,6 +1087,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "The Weeknd",
         cover: "./src/media/best-single-performance/the-weeknd-hong-kong.jpg",
+        venue: "After Hours Til Dawn",
+        city: "Hong Kong",
         clip: {
           provider: "bilibili",
           bvid: "BV1qNHT6BEGY",
@@ -1088,6 +1106,8 @@ export const AWARD_NOMINEES = {
         kindZh: "表演",
         sortKey: "Zhao Lei",
         cover: "./src/media/best-single-performance/zhao-lei-wo-jide.jpg",
+        venue: "北京国家体育场",
+        city: "北京",
         clip: {
           provider: "bilibili",
           bvid: "BV1cqYR6GEcJ",
@@ -1116,6 +1136,7 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-live-performance/ariana-grande-eternal-sunshine-tour.jpg",
+        city: "London",
         clip: {
           provider: "bilibili",
           bvid: "BV1Q4yczUEqd",
@@ -1133,6 +1154,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Bad Bunny",
         cover: "./src/media/best-live-performance/bad-bunny-super-bowl-2026.jpg",
+        venue: "Levi's Stadium",
+        city: "Santa Clara",
         clip: {
           provider: "bilibili",
           bvid: "BV1CzcPzKEbX",
@@ -1150,6 +1173,7 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Harry Styles",
         cover: "./src/media/best-live-performance/harry-styles-one-night.jpg",
+        city: "Manchester",
         clip: {
           provider: "bilibili",
           bvid: "BV1onwNzcEXL",
@@ -1167,6 +1191,7 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "JORDANN",
         cover: "./src/media/best-live-performance/jordann-sound-therapy.jpg",
+        city: "Shanghai",
         clip: {
           provider: "bilibili",
           bvid: "BV1ELHf6XEw6",
@@ -1184,6 +1209,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Justin Bieber",
         cover: "./src/media/best-live-performance/justin-bieber-coachella.jpg",
+        venue: "Coachella",
+        city: "Indio",
         clip: {
           provider: "bilibili",
           bvid: "BV1GnDQBtEHa",
@@ -1201,6 +1228,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Li Ronghao",
         cover: "./src/media/best-live-performance/li-ronghao-heima.jpg",
+        venue: "杭州奥体中心",
+        city: "杭州",
         clip: {
           provider: "bilibili",
           bvid: "BV1q2d5BCEPK",
@@ -1219,6 +1248,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-live-performance/miley-cyrus-bass-persuades-live.jpg",
+        venue: "Hollywood Ball",
+        city: "Los Angeles",
         clip: {
           provider: "bilibili",
           bvid: "BV1ggJe6AEa1",
@@ -1236,6 +1267,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Shan Yichun",
         cover: "./src/media/best-live-performance/shan-yichun-chunmeimei-2.jpg",
+        venue: "无锡奥体中心",
+        city: "无锡",
         clip: {
           provider: "bilibili",
           bvid: "BV1G4xb6BERe",
@@ -1253,6 +1286,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Troye Sivan",
         cover: "./src/media/best-live-performance/troye-sivan-apple-music-hall.jpg",
+        venue: "APPLE MUSIC HALL",
+        city: "London",
         clip: {
           provider: "bilibili",
           bvid: "BV1Qapy6BEw6",
@@ -1270,6 +1305,8 @@ export const AWARD_NOMINEES = {
         kindZh: "现场",
         sortKey: "Zhao Lei",
         cover: "./src/media/best-live-performance/zhao-lei-meiyou-xinhao.jpg",
+        venue: "北京国家体育场",
+        city: "北京",
         clip: {
           provider: "bilibili",
           bvid: "BV1DcYZ6YEut",

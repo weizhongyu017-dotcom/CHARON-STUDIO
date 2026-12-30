@@ -59,6 +59,29 @@ function splitPerformanceWork(work) {
   return { show: raw, venue: "" };
 }
 
+function withCity(venue, city) {
+  const v = String(venue || "").trim();
+  const c = String(city || "").trim();
+  if (!c) return v;
+  if (!v) return c;
+  if (v === c) return v;
+  const lowerV = v.toLowerCase();
+  const lowerC = c.toLowerCase();
+  if (
+    lowerV.endsWith(`, ${lowerC}`) ||
+    lowerV.endsWith(`，${lowerC}`) ||
+    lowerV.endsWith(` ${lowerC}`)
+  ) {
+    return v;
+  }
+  return `${v}, ${c}`;
+}
+
+function performanceVenueLine(item) {
+  const split = splitPerformanceWork(item?.work);
+  return withCity(item?.venue || split.venue, item?.city);
+}
+
 function pad(n) {
   return String(n).padStart(2, "0");
 }
@@ -256,7 +279,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
                       const split = splitPerformanceWork(list[0]?.work);
                       return `<p class="flow-work" data-flow-work>${esc(split.show)}</p>
               <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
-              <p class="flow-venue" data-flow-venue>${esc(split.venue)}</p>`;
+              <p class="flow-venue" data-flow-venue>${esc(performanceVenueLine(list[0]))}</p>`;
                     })()
                   : `<p class="flow-work" data-flow-work>${esc(
                       pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
@@ -310,7 +333,7 @@ function setMeta(root, list, i) {
       artistEl.hidden = false;
       artistEl.textContent = item.artist || "";
     }
-    if (venueEl) venueEl.textContent = split.venue;
+    if (venueEl) venueEl.textContent = performanceVenueLine(item);
   } else if (artistOnly) {
     if (workEl) workEl.textContent = item.artist || "";
     if (artistEl) {
