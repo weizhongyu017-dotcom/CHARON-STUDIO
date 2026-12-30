@@ -3577,12 +3577,12 @@ export const AWARD_NOMINEES = {
         sortKey: "Gracie Abrams",
         cover: "./src/media/best-autumnal-single/gracie-abrams-the-knife.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1spKB6YEd6",
-          cid: 40089553178,
-          start: 42,
-          seconds: 10,
-          note: "auto · 【歌词精读】The Knife - Gracie Abrams",
+          seconds: 30,
+          coverOnly: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/2e/1b/f42e1bf7-afed-ae95-21fa-a66b597bbeb7/mzaf_5921084335677283093.plus.aac.p.m4a",
+          audioStart: 0,
+          note: "封面居中 · The Knife 纯音乐",
         },
 
       },
