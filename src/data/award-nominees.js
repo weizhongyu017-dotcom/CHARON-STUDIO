@@ -1120,9 +1120,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1Q4yczUEqd",
           cid: 44384714821,
-          start: 5710,
+          start: 5740,
           seconds: 60,
-          note: "永恒阳光巡演电影 · 1:35:10 · 1min",
+          note: "永恒阳光巡演电影 · 1:35:40 · 1min",
         },
 
       },
