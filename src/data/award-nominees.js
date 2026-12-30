@@ -2939,11 +2939,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-chinese-single/ding-shiguang-wuming-huaxiang.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1Q4CaYoEAQ",
-          cid: 27531806639,
-          start: 90,
+          bvid: "BV1Ns4y1C7rf",
+          cid: 1171496389,
+          start: 4154,
           seconds: 10,
-          note: "rep fallback · 无名花香 (Untold Blossom)",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/07/98/740798ab-2c07-7c38-7e7b-696f8db2ddeb/mzaf_1950888324614922537.plus.aac.p.m4a",
+          note: "蓝巡演深圳《月食》画面 · 音频《无名花香》",
         },
 
       },
@@ -2956,11 +2959,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-chinese-single/dou-jingtong-diantai-qingge.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1XqbH6tE6j",
-          cid: 41597338617,
-          start: 49,
+          bvid: "BV1q8Ve6oEKA",
+          cid: 38707857074,
+          start: 80,
           seconds: 10,
-          note: "auto · 窦靖童《电台情歌》别有一番味道！莫文蔚经典情歌 MV",
+          note: "歌手2026 · 《电台情歌》",
         },
 
       },
@@ -2973,11 +2976,14 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-chinese-single/li-ronghao-wo-ai-ni.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1Uw4m1e7fw",
-          cid: 1602055772,
-          start: 70,
+          bvid: "BV1dJ411v7ax",
+          cid: 134533761,
+          start: 112,
           seconds: 10,
-          note: "auto · 《我爱你》李荣浩“表达却从来不会因为字少而单薄”",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/97/a0/cd97a04a-8cca-1e33-2f65-611f94ce7ed4/mzaf_10358277656144658470.plus.aac.p.m4a",
+          note: "《麻雀》官方MV画面 · 音频《我爱你》",
         },
 
       },
@@ -3041,11 +3047,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-chinese-single/shan-yichun-duoshao-de-guangyin.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1n91AYYEPj",
-          cid: 26436371197,
-          start: 49,
+          bvid: "BV1RAKb6sEib",
+          cid: 40159807197,
+          start: 48,
           seconds: 10,
-          note: "auto · 在百万录音棚听 单依纯《多少的光阴》【能将那懵懂再救起 哪怕在阴影里丢了最初的自己〉",
+          note: "纯妹妹2.0 上海Day2 · 《多少的光阴》",
         },
 
       },
@@ -3075,11 +3081,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-chinese-single/lala-hsu-daoci-weizhi.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1NNwEzSE6R",
-          cid: 36738371268,
-          start: 44,
+          bvid: "BV1ghmfYCEus",
+          cid: 25696672530,
+          start: 78,
           seconds: 10,
-          note: "auto · 【4K Hi-Res】到此为止-徐佳莹",
+          note: "综艺首秀 · 《到此为止》",
         },
 
       },
@@ -3092,11 +3098,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-chinese-single/tia-ray-luxing-zhong-wangji.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1qGxi6cEoD",
-          cid: 43186915188,
-          start: 47,
+          bvid: "BV1Eg411j75C",
+          cid: 388951623,
+          start: 139,
           seconds: 10,
-          note: "auto · 淡淡的忧伤“忘记你的旅行，真是远的可以，就算走的安安静静都没关系”《旅行中忘记》-袁娅维TIA ",
+          note: "旅行中忘记 · 02:19",
         },
 
       },
