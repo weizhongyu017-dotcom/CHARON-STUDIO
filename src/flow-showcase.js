@@ -41,8 +41,23 @@ const BREATHE_MS = 2200;
 const OPEN_MS = 1600;
 const CLOSE_MS = 1200;
 
+const PERFORMANCE_META_IDS = new Set([
+  "best-single-performance",
+  "best-live-performance",
+]);
+
 let flowToken = 0;
 let unbindFlow = null;
+
+function splitPerformanceWork(work) {
+  const raw = String(work || "").trim();
+  if (!raw) return { show: "", venue: "" };
+  const parts = raw.split(/\s*[·•]\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length >= 2) {
+    return { show: parts[0], venue: parts.slice(1).join(" · ") };
+  }
+  return { show: raw, venue: "" };
+}
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -224,6 +239,8 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
             ? " is-artist-name"
             : ""
+        }${
+          PERFORMANCE_META_IDS.has(pack.id) ? " is-performance-meta" : ""
         }" aria-live="polite">
           <div class="flow-meta-left">
             ${
@@ -232,7 +249,10 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
                 ? `<img class="flow-meta-cover" data-flow-cover src="${esc(list[0].cover)}" alt="" draggable="false" />`
                 : ""
             }
-            <div class="flow-meta-copy">
+            ${
+              PERFORMANCE_META_IDS.has(pack.id)
+                ? ""
+                : `<div class="flow-meta-copy">
               <p class="flow-work" data-flow-work>${esc(
                 pack.id === "artist-of-the-year" || pack.id === "best-new-artist"
                   ? list[0]?.artist || ""
@@ -247,14 +267,24 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
                   ? ""
                   : list[0]?.artist || ""
               )}</p>
-            </div>
+            </div>`
+            }
           </div>
           <div class="flow-dots" role="tablist" aria-label="Nominees">
             ${dots}
           </div>
           <div class="flow-meta-right">
-            <p class="flow-award-en">${esc(pack.en)}</p>
-            <p class="flow-status">Nominated</p>
+            ${
+              PERFORMANCE_META_IDS.has(pack.id)
+                ? (() => {
+                    const split = splitPerformanceWork(list[0]?.work);
+                    return `<p class="flow-work" data-flow-work>${esc(split.show)}</p>
+            <p class="flow-artist" data-flow-artist>${esc(list[0]?.artist || "")}</p>
+            <p class="flow-venue" data-flow-venue>${esc(split.venue)}</p>`;
+                  })()
+                : `<p class="flow-award-en">${esc(pack.en)}</p>
+            <p class="flow-status">Nominated</p>`
+            }
           </div>
         </div>
 
@@ -272,10 +302,20 @@ function setMeta(root, list, i) {
   if (!item) return;
   const meta = root.querySelector(".flow-meta");
   const artistOnly = meta?.classList.contains("is-artist-name");
+  const performanceMeta = meta?.classList.contains("is-performance-meta");
   const artistEl = root.querySelector("[data-flow-artist]");
   const workEl = root.querySelector("[data-flow-work]");
+  const venueEl = root.querySelector("[data-flow-venue]");
   const coverEl = root.querySelector("[data-flow-cover]");
-  if (artistOnly) {
+  if (performanceMeta) {
+    const split = splitPerformanceWork(item.work);
+    if (workEl) workEl.textContent = split.show;
+    if (artistEl) {
+      artistEl.hidden = false;
+      artistEl.textContent = item.artist || "";
+    }
+    if (venueEl) venueEl.textContent = split.venue;
+  } else if (artistOnly) {
     if (workEl) workEl.textContent = item.artist || "";
     if (artistEl) {
       artistEl.textContent = "";

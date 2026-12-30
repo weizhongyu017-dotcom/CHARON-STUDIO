@@ -3692,6 +3692,17 @@ body[data-page="award-show"] {
   text-align: right;
 }
 
+.flow-meta.is-performance-meta .flow-meta-left {
+  visibility: hidden;
+}
+
+.flow-meta.is-performance-meta .flow-meta-right {
+  display: grid;
+  gap: var(--flow-line-gap);
+  justify-items: end;
+  text-align: right;
+}
+
 .flow-work,
 .flow-award-en {
   margin: 0;
@@ -3703,7 +3714,8 @@ body[data-page="award-show"] {
 }
 
 .flow-artist,
-.flow-status {
+.flow-status,
+.flow-venue {
   margin: 0;
   font-family: var(--flow-en);
   font-weight: 400;
@@ -3711,6 +3723,10 @@ body[data-page="award-show"] {
   line-height: 1.2;
   letter-spacing: 0.03em;
   opacity: 0.92;
+}
+
+.flow-venue:empty {
+  display: none;
 }
 
 .flow-dots {
