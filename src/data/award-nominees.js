@@ -2392,9 +2392,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1xrduBrEFR",
           cid: 38175179341,
-          start: 278,
+          start: 138,
           seconds: 10,
-          note: "Dance No More Official MV · 04:38",
+          note: "Dance No More Official MV · climax 02:18",
         },
 
       },
