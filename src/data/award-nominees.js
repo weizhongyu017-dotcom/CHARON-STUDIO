@@ -1747,11 +1747,11 @@ export const AWARD_NOMINEES = {
         cover: "./src/media/best-intro-single/kehlani-folded.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV1WDyrBvEdA",
-          cid: 33467794131,
-          start: 53,
+          bvid: "BV14XBMBYEUX",
+          cid: 34933772167,
+          start: 48,
           seconds: 10,
-          note: "auto · Kehlani - Folded (2000's Y2K R&B Remix)",
+          note: "Folded · A COLORS SHOW",
         },
 
       },
