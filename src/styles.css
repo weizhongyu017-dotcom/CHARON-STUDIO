@@ -3506,7 +3506,7 @@ body[data-page="award-show"] {
 .flow-winner-reveal {
   position: absolute;
   right: clamp(22px, 3.4vw, 56px);
-  bottom: clamp(28px, 5.2vh, 58px);
+  bottom: clamp(10px, 1.6vh, 18px);
   left: auto;
   top: auto;
   z-index: 8;
