@@ -1274,9 +1274,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1DcYZ6YEut",
           cid: 41834647106,
-          start: 13055,
+          start: 8870,
           seconds: 60,
-          note: "没有信号 鸟巢 · 3:37:35 · 1min",
+          note: "没有信号 鸟巢 · 2:27:50 · 1min",
         },
 
       },
