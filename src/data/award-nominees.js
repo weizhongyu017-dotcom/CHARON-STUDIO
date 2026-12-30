@@ -2742,13 +2742,16 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Alessia Cara",
         cover: "./src/media/best-rnb-single/alessia-cara-subside.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
           bvid: "BV1EZs16tEdL",
           cid: 43699341544,
           start: 43,
           seconds: 10,
-          note: "auto · 『Hi-Res MV』Alessia Cara - Make It To Christmas",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/a1/2e/66a12e9f-b90f-c96a-db43-000c2c95aa0c/mzaf_4548293554418262927.plus.aac.p.m4a",
+          note: "原画面 · 音频 Subside",
         },
 
       },
@@ -2759,13 +2762,14 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ariana Grande",
         cover: "./src/media/best-rnb-single/ariana-grande-never-get-over-me.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV12hBDBmEDN",
-          cid: 34966539196,
-          start: 41,
+          bvid: "BV1vdMf6EE4M",
+          cid: 40581399699,
+          page: 2,
+          start: 183,
           seconds: 10,
-          note: "auto · 【𝐇𝐢-𝐑𝐞𝐬无损音质】｜《Santa Tell Me》-Ariana Grande-Don't",
+          note: "Big Feelings/Never get over me live · P2 03:03",
         },
 
       },
@@ -2776,15 +2780,17 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-rnb-single/ding-shiguang-ai-wo-de-ren.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
           bvid: "BV1gu411e7KN",
           cid: 1166176076,
           start: 98,
           seconds: 10,
           muteVideo: true,
-          audioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/1b/53/611b53a1-39d7-f5d8-8dfb-aecfd8161b48/mzaf_11116726347302424274.plus.aac.p.m4a",
-          note: "蓝巡回演唱会广州站画面 · 音频《爱我的人》",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/1b/53/611b53a1-39d7-f5d8-8dfb-aecfd8161b48/mzaf_11116726347302424274.plus.aac.p.m4a",
+          audioStart: 15,
+          note: "蓝巡演广州画面 · 音频《爱我的人》高潮",
         },
 
       },
@@ -2795,13 +2801,16 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Jaydon",
         cover: "./src/media/best-rnb-single/jaydon-separated.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV1WxdgBrEaN",
-          cid: 38185142167,
-          start: 90,
+          bvid: "BV1vnHKzUER2",
+          cid: 32823447213,
+          start: 40,
           seconds: 10,
-          note: "auto · [Separated]双人合作解密恐怖游戏实况",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/16/fb/c816fb1f-2cf1-7765-f531-03953d1ed41b/mzaf_17235950332547273226.plus.aac.p.m4a",
+          note: "Caviar 画面 · 音频 Separated",
         },
 
       },
@@ -2812,13 +2821,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Kehlani",
         cover: "./src/media/best-rnb-single/kehlani-unlearn.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV1uo3T6qESo",
-          cid: 40283475166,
-          start: 51,
+          bvid: "BV1Z1Hj6wEFy",
+          cid: 42452256257,
+          start: 40,
           seconds: 10,
-          note: "auto · Kehlani-Unlearn",
+          note: "Vancouver 9.29 · Unlearn",
         },
 
       },
@@ -2846,13 +2855,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tao Zhe",
         cover: "./src/media/best-rnb-single/david-tao-qianyan-wanyu.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV1dP5jzRE5i",
-          cid: 29483468360,
+          bvid: "BV1HsV7zTE5C",
+          cid: 29761736056,
           start: 55,
           seconds: 10,
-          note: "auto · 陶喆 STUPID POP SONGS｜《千言万语》A Thousand Words",
+          note: "Soul Power II 苏州官摄 · 《千言万语》00:55",
         },
 
       },
@@ -2863,13 +2872,16 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "The Weeknd",
         cover: "./src/media/best-rnb-single/the-weeknd-as-you-are.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV1va4y1t7TT",
-          cid: 170454751,
-          start: 54,
+          bvid: "BV1K1nR6XEJX",
+          cid: 43552869429,
+          start: 90,
           seconds: 10,
-          note: "auto · The Weeknd - As You Are - The Theorist Piano Cov",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/16/65/a91665b9-9c8f-64a5-8c13-dc2239011f3b/mzaf_2650457960136978923.plus.aac.p.m4a",
+          note: "AHTD 香港画面 · 音频 As You Are",
         },
 
       },
@@ -2880,13 +2892,13 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Tinashe",
         cover: "./src/media/best-rnb-single/tinashe-id-rather-be-alone.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV1eXgW6nEkv",
-          cid: 40882997558,
-          start: 38,
+          bvid: "BV1DcJz6CExY",
+          cid: 42831839514,
+          start: 45,
           seconds: 10,
-          note: "rep fallback · I'd Rather Be Alone",
+          note: "I'd Rather Be Alone live · 00:45",
         },
 
       },
@@ -2897,13 +2909,16 @@ export const AWARD_NOMINEES = {
         kindZh: "单曲",
         sortKey: "Ye Xier",
         cover: "./src/media/best-rnb-single/ye-xier-liangjie-beiwanglu.jpg",
-        clip: {
+                clip: {
           provider: "bilibili",
-          bvid: "BV1hG4y117Dc",
-          cid: 950061378,
+          bvid: "BV1au4y1o77k",
+          cid: 1166127558,
           start: 40,
           seconds: 10,
-          note: "《谅解备忘录》",
+          muteVideo: true,
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/2a/41/2e2a41cb-c5cf-a045-4c45-d85f752686f0/mzaf_12257637359585290235.plus.aac.p.m4a",
+          note: "谅解备忘录现场画面 · 音频原曲",
         },
 
       },
