@@ -1178,9 +1178,9 @@ export const AWARD_NOMINEES = {
           provider: "bilibili",
           bvid: "BV1onwNzcEXL",
           cid: 36709338439,
-          start: 5140,
+          start: 5636,
           seconds: 60,
-          note: "ONE NIGHT · 1:25:40 · 1min",
+          note: "ONE NIGHT · 结尾前2分钟 · 1:33:56 · 1min",
         },
 
       },
@@ -1195,10 +1195,11 @@ export const AWARD_NOMINEES = {
         clip: {
           provider: "bilibili",
           bvid: "BV1ELHf6XEw6",
-          cid: 42499965499,
-          start: 120,
+          cid: 42501080484,
+          page: 17,
+          start: 175,
           seconds: 60,
-          note: "JORDANN 上海 · 02:00 · 1min",
+          note: "JORDANN 上海 · P17 结尾前2分钟 · 1min",
         },
 
       },
