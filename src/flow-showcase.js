@@ -420,7 +420,11 @@ export function bindFlowShowcase(opts = {}) {
       img.draggable = false;
       slot.appendChild(img);
       slide.classList.add("is-clip-playing", "has-cover-only");
-      // Prefer a hidden video bed for true song-start audio when a bvid is provided.
+      // Prefer explicit music URL; only fall back to a hidden video bed when needed.
+      if (item.clip.audioUrl) {
+        playOverlayAudio(item);
+        return;
+      }
       if (item.clip.bvid && audioUnlocked) {
         const audioClip = {
           ...item.clip,
@@ -443,7 +447,6 @@ export function bindFlowShowcase(opts = {}) {
           return;
         }
       }
-      playOverlayAudio(item);
       return;
     }
     const muteVideo =

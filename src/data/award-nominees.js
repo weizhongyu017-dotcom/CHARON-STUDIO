@@ -1663,14 +1663,12 @@ export const AWARD_NOMINEES = {
         sortKey: "Ariana Grande",
         cover: "./src/media/best-intro-single/ariana-grande-kiss-me.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1TY2wzHEdg",
-          cid: 44866211561,
-          start: 0,
           seconds: 45,
           coverOnly: true,
-          audioVideoStart: 0,
-          note: "封面居中 · 音频从曲头约45秒",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/18/13/b518132d-1ac2-da97-8d5f-063bdb0c8c2a/mzaf_1158145135257468256.plus.aac.p.m4a",
+          audioStart: 0,
+          note: "封面居中 · 曲头音乐（纯音频）",
         },
 
       },
@@ -1682,14 +1680,12 @@ export const AWARD_NOMINEES = {
         sortKey: "Dou Jingtong",
         cover: "./src/media/best-intro-single/dou-jingtong-diantai-qingge.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1q8Ve6oEKA",
-          cid: 38707857074,
-          start: 0,
           seconds: 45,
           coverOnly: true,
-          audioVideoStart: 0,
-          note: "封面居中 · 音频从曲头约45秒",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/e1/68/02e1683a-01b1-d8ff-9eab-2b4a2dd4b130/mzaf_6697723876348290206.plus.aac.p.m4a",
+          audioStart: 0,
+          note: "封面居中 · 曲头音乐（纯音频）",
         },
 
       },
@@ -1796,14 +1792,12 @@ export const AWARD_NOMINEES = {
         sortKey: "Miley Cyrus",
         cover: "./src/media/best-intro-single/miley-cyrus-snow.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1ThEe6REiP",
-          cid: 39023476779,
-          start: 0,
           seconds: 45,
           coverOnly: true,
-          audioVideoStart: 0,
-          note: "封面居中 · 音频从曲头约45秒",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/eb/75/3feb755d-9678-6b13-e9af-2c497b750a21/mzaf_5189115341826260120.plus.aac.p.m4a",
+          audioStart: 0,
+          note: "封面居中 · 曲头音乐（纯音频）",
         },
 
       },
@@ -1864,14 +1858,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Adele",
         cover: "./src/media/best-outro-single/adele-love-is-a-game.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1gu411e7KN",
-          cid: 1166176076,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 305,
-          note: "封面居中 · 音频曲尾约30秒 · t=305",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/18/87/be1887ba-7a3b-9a8e-a6b2-59afe6b6eae5/mzaf_4188649182655388186.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1883,13 +1876,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Ariana Grande",
         cover: "./src/media/best-outro-single/ariana-grande-oh-well.jpg",
         clip: {
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
           audioUrl:
             "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/f1/e1/85f1e1ef-4615-fbde-5d3f-d8163774a55a/mzaf_4056353848070219838.plus.aac.p.m4a",
           audioStart: 0,
-          audioFromEnd: 30,
-          note: "封面居中 · 音频结尾约30秒",
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1901,14 +1894,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Ding Shiguang",
         cover: "./src/media/best-outro-single/ding-shiguang-lingyue.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV123tV6nEAT",
-          cid: 41497530165,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 248,
-          note: "封面居中 · 音频曲尾约30秒 · t=248",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/64/4a/89644aa2-bc64-0430-c7bb-0f30d94261f9/mzaf_380802511765320654.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1920,14 +1912,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Harry Styles",
         cover: "./src/media/best-outro-single/harry-styles-coming-up-roses.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1BfxK67E3X",
-          cid: 43086253447,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 227,
-          note: "封面居中 · 音频曲尾约30秒 · t=227",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/f1/8a/44f18a73-1e7b-90c1-8f0d-55e9f257463e/mzaf_12931732484760057017.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1939,14 +1930,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Justin Bieber",
         cover: "./src/media/best-outro-single/justin-bieber-i-do.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1iV411d7HQ",
-          cid: 188584611,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 227,
-          note: "封面居中 · 音频曲尾约30秒 · t=227",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/d5/03/d9d5035c-3a21-0cb5-9d31-b1f167530d3d/mzaf_9991751831414616609.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1958,13 +1948,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Lorde",
         cover: "./src/media/best-outro-single/lorde-david.jpg",
         clip: {
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
           audioUrl:
             "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/e2/97/c3e2978e-467f-9ee9-4476-ed613b8c0f62/mzaf_8117521666101713017.plus.aac.p.m4a",
           audioStart: 0,
-          audioFromEnd: 30,
-          note: "封面居中 · 音频结尾约30秒",
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1976,14 +1966,13 @@ export const AWARD_NOMINEES = {
         sortKey: "RAYE",
         cover: "./src/media/best-outro-single/raye-click-clack-symphony.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1gjAWz6EJU",
-          cid: 36850631264,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 282,
-          note: "封面居中 · 音频曲尾约30秒 · t=282",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/39/61/413961ee-def9-785d-142f-85c117a2aa82/mzaf_17854222635151302774.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -1995,14 +1984,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Stefanie Sun",
         cover: "./src/media/best-outro-single/stefanie-sun-tianheihe.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1pA411x7PN",
-          cid: 1229261583,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 253,
-          note: "封面居中 · 音频曲尾约30秒 · t=253",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/9c/9a/2a9c9ac9-2595-b450-2365-9bb1c8313d6e/mzaf_9939371780563851192.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -2014,14 +2002,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Taylor Swift",
         cover: "./src/media/best-outro-single/taylor-swift-seven.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1Pa411E7RC",
-          cid: 727981156,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 219,
-          note: "封面居中 · 音频曲尾约30秒 · t=219",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/df/0a/26df0aca-3475-c97a-452e-2164338dcace/mzaf_17436346109438666488.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
@@ -2033,14 +2020,13 @@ export const AWARD_NOMINEES = {
         sortKey: "Zhao Lei",
         cover: "./src/media/best-outro-single/zhao-lei-wo-jide.jpg",
         clip: {
-          provider: "bilibili",
-          bvid: "BV1cqYR6GEcJ",
-          cid: 41833005766,
-          start: 0,
-          seconds: 30,
+          seconds: 60,
           coverOnly: true,
-          audioVideoStart: 360,
-          note: "封面居中 · 音频曲尾约30秒 · t=360",
+          audioUrl:
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/95/0a/b6950a72-059c-ad0b-4ad2-19454d958c93/mzaf_6246882010523452323.plus.aac.p.m4a",
+          audioStart: 0,
+          audioFromEnd: 60,
+          note: "封面居中 · 音乐曲尾约60秒",
         },
 
       },
