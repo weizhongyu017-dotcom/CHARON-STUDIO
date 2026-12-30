@@ -127,9 +127,20 @@ function clipEmbedUrl(clip, opts = {}) {
 function dwellForItem(item) {
   const seconds = Number(item?.clip?.seconds);
   if (Number.isFinite(seconds) && seconds > 0) {
-    return Math.min(10000, Math.max(DWELL_MS, Math.round(seconds * 1000)));
+    return Math.min(90000, Math.max(DWELL_MS, Math.round(seconds * 1000)));
   }
   return item?.clip ? CLIP_DWELL_MS : DWELL_MS;
+}
+
+function itemHasClip(item) {
+  const clip = item?.clip;
+  if (!clip) return false;
+  return Boolean(
+    clip.bvid ||
+      clip.id ||
+      clip.coverOnly ||
+      clip.audioUrl
+  );
 }
 
 export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, editionTitle }) {
@@ -137,10 +148,11 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
   const slides = list
     .map((item, i) => {
       const clip = item.clip;
-      const hasClip = Boolean(clip && (clip.id || clip.bvid));
-      const provider = clip?.provider || "";
+      const hasClip = itemHasClip(item);
+      const coverOnly = Boolean(clip?.coverOnly) || (hasClip && !clip?.bvid && !clip?.id);
+      const provider = clip?.provider || (coverOnly ? "cover" : "");
       return `
-      <article class="flow-slide${hasClip ? " has-clip" : ""}" data-flow-i="${i}" aria-hidden="${i === 0 ? "false" : "true"}"${
+      <article class="flow-slide${hasClip ? " has-clip" : ""}${coverOnly ? " has-cover-only" : ""}" data-flow-i="${i}" aria-hidden="${i === 0 ? "false" : "true"}"${
         hasClip
           ? ` data-clip-provider="${esc(provider)}" data-clip-id="${esc(clip.bvid || clip.id || "")}" data-clip-start="${esc(String(clip.start || 0))}" data-clip-seconds="${esc(String(clip.seconds || 10))}"`
           : ""
@@ -361,10 +373,18 @@ export function bindFlowShowcase(opts = {}) {
     audio.volume = 1;
     overlayAudio = audio;
     const start = Math.max(0, Number(item.clip.audioStart) || 0);
+    const fromEnd = Math.max(0, Number(item.clip.audioFromEnd) || 0);
     const onReady = () => {
       if (overlayAudio !== audio) return;
       try {
-        if (start > 0) audio.currentTime = start;
+        let t = start;
+        if (fromEnd > 0) {
+          const dur = Number(audio.duration);
+          if (Number.isFinite(dur) && dur > 0) {
+            t = Math.max(0, dur - fromEnd);
+          }
+        }
+        if (t > 0) audio.currentTime = t;
         void audio.play();
       } catch {
         /* ignore */
@@ -377,11 +397,29 @@ export function bindFlowShowcase(opts = {}) {
   const mountSlideClip = (slide, item) => {
     if (!slide || !item?.clip) return;
     const slot = slide.querySelector(".flow-slide-clip");
-    const muteVideo = Boolean(item.clip.muteVideo) || Boolean(item.clip.audioUrl) || !audioUnlocked;
-    const url = clipEmbedUrl(item.clip, { muted: muteVideo });
-    if (!slot || !url) return;
+    if (!slot) return;
     clearSlideClip(slide);
     stopOverlayAudio();
+    const coverOnly =
+      Boolean(item.clip.coverOnly) ||
+      (!item.clip.bvid && !item.clip.id && Boolean(item.clip.audioUrl));
+    if (coverOnly) {
+      const img = document.createElement("img");
+      img.className = "flow-clip-cover";
+      img.src = item.cover || "";
+      img.alt = `${item.artist} — ${item.work}`;
+      img.draggable = false;
+      slot.appendChild(img);
+      slide.classList.add("is-clip-playing", "has-cover-only");
+      playOverlayAudio(item);
+      return;
+    }
+    const muteVideo =
+      Boolean(item.clip.muteVideo) ||
+      Boolean(item.clip.audioUrl) ||
+      !audioUnlocked;
+    const url = clipEmbedUrl(item.clip, { muted: muteVideo });
+    if (!url) return;
     const iframe = document.createElement("iframe");
     const frameFit = String(item.clip.frameFit || "").toLowerCase();
     iframe.className =
@@ -395,6 +433,7 @@ export function bindFlowShowcase(opts = {}) {
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.title = `${item.artist} clip`;
     slot.appendChild(iframe);
+    slide.classList.remove("has-cover-only");
     slide.classList.add("is-clip-playing");
     playOverlayAudio(item);
   };

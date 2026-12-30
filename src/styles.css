@@ -3329,6 +3329,26 @@ body[data-page="award-show"] {
   height: 100%;
 }
 
+.flow-slide.has-cover-only .flow-slide-media {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.08), transparent 55%),
+    linear-gradient(160deg, #14110f 0%, #050505 55%, #0c0a09 100%);
+}
+
+.flow-clip-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: min(46vmin, 420px);
+  height: min(46vmin, 420px);
+  object-fit: cover;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.35);
+}
+
 .flow-clip-frame {
   position: absolute;
   /*
