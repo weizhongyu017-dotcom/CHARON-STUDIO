@@ -3526,11 +3526,12 @@ export const AWARD_NOMINEES = {
           "./src/media/best-autumnal-single/ariana-grande-never-get-over-me.jpg",
         clip: {
           provider: "bilibili",
-          bvid: "BV12hBDBmEDN",
-          cid: 34966539196,
-          start: 41,
+          bvid: "BV1vdMf6EE4M",
+          cid: 40581399699,
+          page: 2,
+          start: 183,
           seconds: 10,
-          note: "auto · 【𝐇𝐢-𝐑𝐞𝐬无损音质】｜《Santa Tell Me》-Ariana Grande-Don't",
+          note: "Big Feelings/Never get over me live · P2 03:03",
         },
 
       },
