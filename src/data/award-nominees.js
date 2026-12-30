@@ -1425,9 +1425,9 @@ export const AWARD_NOMINEES = {
           seconds: 30,
           coverOnly: true,
           audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/38/da/4438da2e-4853-e75e-8fd7-0fa124e1c050/mzaf_1304608649194695880.plus.aac.p.m4a",
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/df/c0/8bdfc0e9-1f7b-8437-0f6a-1523c87e8d4a/mzaf_5536706325659515473.plus.aac.p.m4a",
           audioStart: 0,
-          note: "封面居中 · 专辑代表音频",
+          note: "封面居中 · you seem pretty sad… · expectations",
         },
 
       },
@@ -1459,9 +1459,9 @@ export const AWARD_NOMINEES = {
           seconds: 30,
           coverOnly: true,
           audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/c1/fa/51c1fa8e-2aab-fa98-cae5-867ca1c000e5/mzaf_10843822708381358812.plus.aac.p.m4a",
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/a8/1b/85a81b3b-a519-8358-1485-7397f312ac96/mzaf_3819328470189814375.plus.aac.p.m4a",
           audioStart: 0,
-          note: "封面居中 · 专辑代表音频",
+          note: "封面居中 · Blue Island · Saturday Night",
         },
 
       },
@@ -1476,9 +1476,9 @@ export const AWARD_NOMINEES = {
           seconds: 30,
           coverOnly: true,
           audioUrl:
-            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/68/22/7e68228e-b9fb-6027-dda4-7b41ed411981/mzaf_10189752485260681549.plus.aac.p.m4a",
+            "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/96/66/99966640-3e93-da33-a05f-21a8afe18d04/mzaf_2782276254836641020.plus.aac.p.m4a",
           audioStart: 0,
-          note: "封面居中 · 专辑代表音频",
+          note: "封面居中 · 心里学 · 言不由衷",
         },
 
       },
