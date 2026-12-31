@@ -323,6 +323,10 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           <span class="flow-enter-en">${esc(pack.en || "")}</span>
         </button>
 
+        <button type="button" class="flow-goes-to" data-flow-goes-to aria-hidden="true" tabindex="-1">
+          <span class="flow-goes-to-kicker">${esc(pack.en)} goes to,</span>
+        </button>
+
         <div class="flow-meta${
           pack.id === "album-of-the-year" || pack.id === "best-pop-vocal-album" || pack.id === "best-arranged-album" || pack.id === "best-lyrical-album" || pack.id === "best-chinese-album"
             ? " has-covers"
@@ -894,7 +898,8 @@ export function bindFlowShowcase(opts = {}) {
     }
     field?.setMode?.(0.55);
     stage.classList.remove("is-running", "is-paused", "needs-audio");
-    stage.classList.add("is-done", "is-winner-hold");
+    stage.classList.add("is-done", "is-goes-hold");
+    const goesBtn = root.querySelector("[data-flow-goes-to]");
     const reveal = root.querySelector("[data-flow-winner-reveal]");
     const winner = findWinner(list);
     const revealVisible = () => {
@@ -905,6 +910,73 @@ export function bindFlowShowcase(opts = {}) {
       reveal.style.opacity = "1";
       reveal.style.transform = "none";
     };
+
+    const showGoesTo = async () => {
+      if (!goesBtn) return true;
+      goesBtn.setAttribute("aria-hidden", "false");
+      goesBtn.removeAttribute("tabindex");
+      goesBtn.classList.add("is-visible");
+      goesBtn.style.opacity = "1";
+      goesBtn.style.visibility = "visible";
+      goesBtn.style.pointerEvents = "auto";
+      if (!reduced) {
+        await animateEl(
+          goesBtn,
+          [
+            { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+          ],
+          { duration: 900, easing: EASE_SOFT, fill: "forwards" }
+        );
+      }
+      return token === flowToken;
+    };
+
+    const waitForGoesTo = () =>
+      new Promise((resolve) => {
+        if (!goesBtn) {
+          resolve(true);
+          return;
+        }
+        const onClick = () => {
+          goesBtn.removeEventListener("click", onClick);
+          resolve(token === flowToken);
+        };
+        goesBtn.addEventListener("click", onClick);
+        // Keep a handle so route changes can cancel the wait.
+        goesBtn._flowGoesResolve = () => {
+          goesBtn.removeEventListener("click", onClick);
+          resolve(false);
+        };
+      });
+
+    const hideGoesTo = async () => {
+      if (!goesBtn) return;
+      goesBtn.style.pointerEvents = "none";
+      goesBtn.setAttribute("aria-hidden", "true");
+      goesBtn.setAttribute("tabindex", "-1");
+      goesBtn.classList.remove("is-visible");
+      if (!reduced) {
+        await animateEl(
+          goesBtn,
+          [
+            { opacity: Number(goesBtn.style.opacity || 1) || 1 },
+            { opacity: 0 },
+          ],
+          { duration: 420, easing: EASE_SOFT, fill: "forwards" }
+        );
+      }
+      goesBtn.style.opacity = "0";
+      goesBtn.style.visibility = "hidden";
+    };
+
+    if (!(await showGoesTo())) return;
+    if (!(await waitForGoesTo())) return;
+    await hideGoesTo();
+    if (token !== flowToken) return;
+
+    stage.classList.remove("is-goes-hold");
+    stage.classList.add("is-winner-hold");
 
     if (reveal && winner) {
       const display = winnerDisplay(winner, packId);
@@ -976,7 +1048,13 @@ export function bindFlowShowcase(opts = {}) {
     if (!Number.isFinite(i) || i < 0 || i >= slides.length) return;
     paused = true;
     stage.classList.add("is-paused");
-    stage.classList.remove("is-breathing", "is-revealing", "is-done");
+    stage.classList.remove(
+      "is-breathing",
+      "is-revealing",
+      "is-done",
+      "is-goes-hold",
+      "is-winner-hold"
+    );
     clearAllClips();
     slides.forEach((s, si) => {
       s.style.opacity = si === i ? "1" : "0";
@@ -1013,6 +1091,11 @@ export function bindFlowShowcase(opts = {}) {
   unbindFlow = () => {
     root.querySelector(".flow-dots")?.removeEventListener("click", onGoto);
     audioBtn?.removeEventListener("click", startShowcase);
+    const goesBtn = root.querySelector("[data-flow-goes-to]");
+    if (typeof goesBtn?._flowGoesResolve === "function") {
+      goesBtn._flowGoesResolve();
+      goesBtn._flowGoesResolve = null;
+    }
     clearAllClips();
     field?.setMode?.(0.15);
   };
