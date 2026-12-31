@@ -3,6 +3,8 @@
  * Used by every Sonic Luminous Award category with clip-backed nominees.
  */
 
+import { getAwardPreview } from "./data/award-previews.js";
+
 export const FLOW_SHOWCASE_IDS = new Set([
   "record-of-the-year",
   "album-of-the-year",
@@ -46,8 +48,73 @@ const PERFORMANCE_META_IDS = new Set([
   "best-live-performance",
 ]);
 
+const ARTIST_NAME_IDS = new Set(["artist-of-the-year", "best-new-artist"]);
+
 let flowToken = 0;
 let unbindFlow = null;
+
+function findWinner(list) {
+  return (list || []).find((n) => n?.winner) || null;
+}
+
+function winnerDisplay(item, packId) {
+  if (!item) return { work: "", artist: "" };
+  if (ARTIST_NAME_IDS.has(packId)) {
+    return { work: item.artist || "", artist: "" };
+  }
+  if (PERFORMANCE_META_IDS.has(packId)) {
+    const split = splitPerformanceWork(item.work);
+    const venue = performanceVenueLine(item);
+    const work = venue ? `${split.show} · ${venue}` : split.show || item.work || "";
+    return { work, artist: item.artist || "" };
+  }
+  return { work: item.work || "", artist: item.artist || "" };
+}
+
+function winnerClimaxClip(item) {
+  if (!item) return null;
+  const clip = item.clip || {};
+  // Prefer the nominee's approved climax cut when available.
+  if (clip.bvid || clip.id) {
+    return {
+      provider: clip.provider || "bilibili",
+      bvid: clip.bvid,
+      id: clip.id,
+      cid: clip.cid,
+      page: clip.page,
+      start: 0,
+      seconds: 30,
+      coverOnly: true,
+      audioVideoStart: Number.isFinite(Number(clip.audioVideoStart))
+        ? Number(clip.audioVideoStart)
+        : Number.isFinite(Number(clip.start))
+          ? Number(clip.start)
+          : 0,
+      note: clip.note || "winner climax bed",
+    };
+  }
+  if (clip.audioUrl) {
+    return {
+      seconds: Number(clip.seconds) > 0 ? Math.min(30, Number(clip.seconds)) : 30,
+      coverOnly: true,
+      audioUrl: clip.audioUrl,
+      audioStart: Number(clip.audioStart) || 0,
+      audioFromEnd: Number(clip.audioFromEnd) || 0,
+      note: clip.note || "winner climax audio",
+    };
+  }
+  const preview = getAwardPreview(item.cover);
+  if (preview) {
+    return {
+      seconds: 30,
+      coverOnly: true,
+      audioUrl: preview,
+      audioStart: 0,
+      note: "winner climax preview",
+    };
+  }
+  return null;
+}
 
 function splitPerformanceWork(work) {
   const raw = String(work || "").trim();
@@ -303,13 +370,18 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
           </div>
           <div class="flow-meta-right">
             <p class="flow-award-en">${esc(pack.en)}</p>
-            <p class="flow-status">Nominated</p>
+            <p class="flow-status">${esc(pack.status === "AWARDED" ? "Awarded" : "Nominated")}</p>
           </div>
         </div>
 
         <div class="flow-winner-reveal" data-flow-winner-reveal aria-live="polite" aria-hidden="true">
-          <p class="flow-winner-kicker">${esc(pack.en)} goes to,</p>
-          <p class="flow-winner-name" data-flow-winner-name></p>
+          <div class="flow-winner-card">
+            <img class="flow-winner-cover" data-flow-winner-cover alt="" draggable="false" hidden />
+            <div class="flow-winner-copy">
+              <p class="flow-winner-work" data-flow-winner-work></p>
+              <p class="flow-winner-artist" data-flow-winner-artist></p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -472,13 +544,16 @@ export function bindFlowShowcase(opts = {}) {
       Boolean(item.clip.coverOnly) ||
       (!item.clip.bvid && !item.clip.id && Boolean(item.clip.audioUrl));
     if (coverOnly) {
-      const img = document.createElement("img");
-      img.className = "flow-clip-cover";
-      img.src = item.cover || "";
-      img.alt = `${item.artist} — ${item.work}`;
-      img.draggable = false;
-      slot.appendChild(img);
-      slide.classList.add("is-clip-playing", "has-cover-only");
+      if (item.cover) {
+        const img = document.createElement("img");
+        img.className = "flow-clip-cover";
+        img.src = item.cover;
+        img.alt = `${item.artist} — ${item.work}`;
+        img.draggable = false;
+        slot.appendChild(img);
+        slide.classList.add("has-cover-only");
+      }
+      slide.classList.add("is-clip-playing");
       // Prefer explicit music URL; only fall back to a hidden video bed when needed.
       if (item.clip.audioUrl) {
         playOverlayAudio(item);
@@ -812,12 +887,56 @@ export function bindFlowShowcase(opts = {}) {
     stage.classList.remove("is-running", "is-paused", "needs-audio");
     stage.classList.add("is-done", "is-winner-hold");
     const reveal = root.querySelector("[data-flow-winner-reveal]");
-    if (reveal) {
+    const winner = findWinner(list);
+    if (reveal && winner) {
+      const display = winnerDisplay(winner, pack.id);
+      const coverImg = reveal.querySelector("[data-flow-winner-cover]");
+      const workEl = reveal.querySelector("[data-flow-winner-work]");
+      const artistEl = reveal.querySelector("[data-flow-winner-artist]");
+      if (coverImg) {
+        if (winner.cover) {
+          coverImg.src = winner.cover;
+          coverImg.alt = `${winner.artist} — ${winner.work}`;
+          coverImg.hidden = false;
+        } else {
+          coverImg.removeAttribute("src");
+          coverImg.hidden = true;
+        }
+      }
+      if (workEl) workEl.textContent = display.work;
+      if (artistEl) {
+        artistEl.textContent = display.artist;
+        artistEl.hidden = !display.artist;
+      }
+      reveal.setAttribute("aria-hidden", "false");
+      const climax = winnerClimaxClip(winner);
+      if (climax?.audioUrl) {
+        playOverlayAudio({ ...winner, clip: climax });
+      } else if (climax?.bvid || climax?.id) {
+        // Keep cover card visual; use a hidden audio bed under the reveal.
+        let bed = reveal.querySelector("[data-flow-winner-audio]");
+        if (!bed) {
+          bed = document.createElement("div");
+          bed.className = "flow-slide-clip flow-winner-audio-slot";
+          bed.setAttribute("data-flow-winner-audio", "");
+          reveal.appendChild(bed);
+        }
+        mountSlideClip(reveal, { ...winner, clip: climax, cover: "" });
+      }
+      await animateEl(
+        reveal,
+        [
+          { opacity: 0, transform: "translate3d(0, 18px, 0) scale(0.985)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+        ],
+        { duration: 1100, easing: EASE_SOFT, fill: "forwards" }
+      );
+    } else if (reveal) {
       reveal.setAttribute("aria-hidden", "false");
       await animateEl(
         reveal,
         [
-          { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+          { opacity: 0, transform: "translate3d(0, 18px, 0)" },
           { opacity: 1, transform: "translate3d(0, 0, 0)" },
         ],
         { duration: 1100, easing: EASE_SOFT, fill: "forwards" }

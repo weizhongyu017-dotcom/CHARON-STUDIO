@@ -8,7 +8,7 @@ export const AWARD_NOMINEES = {
     index: 1,
     zh: "年度制作",
     en: "Record Of The Year",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -132,6 +132,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Harry Styles",
+        winner: true,
         cover: "./src/media/record-of-the-year/harry-styles-coming-up-roses.jpg",
         clip: {
           provider: "bilibili",
@@ -182,7 +183,7 @@ export const AWARD_NOMINEES = {
     index: 2,
     zh: "年度专辑",
     en: "Album Of The Year",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -344,6 +345,7 @@ export const AWARD_NOMINEES = {
         kind: "album",
         kindZh: "专辑",
         sortKey: "Miley Cyrus",
+        winner: true,
         cover: "./src/media/album-of-the-year/miley-cyrus-bass-persuades.jpg",
         clip: {
           provider: "bilibili",
@@ -363,7 +365,7 @@ export const AWARD_NOMINEES = {
     index: 3,
     zh: "年度歌曲",
     en: "Song Of The Year",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -372,6 +374,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Ariana Grande",
+        winner: true,
         cover: "./src/media/song-of-the-year/ariana-grande-hate-that.jpg",
         clip: {
           provider: "bilibili",
@@ -548,7 +551,7 @@ export const AWARD_NOMINEES = {
     index: 4,
     zh: "年度歌手",
     en: "Artist Of The Year",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -574,6 +577,7 @@ export const AWARD_NOMINEES = {
         kind: "artist",
         kindZh: "歌手",
         sortKey: "Shan Yichun",
+        winner: true,
         cover: "./src/media/artist-of-the-year/shan-yichun-duoshao-de-guangyin.jpg",
         clip: {
           provider: "bilibili",
@@ -739,7 +743,7 @@ export const AWARD_NOMINEES = {
     index: 5,
     zh: "最佳新人",
     en: "Best New Artist",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -785,6 +789,7 @@ export const AWARD_NOMINEES = {
         kind: "artist",
         kindZh: "歌手",
         sortKey: "Ding Shiguang",
+        winner: true,
         cover: "./src/media/best-new-artist/ding-shiguang-yueshi.jpg",
         clip: {
           provider: "bilibili",
@@ -926,7 +931,7 @@ export const AWARD_NOMINEES = {
     index: 21,
     zh: "最佳个人表演",
     en: "Best Single Performance",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -1105,6 +1110,7 @@ export const AWARD_NOMINEES = {
         kind: "live",
         kindZh: "表演",
         sortKey: "Zhao Lei",
+        winner: true,
         cover: "./src/media/best-single-performance/zhao-lei-wo-jide.jpg",
         venue: "北京国家体育场",
         city: "北京",
@@ -1126,7 +1132,7 @@ export const AWARD_NOMINEES = {
     index: 22,
     zh: "最佳现场表演",
     en: "Best Live Performance",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -1267,6 +1273,7 @@ export const AWARD_NOMINEES = {
         kind: "live",
         kindZh: "现场",
         sortKey: "Shan Yichun",
+        winner: true,
         cover: "./src/media/best-live-performance/shan-yichun-chunmeimei-2.jpg",
         venue: "无锡奥体中心",
         city: "无锡",
@@ -1326,7 +1333,7 @@ export const AWARD_NOMINEES = {
     index: 30,
     zh: "最佳音乐封面",
     en: "Best Music Cover",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -1352,6 +1359,7 @@ export const AWARD_NOMINEES = {
         kind: "album",
         kindZh: "专辑",
         sortKey: "Charli xcx",
+        winner: true,
         cover: "./src/media/best-music-cover/charli-xcx-music-fashion-film.jpg",
         clip: {
           seconds: 30,
@@ -1507,7 +1515,7 @@ export const AWARD_NOMINEES = {
     index: 20,
     zh: "最佳歌唱单曲",
     en: "Best Vocal Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -1516,6 +1524,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Adele",
+        winner: true,
         cover: "./src/media/best-vocal-single/adele-to-be-loved.jpg",
         clip: {
           provider: "bilibili",
@@ -1690,7 +1699,7 @@ export const AWARD_NOMINEES = {
     index: 14,
     zh: "最佳前奏单曲",
     en: "Best Intro Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -1864,6 +1873,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Troye Sivan",
+        winner: true,
         cover: "./src/media/best-intro-single/troye-sivan-canada-dry.jpg",
         clip: {
           provider: "bilibili",
@@ -1885,7 +1895,7 @@ export const AWARD_NOMINEES = {
     index: 15,
     zh: "最佳尾奏单曲",
     en: "Best Outro Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -1948,6 +1958,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Harry Styles",
+        winner: true,
         cover: "./src/media/best-outro-single/harry-styles-coming-up-roses.jpg",
         clip: {
           seconds: 60,
@@ -2076,7 +2087,7 @@ export const AWARD_NOMINEES = {
     index: 6,
     zh: "最佳流行歌唱专辑",
     en: "Best Pop Vocal Album",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2102,6 +2113,7 @@ export const AWARD_NOMINEES = {
         kind: "album",
         kindZh: "专辑",
         sortKey: "RAYE",
+        winner: true,
         cover: "./src/media/best-pop-vocal-album/raye-this-music-may-contain-hope.jpg",
         clip: {
           provider: "bilibili",
@@ -2138,7 +2150,7 @@ export const AWARD_NOMINEES = {
     index: 7,
     zh: "最佳编曲专辑",
     en: "Best Arranged Album",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2147,6 +2159,7 @@ export const AWARD_NOMINEES = {
         kind: "album",
         kindZh: "专辑",
         sortKey: "Ariana Grande",
+        winner: true,
         cover: "./src/media/best-arranged-album/ariana-grande-petal.jpg",
         clip: {
           provider: "bilibili",
@@ -2200,7 +2213,7 @@ export const AWARD_NOMINEES = {
     index: 8,
     zh: "最佳词作专辑",
     en: "Best Lyrical Album",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2277,6 +2290,7 @@ export const AWARD_NOMINEES = {
         kind: "album",
         kindZh: "专辑",
         sortKey: "Taylor Swift",
+        winner: true,
         cover: "./src/media/best-lyrical-album/taylor-swift-folklore.jpg",
         clip: {
           provider: "bilibili",
@@ -2313,7 +2327,7 @@ export const AWARD_NOMINEES = {
     index: 9,
     zh: "最佳中文专辑",
     en: "Best Chinese Album",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2390,6 +2404,7 @@ export const AWARD_NOMINEES = {
         kind: "album",
         kindZh: "专辑",
         sortKey: "Shan Yichun",
+        winner: true,
         cover: "./src/media/best-chinese-album/shan-yichun-chunmeimei.jpg",
         clip: {
           provider: "bilibili",
@@ -2426,7 +2441,7 @@ export const AWARD_NOMINEES = {
     index: 10,
     zh: "最佳舞曲",
     en: "Best Dance Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2503,6 +2518,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Miley Cyrus",
+        winner: true,
         cover: "./src/media/best-dance-single/miley-cyrus-bass-persuades.jpg",
         clip: {
           provider: "bilibili",
@@ -2610,7 +2626,7 @@ export const AWARD_NOMINEES = {
     index: 11,
     zh: "最佳回忆单曲",
     en: "Best Memory Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2778,6 +2794,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Yuan Yawei",
+        winner: true,
         cover: "./src/media/best-memory-single/tia-ray-luxing-zhong-wangji.jpg",
         clip: {
           provider: "bilibili",
@@ -2797,7 +2814,7 @@ export const AWARD_NOMINEES = {
     index: 12,
     zh: "最佳R&B单曲",
     en: "Best R&B Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -2844,6 +2861,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
+        winner: true,
         cover: "./src/media/best-rnb-single/ding-shiguang-ai-wo-de-ren.jpg",
         clip: {
           provider: "bilibili",
@@ -2992,7 +3010,7 @@ export const AWARD_NOMINEES = {
     index: 13,
     zh: "最佳中文单曲",
     en: "Best Chinese Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -3021,6 +3039,7 @@ export const AWARD_NOMINEES = {
         kind: "live",
         kindZh: "现场",
         sortKey: "Dou Jingtong",
+        winner: true,
         cover: "./src/media/best-chinese-single/dou-jingtong-diantai-qingge.jpg",
         clip: {
           provider: "bilibili",
@@ -3179,7 +3198,7 @@ export const AWARD_NOMINEES = {
     index: 16,
     zh: "最佳春季单曲",
     en: "Best Vernal Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -3241,6 +3260,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Ding Shiguang",
+        winner: true,
         cover: "./src/media/best-vernal-single/ding-shiguang-wuming-huaxiang.jpg",
         clip: {
           provider: "bilibili",
@@ -3366,7 +3386,7 @@ export const AWARD_NOMINEES = {
     index: 17,
     zh: "最佳夏季单曲",
     en: "Best Estival Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -3409,6 +3429,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Charlie Puth",
+        winner: true,
         cover: "./src/media/best-estival-single/charlie-puth-sideways.jpg",
         clip: {
           provider: "bilibili",
@@ -3551,7 +3572,7 @@ export const AWARD_NOMINEES = {
     index: 18,
     zh: "最佳秋季单曲",
     en: "Best Autumnal Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -3684,6 +3705,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Taylor Swift",
+        winner: true,
         cover: "./src/media/best-autumnal-single/taylor-swift-seven.jpg",
         clip: {
           provider: "bilibili",
@@ -3737,7 +3759,7 @@ export const AWARD_NOMINEES = {
     index: 19,
     zh: "最佳冬季单曲",
     en: "Best Hibernal Single",
-    status: "NOMINATED",
+    status: "AWARDED",
     year: 2026,
     nominees: [
       {
@@ -3746,6 +3768,7 @@ export const AWARD_NOMINEES = {
         kind: "single",
         kindZh: "单曲",
         sortKey: "Adele",
+        winner: true,
         cover: "./src/media/best-hibernal-single/adele-love-is-a-game.jpg",
         clip: {
           provider: "bilibili",
