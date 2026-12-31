@@ -3505,44 +3505,85 @@ body[data-page="award-show"] {
 
 .flow-winner-reveal {
   position: absolute;
-  right: clamp(22px, 3.4vw, 56px);
-  bottom: clamp(10px, 1.6vh, 18px);
-  left: auto;
-  top: auto;
+  inset: 0;
   z-index: 8;
-  width: min(72vw, 640px);
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vh, 56px) clamp(20px, 4vw, 48px);
   margin: 0;
   transform: translate3d(0, 0, 0);
-  text-align: right;
+  text-align: center;
   opacity: 0;
   pointer-events: none;
   color: #fff7ea;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
 }
 
-.flow-winner-kicker {
+.flow-winner-card {
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 2.8vh, 28px);
+  width: min(86vw, 420px);
+}
+
+.flow-winner-cover {
+  width: min(72vw, 320px);
+  height: min(72vw, 320px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 2px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.flow-winner-cover[hidden] {
+  display: none;
+}
+
+.flow-winner-copy {
+  display: grid;
+  gap: 0.28em;
+  width: 100%;
+}
+
+.flow-winner-work {
   margin: 0;
-  font-family: "Dutch801 Rm BT", "Dutch801 XBd BT", Georgia, serif;
+  font-family: var(--flow-en);
   font-weight: 700;
-  font-size: clamp(22px, 3.2vw, 42px);
+  font-size: clamp(22px, 3.2vw, 40px);
   line-height: 1.12;
   letter-spacing: 0.02em;
 }
 
-.flow-winner-name {
-  margin: 0.45em 0 0;
-  font-family: "Dutch801 Rm BT", "Dutch801 XBd BT", Georgia, serif;
+.flow-winner-artist {
+  margin: 0;
+  font-family: var(--flow-en);
   font-weight: 400;
-  font-size: clamp(18px, 2.2vw, 30px);
-  line-height: 1.2;
+  font-size: clamp(15px, 1.7vw, 22px);
+  line-height: 1.25;
   letter-spacing: 0.03em;
   opacity: 0.92;
-  min-height: 1.2em;
+}
+
+.flow-winner-artist[hidden] {
+  display: none;
+}
+
+.flow-winner-audio-slot {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  left: 0;
+  top: 0;
 }
 
 .flow-stage.is-winner-hold .flow-meta,
 .flow-stage.is-winner-hold .flow-audio-unlock,
-.flow-stage.is-winner-hold .flow-frame {
+.flow-stage.is-winner-hold .flow-frame,
+.flow-stage.is-winner-hold .flow-dots {
   opacity: 0 !important;
   pointer-events: none;
 }
