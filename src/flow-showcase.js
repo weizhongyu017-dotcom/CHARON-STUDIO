@@ -58,17 +58,19 @@ function findWinner(list) {
 }
 
 function winnerDisplay(item, packId) {
-  if (!item) return { work: "", artist: "" };
+  if (!item) return { work: "", artist: "", venue: "" };
   if (ARTIST_NAME_IDS.has(packId)) {
-    return { work: item.artist || "", artist: "" };
+    return { work: item.artist || "", artist: "", venue: "" };
   }
   if (PERFORMANCE_META_IDS.has(packId)) {
     const split = splitPerformanceWork(item.work);
-    const venue = performanceVenueLine(item);
-    const work = venue ? `${split.show} · ${venue}` : split.show || item.work || "";
-    return { work, artist: item.artist || "" };
+    return {
+      work: split.show || item.work || "",
+      artist: item.artist || "",
+      venue: performanceVenueLine(item),
+    };
   }
-  return { work: item.work || "", artist: item.artist || "" };
+  return { work: item.work || "", artist: item.artist || "", venue: "" };
 }
 
 function winnerClimaxClip(item) {
@@ -380,6 +382,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
             <div class="flow-winner-copy">
               <p class="flow-winner-work" data-flow-winner-work></p>
               <p class="flow-winner-artist" data-flow-winner-artist></p>
+              <p class="flow-winner-venue" data-flow-winner-venue hidden></p>
             </div>
           </div>
         </div>
@@ -908,6 +911,7 @@ export function bindFlowShowcase(opts = {}) {
       const coverImg = reveal.querySelector("[data-flow-winner-cover]");
       const workEl = reveal.querySelector("[data-flow-winner-work]");
       const artistEl = reveal.querySelector("[data-flow-winner-artist]");
+      const venueEl = reveal.querySelector("[data-flow-winner-venue]");
       if (coverImg) {
         if (winner.cover) {
           coverImg.src = winner.cover;
@@ -924,6 +928,11 @@ export function bindFlowShowcase(opts = {}) {
         artistEl.textContent = display.artist || "";
         artistEl.hidden = !display.artist;
       }
+      if (venueEl) {
+        venueEl.textContent = display.venue || "";
+        venueEl.hidden = !display.venue;
+      }
+      // Show card first so content never depends on animation completing.
       revealVisible();
       const climax = winnerClimaxClip(winner);
       try {
@@ -943,25 +952,18 @@ export function bindFlowShowcase(opts = {}) {
       } catch {
         /* keep reveal visible even if audio bed fails */
       }
-      await animateEl(
-        reveal,
-        [
-          { opacity: 0, transform: "translate3d(0, 18px, 0) scale(0.985)" },
-          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-        ],
-        { duration: 1100, easing: EASE_SOFT, fill: "forwards" }
-      );
+      if (!reduced) {
+        await animateEl(
+          reveal.querySelector(".flow-winner-card") || reveal,
+          [
+            { opacity: 0.01, transform: "translate3d(0, 16px, 0) scale(0.985)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+          ],
+          { duration: 900, easing: EASE_SOFT, fill: "forwards" }
+        );
+      }
       revealVisible();
     } else if (reveal) {
-      revealVisible();
-      await animateEl(
-        reveal,
-        [
-          { opacity: 0, transform: "translate3d(0, 18px, 0)" },
-          { opacity: 1, transform: "translate3d(0, 0, 0)" },
-        ],
-        { duration: 1100, easing: EASE_SOFT, fill: "forwards" }
-      );
       revealVisible();
     }
   };

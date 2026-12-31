@@ -3562,7 +3562,8 @@ body[data-page="award-show"] {
   letter-spacing: 0.02em;
 }
 
-.flow-winner-artist {
+.flow-winner-artist,
+.flow-winner-venue {
   margin: 0;
   font-family: var(--flow-en);
   font-weight: 400;
@@ -3572,7 +3573,8 @@ body[data-page="award-show"] {
   opacity: 0.92;
 }
 
-.flow-winner-artist[hidden] {
+.flow-winner-artist[hidden],
+.flow-winner-venue[hidden] {
   display: none;
 }
 
