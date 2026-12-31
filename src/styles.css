@@ -3506,7 +3506,7 @@ body[data-page="award-show"] {
 .flow-winner-reveal {
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 12;
   display: grid;
   place-items: center;
   padding: clamp(24px, 5vh, 56px) clamp(20px, 4vw, 48px);
@@ -3514,9 +3514,16 @@ body[data-page="award-show"] {
   transform: translate3d(0, 0, 0);
   text-align: center;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   color: #fff7ea;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+.flow-winner-reveal.is-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
 }
 
 .flow-winner-card {
@@ -3585,6 +3592,13 @@ body[data-page="award-show"] {
 .flow-stage.is-winner-hold .flow-frame,
 .flow-stage.is-winner-hold .flow-dots {
   opacity: 0 !important;
+  pointer-events: none;
+}
+
+.flow-stage.is-winner-hold .flow-winner-reveal,
+.flow-stage.is-winner-hold .flow-winner-reveal.is-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
   pointer-events: none;
 }
 

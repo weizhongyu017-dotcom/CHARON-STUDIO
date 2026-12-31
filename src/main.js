@@ -37,15 +37,15 @@ import {
   SPECIAL_AWARDS,
 } from "./data/awards.js?v=211";
 import { AWARD_EXTRA_COVERS } from "./data/award-covers.js?v=110";
-import { getAwardNominees } from "./data/award-nominees.js?v=291";
-import { getAwardPreview } from "./data/award-previews.js?v=291";
+import { getAwardNominees } from "./data/award-nominees.js?v=292";
+import { getAwardPreview } from "./data/award-previews.js?v=292";
 import { bindDiscGallery } from "./disc-gallery-three.js?v=72";
 import {
   usesFlowShowcase,
   flowShowcaseMarkup,
   bindFlowShowcase,
   stopFlowShowcase,
-} from "./flow-showcase.js?v=291";
+} from "./flow-showcase.js?v=292";
 
 const app = document.querySelector("#app");
 const field = startField(document.querySelector("#field"));
@@ -3434,7 +3434,12 @@ async function render() {
     const flowPage = document.querySelector(".show-page.is-flow-showcase");
     if (flowPage) {
       const flowPack = getAwardNominees(startId);
-      bindFlowShowcase({ field, nominees: flowPack?.nominees || [] });
+      bindFlowShowcase({
+        field,
+        pack: flowPack,
+        packId: startId,
+        nominees: flowPack?.nominees || [],
+      });
     } else {
       bindShowPreview();
       bindShowClip();

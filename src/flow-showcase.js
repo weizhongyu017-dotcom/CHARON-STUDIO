@@ -74,25 +74,7 @@ function winnerDisplay(item, packId) {
 function winnerClimaxClip(item) {
   if (!item) return null;
   const clip = item.clip || {};
-  // Prefer the nominee's approved climax cut when available.
-  if (clip.bvid || clip.id) {
-    return {
-      provider: clip.provider || "bilibili",
-      bvid: clip.bvid,
-      id: clip.id,
-      cid: clip.cid,
-      page: clip.page,
-      start: 0,
-      seconds: 30,
-      coverOnly: true,
-      audioVideoStart: Number.isFinite(Number(clip.audioVideoStart))
-        ? Number(clip.audioVideoStart)
-        : Number.isFinite(Number(clip.start))
-          ? Number(clip.start)
-          : 0,
-      note: clip.note || "winner climax bed",
-    };
-  }
+  // Prefer direct audio so the reveal card stays a clean cover+credits surface.
   if (clip.audioUrl) {
     return {
       seconds: Number(clip.seconds) > 0 ? Math.min(30, Number(clip.seconds)) : 30,
@@ -111,6 +93,24 @@ function winnerClimaxClip(item) {
       audioUrl: preview,
       audioStart: 0,
       note: "winner climax preview",
+    };
+  }
+  if (clip.bvid || clip.id) {
+    return {
+      provider: clip.provider || "bilibili",
+      bvid: clip.bvid,
+      id: clip.id,
+      cid: clip.cid,
+      page: clip.page,
+      start: 0,
+      seconds: 30,
+      coverOnly: true,
+      audioVideoStart: Number.isFinite(Number(clip.audioVideoStart))
+        ? Number(clip.audioVideoStart)
+        : Number.isFinite(Number(clip.start))
+          ? Number(clip.start)
+          : 0,
+      note: clip.note || "winner climax bed",
     };
   }
   return null;
@@ -304,7 +304,7 @@ export function flowShowcaseMarkup(pack, { title, prev, next, packsLen, idx, edi
         }
       </div>
     </nav>
-    <main class="show-page is-flow-showcase is-fullbleed" data-flow-count="${list.length}">
+    <main class="show-page is-flow-showcase is-fullbleed" data-flow-count="${list.length}" data-award-id="${esc(pack.id)}">
       <section class="flow-stage" aria-label="${esc(pack.en)} flow showcase">
         <div class="flow-frame" aria-hidden="true">
           <div class="flow-viewport">
@@ -454,7 +454,13 @@ export function bindFlowShowcase(opts = {}) {
   const frame = root.querySelector(".flow-frame");
   const meta = root.querySelector(".flow-meta");
   const slides = [...root.querySelectorAll(".flow-slide")];
-  const list = opts.nominees || [];
+  const pack = opts.pack || null;
+  const packId =
+    pack?.id ||
+    opts.packId ||
+    root.getAttribute("data-award-id") ||
+    "";
+  const list = opts.nominees || pack?.nominees || [];
   if (!stage || !slides.length || !list.length) return null;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -888,40 +894,54 @@ export function bindFlowShowcase(opts = {}) {
     stage.classList.add("is-done", "is-winner-hold");
     const reveal = root.querySelector("[data-flow-winner-reveal]");
     const winner = findWinner(list);
+    const revealVisible = () => {
+      if (!reveal) return;
+      reveal.setAttribute("aria-hidden", "false");
+      reveal.classList.add("is-visible");
+      reveal.style.visibility = "visible";
+      reveal.style.opacity = "1";
+      reveal.style.transform = "none";
+    };
+
     if (reveal && winner) {
-      const display = winnerDisplay(winner, pack.id);
+      const display = winnerDisplay(winner, packId);
       const coverImg = reveal.querySelector("[data-flow-winner-cover]");
       const workEl = reveal.querySelector("[data-flow-winner-work]");
       const artistEl = reveal.querySelector("[data-flow-winner-artist]");
       if (coverImg) {
         if (winner.cover) {
           coverImg.src = winner.cover;
-          coverImg.alt = `${winner.artist} — ${winner.work}`;
+          coverImg.alt = `${winner.artist || ""} — ${winner.work || ""}`.trim();
           coverImg.hidden = false;
+          coverImg.removeAttribute("hidden");
         } else {
           coverImg.removeAttribute("src");
           coverImg.hidden = true;
         }
       }
-      if (workEl) workEl.textContent = display.work;
+      if (workEl) workEl.textContent = display.work || winner.work || winner.artist || "";
       if (artistEl) {
-        artistEl.textContent = display.artist;
+        artistEl.textContent = display.artist || "";
         artistEl.hidden = !display.artist;
       }
-      reveal.setAttribute("aria-hidden", "false");
+      revealVisible();
       const climax = winnerClimaxClip(winner);
-      if (climax?.audioUrl) {
-        playOverlayAudio({ ...winner, clip: climax });
-      } else if (climax?.bvid || climax?.id) {
-        // Keep cover card visual; use a hidden audio bed under the reveal.
-        let bed = reveal.querySelector("[data-flow-winner-audio]");
-        if (!bed) {
-          bed = document.createElement("div");
-          bed.className = "flow-slide-clip flow-winner-audio-slot";
-          bed.setAttribute("data-flow-winner-audio", "");
-          reveal.appendChild(bed);
+      try {
+        if (climax?.audioUrl) {
+          playOverlayAudio({ ...winner, clip: climax });
+        } else if (climax?.bvid || climax?.id) {
+          // Keep cover card visual; use a hidden audio bed under the reveal.
+          let bed = reveal.querySelector("[data-flow-winner-audio]");
+          if (!bed) {
+            bed = document.createElement("div");
+            bed.className = "flow-slide-clip flow-winner-audio-slot";
+            bed.setAttribute("data-flow-winner-audio", "");
+            reveal.appendChild(bed);
+          }
+          mountSlideClip(reveal, { ...winner, clip: climax, cover: "" });
         }
-        mountSlideClip(reveal, { ...winner, clip: climax, cover: "" });
+      } catch {
+        /* keep reveal visible even if audio bed fails */
       }
       await animateEl(
         reveal,
@@ -931,8 +951,9 @@ export function bindFlowShowcase(opts = {}) {
         ],
         { duration: 1100, easing: EASE_SOFT, fill: "forwards" }
       );
+      revealVisible();
     } else if (reveal) {
-      reveal.setAttribute("aria-hidden", "false");
+      revealVisible();
       await animateEl(
         reveal,
         [
@@ -941,6 +962,7 @@ export function bindFlowShowcase(opts = {}) {
         ],
         { duration: 1100, easing: EASE_SOFT, fill: "forwards" }
       );
+      revealVisible();
     }
   };
 
