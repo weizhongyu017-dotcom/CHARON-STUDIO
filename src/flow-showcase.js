@@ -850,7 +850,7 @@ export function bindFlowShowcase(opts = {}) {
   const runSequence = async (startAt = 0) => {
     index = startAt;
     stage.classList.add("is-running");
-    stage.classList.remove("is-done", "is-paused");
+    stage.classList.remove("is-done", "is-paused", "is-goes-hold", "is-winner-hold");
     paused = false;
 
     if (!(await openFrame())) return;
